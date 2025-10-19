@@ -26,6 +26,7 @@ package net.runelite.client.plugins.itemstats;
 
 import net.runelite.client.plugins.itemstats.delta.DeltaCalculator;
 import net.runelite.client.plugins.itemstats.delta.DeltaPercentage;
+import net.runelite.client.plugins.itemstats.food.OffsetFood;
 import net.runelite.client.plugins.itemstats.stats.Stat;
 
 public class Builders
@@ -33,6 +34,11 @@ public class Builders
 	public static Food food(int diff)
 	{
 		return food((max) -> diff);
+	}
+
+	public static OffsetFood offsetFood(int offset, int diff)
+	{
+		return new OffsetFood((max) -> diff, offset);
 	}
 
 	public static Food food(DeltaCalculator p)
