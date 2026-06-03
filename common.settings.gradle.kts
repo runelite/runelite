@@ -59,6 +59,63 @@ gradle.beforeProject {
         options.encoding = "UTF-8"
         options.release = 11
     }
+
+    // code coverage for every java project; enforced in CI via the :coverageAll task
+    pluginManager.withPlugin("java") {
+        apply(plugin = "jacoco")
+
+        extensions.configure<JacocoPluginExtension> {
+            toolVersion = "0.8.12"
+        }
+
+        // generated or vendored sources that are not ours to test
+        val coverageExcludes = listOf(
+            "net/runelite/cache/script/assembler/rs2asm*", // antlr generated
+            "net/runelite/client/party/Party.class", // protobuf generated
+            "net/runelite/client/party/Party$*", // protobuf generated
+            "net/runelite/client/util/RuntimeTypeAdapterFactory*", // vendored
+        )
+        val sourceSets = extensions.getByType<SourceSetContainer>()
+        val coverageClasses = sourceSets.named("main").map { main ->
+            main.output.classesDirs.asFileTree.matching { exclude(coverageExcludes) }
+        }
+
+        tasks.named<JacocoReport>("jacocoTestReport") {
+            dependsOn(tasks.named("test"))
+            classDirectories.setFrom(coverageClasses)
+            reports {
+                xml.required = true
+                html.required = true
+            }
+        }
+
+        tasks.named<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
+            dependsOn(tasks.named("test"))
+            classDirectories.setFrom(coverageClasses)
+
+            val minimum = (rootProps["coverage.minimum"] as String? ?: "0.80").toBigDecimal()
+            violationRules {
+                rule {
+                    limit {
+                        counter = "LINE"
+                        value = "COVEREDRATIO"
+                        this.minimum = minimum
+                    }
+                }
+            }
+
+            // By default jacoco silently skips verification when there is no execution data,
+            // which would let a project without any tests pass. No tests means 0% coverage.
+            setOnlyIf { true }
+            val executionFiles = executionData
+            val projectName = project.name
+            doFirst {
+                if (executionFiles.files.none { it.exists() }) {
+                    throw GradleException("$projectName: no test execution data found (no tests?), coverage is 0% which is below the required $minimum")
+                }
+            }
+        }
+    }
 }
 
 gradle.afterProject {

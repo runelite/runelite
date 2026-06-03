@@ -43,6 +43,17 @@ tasks.register("testAll") {
     subprojects.forEach { proj -> this@register.dependsOn(proj.tasks["test"]) }
 }
 
+tasks.register("coverageAll") {
+    gradle.includedBuilds.forEach { build ->
+        this@register.dependsOn(build.task(":jacocoTestReport"))
+        this@register.dependsOn(build.task(":jacocoTestCoverageVerification"))
+    }
+    subprojects.forEach { proj ->
+        this@register.dependsOn(proj.tasks["jacocoTestReport"])
+        this@register.dependsOn(proj.tasks["jacocoTestCoverageVerification"])
+    }
+}
+
 tasks.register("publishAll") {
     this@register.dependsOn(project(":client").tasks["publish"])
     this@register.dependsOn(project(":jshell").tasks["publish"])

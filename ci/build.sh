@@ -16,4 +16,10 @@ if [ ! -f "${GLSLANG_ARCHIVE}" ] || [ ! -d "${GLSLANG_DIR}" ] || ! echo "${GLSLA
 fi
 
 export ORG_GRADLE_PROJECT_glslangPath="$GLSLANG_DIR/bin/glslangValidator"
-./gradlew --build-cache ':buildAll'
+
+# gradle tasks/arguments may be passed in; defaults to building (and testing) everything
+if [ "$#" -eq 0 ]; then
+  set -- ':buildAll'
+fi
+
+./gradlew --build-cache "$@"

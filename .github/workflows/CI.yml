@@ -1,16 +1,21 @@
 name: CI
 
+# runs for every branch (including feature branches) and every pull request
 on: [ push, pull_request ]
 
+permissions:
+  contents: read
+
+env:
+  GRADLE_OPTS: "-Dfile:encoding=UTF-8"
+
 jobs:
+  # 1. build everything (compile, checkstyle, pmd, javadoc, jars) - tests run in the next job
   build:
     runs-on: ubuntu-24.04
 
     permissions:
       contents: read
-
-    env:
-      GRADLE_OPTS: "-Dfile:encoding=UTF-8"
 
     steps:
       - name: Cache glslang
@@ -36,5 +41,354 @@ jobs:
         with:
           gradle-version: wrapper
 
-      - name: Build and Test
-        run: ./ci/build.sh
+      # test tasks are excluded by full path, as a plain `-x test` does not reach the included builds
+      - name: Build
+        run: >-
+          ./ci/build.sh ':buildAll'
+          -x ':client:test'
+          -x ':jshell:test'
+          -x ':cache:test'
+          -x ':runelite-api:test'
+          -x ':runelite-gradle-plugin:test'
+
+      - name: Upload client jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: client-shaded-jar
+          path: runelite-client/build/libs/client-*-shaded.jar
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload runelite-api jar
+        uses: actions/upload-artifact@v7
+        with:
+          name: runelite-api-jar
+          path: |
+            runelite-api/build/libs/runelite-api-*.jar
+            !runelite-api/build/libs/runelite-api-*-javadoc.jar
+            !runelite-api/build/libs/runelite-api-*-sources.jar
+            !runelite-api/build/libs/runelite-api-*-runtime.jar
+          if-no-files-found: error
+          retention-days: 7
+
+  # 2. run all tests on several JDKs and locales, as users run the client on many different setups.
+  #    The Java 11 / en_US run also enforces the minimum line coverage (coverage.minimum in gradle.properties) per project.
+  test:
+    name: test (Java ${{ matrix.java }}, ${{ matrix.language }}_${{ matrix.country }})
+    needs: build
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - java: 11
+            language: en
+            country: US
+            coverage: true
+          - java: 17
+            language: en
+            country: US
+            coverage: false
+          # a locale with a different decimal separator and date formats
+          - java: 11
+            language: de
+            country: DE
+            coverage: false
+
+    env:
+      # picked up by every JVM, including the forked test JVMs
+      JAVA_TOOL_OPTIONS: "-Duser.language=${{ matrix.language }} -Duser.country=${{ matrix.country }}"
+
+    steps:
+      - name: Cache glslang
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cache/runelite
+          key: ${{ runner.os }}-cache-${{ hashFiles('ci/build.sh') }}
+          restore-keys: |
+            ${{ runner.os }}-cache-
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ matrix.java }}
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+
+      # --continue so that every project's tests and coverage are reported, not just the first failure
+      - name: Test
+        if: ${{ !matrix.coverage }}
+        run: ./ci/build.sh --continue ':testAll'
+
+      - name: Test and verify coverage
+        if: ${{ matrix.coverage }}
+        run: ./ci/build.sh --continue ':testAll' ':coverageAll'
+
+      - name: Coverage summary
+        if: ${{ !cancelled() && matrix.coverage }}
+        shell: python3 {0}
+        run: |
+          import glob, os, xml.etree.ElementTree as ET
+
+          minimum = 0.80
+          with open("gradle.properties") as f:
+              for line in f:
+                  if line.startswith("coverage.minimum="):
+                      minimum = float(line.split("=", 1)[1])
+
+          rows = []
+          for report in sorted(glob.glob("*/build/reports/jacoco/test/jacocoTestReport.xml")):
+              root = ET.parse(report).getroot()
+              line = next((c for c in root.findall("counter") if c.get("type") == "LINE"), None)
+              covered, missed = (int(line.get("covered")), int(line.get("missed"))) if line is not None else (0, 0)
+              ratio = covered / (covered + missed) if covered + missed else 0.0
+              rows.append(f"| {root.get('name')} | {ratio:.1%} | {'✅' if ratio >= minimum else '❌'} |")
+
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(f"### Line coverage (minimum {minimum:.0%})\n\n| Project | Coverage | |\n|---|---|---|\n")
+              summary.write("\n".join(rows) + "\n\n")
+              summary.write("Projects without any test execution data are not listed and fail the coverage check.\n")
+
+      - name: Upload test and coverage reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-java${{ matrix.java }}-${{ matrix.language }}_${{ matrix.country }}
+          path: |
+            */build/reports/tests/
+            */build/reports/jacoco/
+          retention-days: 7
+
+  # 3. scan the dependencies bundled into the client jar for known vulnerabilities
+  vulnerability-scan:
+    needs: build
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Download client jar
+        uses: actions/download-artifact@v8
+        with:
+          name: client-shaded-jar
+          path: scan
+
+      - name: Trivy vulnerability scan
+        run: >-
+          docker run --rm
+          -v "$PWD/scan:/scan:ro"
+          aquasec/trivy:0.76.2
+          rootfs
+          --scanners vuln
+          --severity HIGH,CRITICAL
+          --ignore-unfixed
+          --exit-code 1
+          /scan
+
+  # 4. scan the commits being pushed / proposed for leaked secrets
+  secret-scan:
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install gitleaks
+        run: |
+          curl -fsSL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          tar -xzf gitleaks.tar.gz -C "$RUNNER_TEMP/gitleaks" gitleaks
+          rm gitleaks.tar.gz
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+
+      - name: Gitleaks secret scan
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            range="${PR_BASE_SHA}..${PR_HEAD_SHA}"
+          elif [ -n "$PUSH_BEFORE_SHA" ] && [ "$PUSH_BEFORE_SHA" != "0000000000000000000000000000000000000000" ] && git cat-file -e "${PUSH_BEFORE_SHA}^{commit}" 2>/dev/null; then
+            range="${PUSH_BEFORE_SHA}..${GITHUB_SHA}"
+          else
+            # new branch/tag, or force push: scan every commit that is not on the default branch
+            range="origin/${DEFAULT_BRANCH}..${GITHUB_SHA}"
+          fi
+          echo "Scanning commits in ${range}"
+          gitleaks git --redact --verbose --exit-code 1 --log-opts="${range}" .
+
+  # 5. static analysis of code quality and security
+  codeql:
+    runs-on: ubuntu-24.04
+
+    permissions:
+      actions: read
+      contents: read
+      packages: read
+      security-events: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: wrapper
+          cache-read-only: true
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
+        with:
+          languages: java-kotlin
+          build-mode: manual
+          queries: security-and-quality
+
+      # CodeQL has to observe javac, so compile from scratch without the daemon or build cache;
+      # compiling the client also compiles the included builds it depends on (api, cache, gradle plugin)
+      - name: Compile
+        run: ./gradlew --no-daemon --no-build-cache --rerun-tasks ':client:compileJava' ':jshell:compileJava'
+
+      - name: Perform CodeQL analysis
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: /language:java-kotlin
+
+  # 6. report binary/source incompatible changes in runelite-api, which third party plugins build against,
+  #    compared to the previous release. Set API_COMPAT_ENFORCE to "true" to fail the job on them.
+  api-compatibility:
+    needs: build
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+
+    env:
+      API_COMPAT_ENFORCE: "false"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 11
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+
+      - name: Download runelite-api jar
+        uses: actions/download-artifact@v8
+        with:
+          name: runelite-api-jar
+          path: api-jar
+
+      - name: Check API compatibility
+        run: ./ci/api-compat.sh api-jar/runelite-api-*.jar build/api-compat
+
+      - name: Upload API compatibility report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: api-compat-report
+          path: build/api-compat/
+          retention-days: 7
+
+  # 7. build the docker image and scan it, only once everything above has passed
+  docker:
+    needs: [ build, test, vulnerability-scan, secret-scan, codeql, api-compatibility ]
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download client jar
+        uses: actions/download-artifact@v8
+        with:
+          name: client-shaded-jar
+          path: runelite-client/build/libs
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          load: true
+          tags: runelite:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # CycloneDX list of everything in the image: OS packages, the JRE and the jars bundled in the client
+      - name: Generate SBOM
+        run: >-
+          docker run --rm
+          -v /var/run/docker.sock:/var/run/docker.sock
+          -v "$PWD:/out"
+          aquasec/trivy:0.76.2
+          image
+          --timeout 15m
+          --format cyclonedx
+          --output /out/sbom.cdx.json
+          runelite:${{ github.sha }}
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 30
+
+      # the client jar is already covered by the vulnerability-scan job, so only scan the OS packages here
+      - name: Scan Docker image
+        run: >-
+          docker run --rm
+          -v /var/run/docker.sock:/var/run/docker.sock
+          aquasec/trivy:0.76.2
+          image
+          --timeout 15m
+          --skip-files /opt/runelite/runelite.jar
+          --pkg-types os
+          --scanners vuln
+          --severity HIGH,CRITICAL
+          --ignore-unfixed
+          --exit-code 1
+          runelite:${{ github.sha }}

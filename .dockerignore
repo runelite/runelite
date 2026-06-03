@@ -1,0 +1,3 @@
+# The image only needs the shaded client jar; exclude everything else from the build context.
+*
+!runelite-client/build/libs/client-*-shaded.jar
