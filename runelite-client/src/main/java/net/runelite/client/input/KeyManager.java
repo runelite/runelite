@@ -25,7 +25,12 @@
 package net.runelite.client.input;
 
 import java.awt.event.KeyEvent;
+import java.util.Collections;
+import java.util.IdentityHashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
@@ -42,15 +47,20 @@ import net.runelite.client.eventbus.Subscribe;
 public class KeyManager
 {
 	private final Client client;
+	private final ChatboxInputManager chatboxInputManager;
 
 	@Inject
-	private KeyManager(@Nullable final Client client, final EventBus eventBus)
+	private KeyManager(@Nullable final Client client, final EventBus eventBus, final ChatboxInputManager chatboxInputManager)
 	{
 		this.client = client;
+		this.chatboxInputManager = chatboxInputManager;
 		eventBus.register(this);
 	}
 
 	private final List<KeyListener> keyListeners = new CopyOnWriteArrayList<>();
+	// Held physical keys, each with the listeners its first press was withheld from, so their release is withheld too.
+	// Registration and focus changes can arrive outside the AWT dispatch thread.
+	private final Map<Long, Set<KeyListener>> withheldKeys = new ConcurrentHashMap<>();
 
 	public void registerKeyListener(KeyListener keyListener)
 	{
@@ -66,6 +76,7 @@ public class KeyManager
 		final boolean unregistered = keyListeners.remove(keyListener);
 		if (unregistered)
 		{
+			withheldKeys.values().forEach(listeners -> listeners.remove(keyListener));
 			log.debug("Unregistered key listener: {}", keyListener);
 		}
 	}
@@ -77,10 +88,43 @@ public class KeyManager
 			return;
 		}
 
+		final boolean enabled = chatboxInputManager.isEnabled();
+		// When disabled, only finish tracking keys held across the settings change.
+		Set<KeyListener> withheld = withheldKeys.isEmpty() ? null : withheldKeys.get(physicalKey(keyEvent));
+		final boolean repeat = withheld != null;
+		final boolean chatInput = enabled && chatboxInputManager.processKeyPressed(keyEvent, repeat);
+		if (enabled && !repeat)
+		{
+			withheld = chatInput || keyEvent.isConsumed()
+				? Collections.synchronizedSet(Collections.newSetFromMap(new IdentityHashMap<>()))
+				: Collections.emptySet();
+			if (keyEvent.isConsumed())
+			{
+				// No listener saw this press, so none should see its release either.
+				withheld.addAll(keyListeners);
+			}
+			withheldKeys.put(physicalKey(keyEvent), withheld);
+		}
+
+		if (keyEvent.isConsumed())
+		{
+			return;
+		}
+
 		for (KeyListener keyListener : keyListeners)
 		{
-			if (!shouldProcess(keyListener))
+			if (!shouldProcess(keyListener) || repeat && withheld.contains(keyListener))
 			{
+				continue;
+			}
+
+			if (chatInput && (keyEvent.isConsumed() || !keyListener.isEnabledOnChatInput()))
+			{
+				// Only a withheld first press withholds the release; auto-repeat of a key held before typing does not.
+				if (!repeat)
+				{
+					withheld.add(keyListener);
+				}
 				continue;
 			}
 
@@ -90,13 +134,23 @@ public class KeyManager
 			if (keyEvent.isConsumed())
 			{
 				log.debug("Consuming key pressed {} for key listener {}", keyEvent.paramString(), keyListener);
-				break;
+				// Finish recording listeners that missed the first press even if a chat input consumed it.
+				if (!chatInput || repeat)
+				{
+					break;
+				}
 			}
 		}
 	}
 
 	public void processKeyReleased(KeyEvent keyEvent)
 	{
+		final Set<KeyListener> withheld = withheldKeys.isEmpty() ? null : withheldKeys.remove(physicalKey(keyEvent));
+
+		if (withheld != null)
+		{
+			chatboxInputManager.processKeyReleased(keyEvent);
+		}
 		if (keyEvent.isConsumed())
 		{
 			return;
@@ -104,7 +158,7 @@ public class KeyManager
 
 		for (KeyListener keyListener : keyListeners)
 		{
-			if (!shouldProcess(keyListener))
+			if (!shouldProcess(keyListener) || withheld != null && withheld.contains(keyListener))
 			{
 				continue;
 			}
@@ -127,9 +181,15 @@ public class KeyManager
 			return;
 		}
 
+		final boolean chatInput = chatboxInputManager.processKeyTyped(keyEvent);
+		if (keyEvent.isConsumed())
+		{
+			return;
+		}
+
 		for (KeyListener keyListener : keyListeners)
 		{
-			if (!shouldProcess(keyListener))
+			if (!shouldProcess(keyListener) || chatInput && !keyListener.isEnabledOnChatInput())
 			{
 				continue;
 			}
@@ -162,11 +222,17 @@ public class KeyManager
 		return true;
 	}
 
+	private static long physicalKey(KeyEvent event)
+	{
+		return ((long) event.getKeyCode() << 32) | event.getKeyLocation();
+	}
+
 	@Subscribe
 	private void onFocusChanged(FocusChanged event)
 	{
 		if (!event.isFocused())
 		{
+			withheldKeys.clear();
 			for (KeyListener keyListener : keyListeners)
 			{
 				keyListener.focusLost();

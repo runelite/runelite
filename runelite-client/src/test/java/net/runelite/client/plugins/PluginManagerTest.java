@@ -52,6 +52,7 @@ import net.runelite.client.RuntimeConfigLoader;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.ConfigManager;
+import net.runelite.client.config.RuneLiteConfig;
 import net.runelite.client.eventbus.EventBus;
 import okhttp3.OkHttpClient;
 import static org.junit.Assert.assertEquals;
@@ -65,6 +66,8 @@ import static org.mockito.ArgumentMatchers.any;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.MockitoJUnitRunner;
 
@@ -134,6 +137,40 @@ public class PluginManagerTest
 				configClasses.add(clazz);
 			}
 		}
+	}
+
+	@Test
+	public void testPressToChatMigration()
+	{
+		PluginManager manager = RuneLite.getInjector().getInstance(PluginManager.class);
+		String group = RuneLiteConfig.GROUP_NAME;
+		when(configManager.getConfiguration(group, "keyremappingplugin")).thenReturn("true", "false", null);
+
+		// Loading just a subset of plugins must not migrate the profile.
+		manager.loadDefaultPluginConfiguration(List.of());
+		verify(configManager, never()).getConfiguration(group, "keyremappingplugin");
+
+		// Each profile inherits its own Key Remapping setting once.
+		manager.loadDefaultPluginConfiguration(null);
+		verify(configManager).setConfiguration(group, "pressEnterToChat", true);
+		manager.loadDefaultPluginConfiguration(null);
+		verify(configManager).setConfiguration(group, "pressEnterToChat", false);
+		// A new profile with no previous setting also defaults to unlocked.
+		manager.loadDefaultPluginConfiguration(null);
+		verify(configManager, Mockito.times(2)).setConfiguration(group, "pressEnterToChat", false);
+	}
+
+	@Test
+	public void testPressToChatPreservesExplicitChoice()
+	{
+		PluginManager manager = RuneLite.getInjector().getInstance(PluginManager.class);
+		String group = RuneLiteConfig.GROUP_NAME;
+		when(configManager.getConfiguration(group, "pressEnterToChat")).thenReturn("false", "true");
+		manager.loadDefaultPluginConfiguration(null);
+		manager.loadDefaultPluginConfiguration(null);
+		verify(configManager, never()).getConfiguration(group, "keyremappingplugin");
+		verify(configManager, never()).setConfiguration(group, "pressEnterToChat", true);
+		verify(configManager, never()).setConfiguration(group, "pressEnterToChat", false);
 	}
 
 	@Test
