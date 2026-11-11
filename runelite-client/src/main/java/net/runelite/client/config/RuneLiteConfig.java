@@ -38,6 +38,7 @@ public interface RuneLiteConfig extends Config
 {
 	String GROUP_NAME = "runelite";
 	String SIDEBAR_SIDE = "sidebarSide";
+	String APP_INTERFACE_FONT = "appInterfaceFont";
 	String GAME_SIZE = "gameSize";
 	String LOCK_WINDOW_SIZE = "lockWindowSize";
 	String CONTAIN_IN_SCREEN = "containInScreen2";
@@ -66,6 +67,18 @@ public interface RuneLiteConfig extends Config
 		position = 2
 	)
 	String overlaySettings = "overlaySettings";
+
+	@ConfigItem(
+		keyName = APP_INTERFACE_FONT,
+		name = "App interface font",
+		description = "Font for RuneLite panels and controls. Does not change game or overlay text.",
+		position = 48,
+		section = windowSettings
+	)
+	default FontType appInterfaceFont()
+	{
+		return FontType.REGULAR;
+	}
 
 	@ConfigItem(
 		keyName = GAME_SIZE,

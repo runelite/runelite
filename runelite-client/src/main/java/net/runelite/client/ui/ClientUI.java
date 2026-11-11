@@ -201,6 +201,9 @@ public class ClientUI
 		var key = event.getKey();
 		switch (key)
 		{
+			case RuneLiteConfig.APP_INTERFACE_FONT:
+				SwingUtilities.invokeLater(() -> AppFontManager.apply(config.appInterfaceFont().getFont()));
+				break;
 			case RuneLiteConfig.SIDEBAR_SIDE:
 				SwingUtilities.invokeLater(this::updateSidebar);
 				break;
@@ -255,16 +258,22 @@ public class ClientUI
 	}
 
 	/**
+	 * Apply the optional interface font before plugins cache fonts in their controls.
+	 */
+	public void initLookAndFeel() throws Exception
+	{
+		SwingUtilities.invokeAndWait(() -> RuneLiteLAF.setup(config.appInterfaceFont().getFont()));
+	}
+
+	/**
 	 * Initialize UI.
 	 */
 	public void init() throws Exception
 	{
 		SwingUtilities.invokeAndWait(() ->
 		{
-			// Set some sensible swing defaults
+			// The theme is installed before plugin construction so inherited fonts are app-owned.
 			setupDefaults();
-
-			RuneLiteLAF.setup();
 
 			// Create main window
 			frame = new ContainableFrame();
