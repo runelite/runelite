@@ -24,6 +24,8 @@
  */
 package net.runelite.client.plugins.hunter;
 
+import com.google.common.collect.BiMap;
+import com.google.common.collect.ImmutableBiMap;
 import com.google.inject.Provides;
 import java.time.Instant;
 import java.util.HashMap;
@@ -42,7 +44,9 @@ import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.GameObjectSpawned;
 import net.runelite.api.events.GameTick;
+import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.gameval.ObjectID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.Notifier;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -76,6 +80,29 @@ public class HunterPlugin extends Plugin
 
 	@Getter
 	private final Map<WorldPoint, HunterTrap> traps = new HashMap<>();
+
+	private static final BiMap<Integer, Integer> CRAB_TRAP_VARBITS = new ImmutableBiMap.Builder<Integer, Integer>()
+		.put(VarbitID.CRAB_TRAP_PANDEMONIUM_1, ObjectID.CRAB_TRAP_PANDEMONIUM_1)
+		.put(VarbitID.CRAB_TRAP_PANDEMONIUM_2, ObjectID.CRAB_TRAP_PANDEMONIUM_2)
+		.put(VarbitID.CRAB_TRAP_PANDEMONIUM_3, ObjectID.CRAB_TRAP_PANDEMONIUM_3)
+		.put(VarbitID.CRAB_TRAP_PANDEMONIUM_4, ObjectID.CRAB_TRAP_PANDEMONIUM_4)
+		.put(VarbitID.CRAB_TRAP_PANDEMONIUM_5, ObjectID.CRAB_TRAP_PANDEMONIUM_5)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_NORTH_1, ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_1)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_NORTH_2, ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_2)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_NORTH_3, ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_3)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_NORTH_4, ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_4)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_NORTH_5, ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_5)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_EAST_1, ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_1)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_EAST_2, ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_2)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_EAST_3, ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_3)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_EAST_4, ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_4)
+		.put(VarbitID.CRAB_TRAP_GREAT_CONCH_EAST_5, ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_5)
+		.put(VarbitID.CRAB_TRAP_CROWN_JEWEL_1, ObjectID.CRAB_TRAP_CROWN_JEWEL_1)
+		.put(VarbitID.CRAB_TRAP_CROWN_JEWEL_2, ObjectID.CRAB_TRAP_CROWN_JEWEL_2)
+		.put(VarbitID.CRAB_TRAP_CROWN_JEWEL_3, ObjectID.CRAB_TRAP_CROWN_JEWEL_3)
+		.put(VarbitID.CRAB_TRAP_CROWN_JEWEL_4, ObjectID.CRAB_TRAP_CROWN_JEWEL_4)
+		.put(VarbitID.CRAB_TRAP_CROWN_JEWEL_5, ObjectID.CRAB_TRAP_CROWN_JEWEL_5)
+		.build();
 
 	private WorldPoint lastTickLocalPlayerLocation;
 
@@ -123,7 +150,32 @@ public class HunterPlugin extends Plugin
 					traps.put(trapLocation, new HunterTrap(gameObject));
 				}
 				break;
-
+			case ObjectID.CRAB_TRAP_CROWN_JEWEL_1:
+			case ObjectID.CRAB_TRAP_CROWN_JEWEL_2:
+			case ObjectID.CRAB_TRAP_CROWN_JEWEL_3:
+			case ObjectID.CRAB_TRAP_CROWN_JEWEL_4:
+			case ObjectID.CRAB_TRAP_CROWN_JEWEL_5:
+			case ObjectID.CRAB_TRAP_PANDEMONIUM_1:
+			case ObjectID.CRAB_TRAP_PANDEMONIUM_2:
+			case ObjectID.CRAB_TRAP_PANDEMONIUM_3:
+			case ObjectID.CRAB_TRAP_PANDEMONIUM_4:
+			case ObjectID.CRAB_TRAP_PANDEMONIUM_5:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_1:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_2:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_3:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_4:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_NORTH_5:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_1:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_2:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_3:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_4:
+			case ObjectID.CRAB_TRAP_GREAT_CONCH_EAST_5:
+				HunterTrap crabTrap = new HunterTrap(gameObject, CRAB_TRAP_VARBITS.inverse().get(gameObject.getId()));
+				// crab traps do not expire, so we will ignore the pie timer
+				crabTrap.setIgnoreTimer(true);
+				updateCrabTrapState(crabTrap);
+				traps.put(trapLocation, crabTrap);
+				break;
 			case ObjectID.HUNTING_IMPTRAP_EMPTY: // Imp box placed
 			case ObjectID.HUNTING_BOXTRAP_EMPTY: // Box trap placed
 			case ObjectID.HUNTING_OJIBWAY_TRAP: // Bird snare placed
@@ -218,6 +270,16 @@ public class HunterPlugin extends Plugin
 			case ObjectID.HUNTING_OJIBWAY_TRAP_BROKEN: //Empty box trap
 			case ObjectID.HUNTING_DEADFALL_BOULDER: //Empty deadfall trap
 			case ObjectID.HUNTING_SAPLING_FAILED_MOUNTAIN: //Empty net trap
+			case ObjectID.HUNTING_SAPLING_NET_RESET_SWAMP:
+			case ObjectID.HUNTING_SAPLING_NET_RESET_ORANGE:
+			case ObjectID.HUNTING_SAPLING_NET_RESET_RED:
+			case ObjectID.HUNTING_SAPLING_NET_RESET_BLACK:
+			case ObjectID.HUNTING_SAPLING_NET_RESET_MOUNTAIN:
+			case ObjectID.HUNTING_SAPLING_UP_RESET_SWAMP:
+			case ObjectID.HUNTING_SAPLING_UP_RESET_ORANGE:
+			case ObjectID.HUNTING_SAPLING_UP_RESET_RED:
+			case ObjectID.HUNTING_SAPLING_UP_RESET_BLACK:
+			case ObjectID.HUNTING_SAPLING_UP_RESET_MOUNTAIN:
 				if (myTrap != null)
 				{
 					myTrap.setState(HunterTrap.State.EMPTY);
@@ -306,6 +368,19 @@ public class HunterPlugin extends Plugin
 					myTrap.setState(HunterTrap.State.TRANSITION);
 				}
 				break;
+		}
+	}
+
+	@Subscribe
+	public void onVarbitChanged(VarbitChanged event)
+	{
+		int varbitId = event.getVarbitId();
+		if (CRAB_TRAP_VARBITS.containsKey(varbitId))
+		{
+			traps.values().stream()
+				.filter(trap -> trap.getVarbitId() == varbitId)
+				.findFirst()
+				.ifPresent(this::updateCrabTrapState);
 		}
 	}
 
@@ -404,5 +479,30 @@ public class HunterPlugin extends Plugin
 		{
 			overlay.updateConfig();
 		}
+	}
+
+	private void updateCrabTrapState(HunterTrap trap)
+	{
+		int stateValue = client.getVarbitValue(trap.getVarbitId());
+
+		HunterTrap.State state;
+		if (stateValue == 0)
+		{
+			state = HunterTrap.State.NOT_PLACED;
+		}
+		else if (stateValue == 1)
+		{
+			state = HunterTrap.State.EMPTY;
+		}
+		else if (stateValue == 2)
+		{
+			state = HunterTrap.State.OPEN;
+		}
+		else
+		{
+			state = HunterTrap.State.FULL;
+		}
+
+		trap.setState(state);
 	}
 }

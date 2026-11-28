@@ -732,20 +732,27 @@ public interface Client extends OAuthApi, GameEngine
 	int[] getServerVarps();
 
 	/**
+	 * Gets an array of all client varplayers.
+	 *
+	 * @return local player variables
+	 */
+	@VisibleForDevtools
+	long[] getVarpsLong();
+
+	/**
+	 * Get an array of all server varplayers. These vars are only
+	 * modified by the server, and so represent the server's idea of
+	 * the varp values.
+	 * @return the server varps
+	 */
+	@VisibleForDevtools
+	long[] getServerVarpsLong();
+
+	/**
 	 * Gets an array of all client variables.
 	 */
 	@VisibleForDevtools
 	Map<Integer, Object> getVarcMap();
-
-	/**
-	 * Gets a value corresponding to the passed varbit.
-	 *
-	 * @param varbit the varbit id
-	 * @return the value
-	 * @see Client#getVarbitValue(int)
-	 */
-	@Deprecated
-	int getVar(@Varbit int varbit);
 
 	/**
 	 * Gets the value of the given varbit.
@@ -783,6 +790,39 @@ public interface Client extends OAuthApi, GameEngine
 	 * @return the value
 	 */
 	int getServerVarpValue(@Varp int varpId);
+
+	/**
+	 * Sets the value of a VarPlayer
+	 * @param varpId the VarPlayer id
+	 * @param value the value
+	 */
+	void setVarpValue(@Varp int varpId, int value);
+
+	/**
+	 * Gets the value of a given VarPlayer.
+	 *
+	 * @param varpId the VarPlayer id
+	 * @return the value
+	 */
+	long getVarpLongValue(@Varp int varpId);
+
+	/**
+	 * Gets the value of a given VarPlayer.
+	 * This returns the server's idea of the value, not the client's. This is
+	 * specifically the last value set by the server regardless of changes to
+	 * the var by the client.
+	 *
+	 * @param varpId the VarPlayer id
+	 * @return the value
+	 */
+	long getServerVarpLongValue(@Varp int varpId);
+
+	/**
+	 * Sets the value of a VarPlayer
+	 * @param varpId the VarPlayer id
+	 * @param value the value
+	 */
+	void setVarpLongValue(@Varp int varpId, long value);
 
 	/**
 	 * Gets the value of a given VarClientInt
@@ -1119,9 +1159,6 @@ public interface Client extends OAuthApi, GameEngine
 	ModelData mergeModels(ModelData[] models, int length);
 	ModelData mergeModels(ModelData ...models);
 
-	Model mergeModels(Model[] models, int length);
-	Model mergeModels(Model... models);
-
 	/**
 	 * Loads and lights a model from the cache
 	 *
@@ -1169,44 +1206,57 @@ public interface Client extends OAuthApi, GameEngine
 	 * and player-generated (e.g. mining, woodcutting) sound effects are
 	 * normally played.
 	 *
-	 * @param id the ID of the sound to play. Any int is allowed, but see
-	 * {@link SoundEffectID} for some common ones
+	 * @param id the ID of the sound effect to play
+	 * @see net.runelite.api.gameval.SoundEffectID
 	 */
 	void playSoundEffect(int id);
 
 	/**
 	 * Play a sound effect from some point in the world.
 	 *
-	 * @param id the ID of the sound to play. Any int is allowed, but see
-	 * {@link SoundEffectID} for some common ones
+	 * @param id the ID of the sound effect to play
 	 * @param x the ground coordinate on the x axis
 	 * @param y the ground coordinate on the y axis
-	 * @param range the number of tiles away that the sound can be heard
-	 * from
+	 * @param range the number of tiles away that the sound can be heard from
+	 * @see net.runelite.api.gameval.SoundEffectID
 	 */
 	void playSoundEffect(int id, int x, int y, int range);
 
 	/**
 	 * Play a sound effect from some point in the world.
 	 *
-	 * @param id the ID of the sound to play. Any int is allowed, but see
-	 * {@link SoundEffectID} for some common ones
+	 * @param id the ID of the sound effect to play
 	 * @param x the ground coordinate on the x axis
 	 * @param y the ground coordinate on the y axis
-	 * @param range the number of tiles away that the sound can be heard
-	 * from
+	 * @param range the number of tiles away that the sound can be heard from
 	 * @param delay the amount of frames before the sound starts playing
+	 * @see net.runelite.api.gameval.SoundEffectID
 	 */
 	void playSoundEffect(int id, int x, int y, int range, int delay);
 
 	/**
 	 * Plays a sound effect, even if the player's sound effect volume is muted.
 	 *
-	 * @param id     the ID of the sound effect - {@link SoundEffectID}
+	 * @param id     the ID of the sound effect to play
 	 * @param volume the volume to play the sound effect at, see {@link SoundEffectVolume} for values used
 	 *               in the settings interface. if the sound effect volume is not muted, uses the set volume
+	 * @see net.runelite.api.gameval.SoundEffectID
 	 */
 	void playSoundEffect(int id, int volume);
+
+	/**
+	 * Get the currently playing ambient sound
+	 * @see net.runelite.api.gameval.AmbientSoundID
+	 * @return
+	 */
+	@Nullable
+	AmbientSoundComposition getAmbientSound();
+
+	/**
+	 * Set the currently playing ambient sound
+	 * @param ambientSound
+	 */
+	void setAmbientSound(AmbientSoundComposition ambientSound);
 
 	/**
 	 * Get the currently playing midi requests.
@@ -2417,4 +2467,11 @@ public interface Client extends OAuthApi, GameEngine
 
 	@Nullable
 	FileDescriptor getSocketFD();
+
+	/**
+	 * Expand macros such as @mes_hl_blu@, @blu@, etc. with their corresponding values, eg. &lt;col=0000ff&gt;
+	 */
+	String macroExpand(String s);
+
+	void switchJagexAccount(String sessionId, String characterId, String displayName);
 }

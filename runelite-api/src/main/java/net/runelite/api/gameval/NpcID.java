@@ -1515,10 +1515,6 @@ public final class NpcID
 	 * Ayesha
 	 */
 	public static final int FARMING_GARDENER_CACTUS = 310;
-
-	/**
-	 * Ironman tutor
-	 */
 	public static final int IRONMAN_TUTOR_1 = 311;
 
 	/**
@@ -5975,10 +5971,6 @@ public final class NpcID
 	 * fluffie
 	 */
 	public static final int EYEGLO_FLUFFIE_REVEALED = 1258;
-
-	/**
-	 * Odd Old Man
-	 */
 	public static final int RAG_ODD_OLD_MAN = 1259;
 
 	/**
@@ -15176,66 +15168,58 @@ public final class NpcID
 	 * Frincos
 	 */
 	public static final int FRINCOS = 3215;
+	public static final int BAW_BEA_MULTI = 3216;
 
 	/**
-	 * Melee combat tutor
+	 * Farmer Bea
 	 */
-	public static final int AIDE_TUTOR_MELEE = 3216;
+	public static final int BAW_BEA = 3217;
 
 	/**
-	 * Ranged combat tutor
+	 * Farmer Bea
 	 */
-	public static final int AIDE_TUTOR_RANGING = 3217;
+	public static final int BAW_BEA_3OPS = 3218;
+	public static final int BAW_BEE_DEALER_MULTI = 3219;
 
 	/**
-	 * Magic combat tutor
+	 * Bee dealer
 	 */
-	public static final int AIDE_TUTOR_MAGIC = 3218;
+	public static final int BAW_BEE_DEALER = 3220;
 
 	/**
-	 * Cooking tutor
+	 * Farmer Bea
 	 */
-	public static final int AIDE_TUTOR_COOKING = 3219;
+	public static final int BAW_BEA_CUTSCENE = 3221;
 
 	/**
-	 * Crafting tutor
+	 * Swarm of wasps
 	 */
-	public static final int AIDE_TUTOR_CRAFTING = 3220;
+	public static final int BAW_WASP_SWARM_CUTSCENE = 3222;
 
 	/**
-	 * Fishing tutor
+	 * Swarm of killer wasps
 	 */
-	public static final int AIDE_TUTOR_FISHING = 3221;
+	public static final int BAW_KILLER_WASP_SWARM_CUTSCENE = 3223;
 
 	/**
-	 * Mining tutor
+	 * Honey Buzzard
 	 */
-	public static final int AIDE_TUTOR_MINING = 3222;
+	public static final int BAW_HONEY_BUZZARD_CUTSCENE = 3224;
 
 	/**
-	 * Prayer tutor
+	 * Black Honey Buzzard
 	 */
-	public static final int AIDE_TUTOR_PRAYER = 3223;
+	public static final int BAW_BLACK_HONEY_BUZZARD_CUTSCENE = 3225;
 
 	/**
-	 * Smithing apprentice
+	 * Swarm of wasps
 	 */
-	public static final int AIDE_TUTOR_SMITHING_APPRENTICE = 3224;
+	public static final int BAW_WASP_SWARM = 3226;
 
 	/**
-	 * Master smithing tutor
+	 * Swarm of wasps (furious)
 	 */
-	public static final int AIDE_TUTOR_SMITHING_MASTER = 3225;
-
-	/**
-	 * Woodsman tutor
-	 */
-	public static final int AIDE_TUTOR_WOODSMAN = 3226;
-
-	/**
-	 * Banker tutor
-	 */
-	public static final int AIDE_TUTOR_BANKER = 3227;
+	public static final int BAW_WASP_SWARM_FURIOUS = 3227;
 	public static final int RCU_ZAMMY_MAGE1 = 3228;
 	public static final int RCU_ZAMMY_MAGE1_EDGE = 3229;
 	public static final int MULTI_SKIPPY = 3230;
@@ -20702,12 +20686,12 @@ public final class NpcID
 	public static final int ANMA_GHOST_FARMER_MULTI = 4415;
 
 	/**
-	 * Tree
+	 * &#60;col=00ffff&#62;Tree&#60;/col&#62;
 	 */
 	public static final int NASTY_TREE_UNCHOPPABLE = 4416;
 
 	/**
-	 * Undead tree
+	 * &#60;col=00ffff&#62;Undead tree&#60;/col&#62;
 	 */
 	public static final int NASTY_TREE_CHOPPABLE = 4417;
 	public static final int NASTY_TREE = 4418;
@@ -25773,9 +25757,9 @@ public final class NpcID
 	public static final int DIARY_FLAX_KEEPER = 5522;
 
 	/**
-	 * Hatius Cosaintus
+	 * Swarm of killer wasps
 	 */
-	public static final int HATIUS_LUMBRIDGE_DIARY = 5523;
+	public static final int BAW_KILLER_WASP_SWARM = 5523;
 
 	/**
 	 * Sir Rebral
@@ -34127,10 +34111,6 @@ public final class NpcID
 	 * Hugor
 	 */
 	public static final int KW_HUGOR = 7478;
-
-	/**
-	 * Lan the Butcher
-	 */
 	public static final int KW_BUTCHER_LAN = 7479;
 
 	/**
@@ -38912,10 +38892,6 @@ public final class NpcID
 	 * Felfiz Yaryus
 	 */
 	public static final int FARMING_GUILD_ANIMA_GARDENER = 8595;
-
-	/**
-	 * Keith
-	 */
 	public static final int KEBOS_FARMER_1 = 8596;
 	public static final int GA_MARY = 8597;
 
@@ -39135,9 +39111,9 @@ public final class NpcID
 	public static final int _3RD_AGE_RING_TRANSMOG = 8664;
 
 	/**
-	 * Arthur the Clue Hunter
+	 * Swarm of killer wasps (furious)
 	 */
-	public static final int AIDE_TUTOR_CLUES = 8665;
+	public static final int BAW_KILLER_WASP_SWARM_FURIOUS = 8665;
 
 	/**
 	 * Banker
@@ -70763,5 +70739,2678 @@ public final class NpcID
 	 * Frenzied fishing spot
 	 */
 	public static final int FISHING_SPOT_AERIAL_LARGE = 16346;
+
+	/**
+	 * Lowerniel Drakan
+	 */
+	public static final int LOWERNIEL_DRAKAN_ANIMATION_TEST = 16347;
+
+	/**
+	 * Durial321
+	 */
+	public static final int LANSCAPE_DURIAL321_MUDPIE = 16348;
+
+	/**
+	 * Wise Old Man
+	 */
+	public static final int LANSCAPE_WISE_OLD_MAN_MUDPIE = 16349;
+
+	/**
+	 * Aggressive black dragon
+	 */
+	public static final int LANSCAPE_BLACK_DRAGON1 = 16350;
+
+	/**
+	 * Aggressive black dragon
+	 */
+	public static final int LANSCAPE_BLACK_DRAGON2 = 16351;
+
+	/**
+	 * Aggressive black dragon
+	 */
+	public static final int LANSCAPE_BLACK_DRAGON3 = 16352;
+
+	/**
+	 * Gary Gilbert
+	 */
+	public static final int LANSCAPE_FINALE_SHOP_NPC = 16353;
+
+	/**
+	 * Giant Mole (Zamorak)
+	 */
+	public static final int MOLE_GIANT_ZAMORAK = 16354;
+
+	/**
+	 * Giant Mole (Saradomin)
+	 */
+	public static final int MOLE_GIANT_SARADOMIN = 16355;
+
+	/**
+	 * Giant Mole (Guthix)
+	 */
+	public static final int MOLE_GIANT_GUTHIX = 16356;
+
+	/**
+	 * Giant Mole (Bandos)
+	 */
+	public static final int MOLE_GIANT_BANDOS = 16357;
+
+	/**
+	 * &#60;col=00ffff&#62;Mud&#60;/col&#62;
+	 */
+	public static final int LANSCAPE_MOLE_STICKY_MUD_NPC = 16358;
+	public static final int TOB_DOG_STRANGER_MULTI = 16359;
+
+	/**
+	 * Mysterious Stranger
+	 */
+	public static final int TOB_DOG_STRANGER = 16360;
+
+	/**
+	 * Labrador
+	 */
+	public static final int LABRADOR_YELLOW = 16361;
+
+	/**
+	 * Labrador
+	 */
+	public static final int LABRADOR_BROWN = 16362;
+
+	/**
+	 * Labrador
+	 */
+	public static final int LABRADOR_BLACK = 16363;
+
+	/**
+	 * Chihuahua
+	 */
+	public static final int CHIHUAHUA_TAN = 16364;
+
+	/**
+	 * Chihuahua
+	 */
+	public static final int CHIHUAHUA_WHITE = 16365;
+
+	/**
+	 * Chihuahua
+	 */
+	public static final int CHIHUAHUA_TOASTED = 16366;
+
+	/**
+	 * Border Collie
+	 */
+	public static final int COLLIE_CHOCO = 16367;
+
+	/**
+	 * Border Collie
+	 */
+	public static final int COLLIE_MERLE = 16368;
+
+	/**
+	 * Border Collie
+	 */
+	public static final int COLLIE_BW = 16369;
+
+	/**
+	 * Corgi
+	 */
+	public static final int CORGI_TAN = 16370;
+
+	/**
+	 * Corgi
+	 */
+	public static final int CORGI_YELLOW = 16371;
+
+	/**
+	 * Corgi
+	 */
+	public static final int CORGI_TOASTED = 16372;
+
+	/**
+	 * Greyhound
+	 */
+	public static final int GREYHOUND_TAN = 16373;
+
+	/**
+	 * Greyhound
+	 */
+	public static final int GREYHOUND_GREY = 16374;
+
+	/**
+	 * Greyhound
+	 */
+	public static final int GREYHOUND_CREAM = 16375;
+
+	/**
+	 * Husky
+	 */
+	public static final int HUSKY_BW = 16376;
+
+	/**
+	 * Husky
+	 */
+	public static final int HUSKY_GREY = 16377;
+
+	/**
+	 * Husky
+	 */
+	public static final int HUSKY_CHOCO = 16378;
+
+	/**
+	 * Pug
+	 */
+	public static final int PUG_FAWN = 16379;
+
+	/**
+	 * Pug
+	 */
+	public static final int PUG_BROWN = 16380;
+
+	/**
+	 * Pug
+	 */
+	public static final int PUG_BLACK = 16381;
+
+	/**
+	 * Samoyed
+	 */
+	public static final int SAMOYED_WHITE = 16382;
+
+	/**
+	 * Samoyed
+	 */
+	public static final int SAMOYED_YELLOW = 16383;
+
+	/**
+	 * Samoyed
+	 */
+	public static final int SAMOYED_BLACK = 16384;
+
+	/**
+	 * Bernese Mountain Dog
+	 */
+	public static final int SHEPARD_CHOCO = 16385;
+
+	/**
+	 * Bernese Mountain Dog
+	 */
+	public static final int SHEPARD_MERLE = 16386;
+
+	/**
+	 * Bernese Mountain Dog
+	 */
+	public static final int SHEPARD_TOASTED = 16387;
+
+	/**
+	 * Shiba
+	 */
+	public static final int SHIBA_TAN = 16388;
+
+	/**
+	 * Shiba
+	 */
+	public static final int SHIBA_WHITE = 16389;
+
+	/**
+	 * Shiba
+	 */
+	public static final int SHIBA_TOASTED = 16390;
+
+	/**
+	 * Spaniel
+	 */
+	public static final int SPANIEL_RED = 16391;
+
+	/**
+	 * Spaniel
+	 */
+	public static final int SPANIEL_WHITE = 16392;
+
+	/**
+	 * Spaniel
+	 */
+	public static final int SPANIEL_BLACK = 16393;
+
+	/**
+	 * Yorkie
+	 */
+	public static final int YORKIE_BROWN = 16394;
+
+	/**
+	 * Yorkie
+	 */
+	public static final int YORKIE_WHITE = 16395;
+
+	/**
+	 * Yorkie
+	 */
+	public static final int YORKIE_YELLOW = 16396;
+	public static final int CHIHUAHUA_WANDER_MULTI = 16397;
+
+	/**
+	 * Chihuahua
+	 */
+	public static final int CHIHUAHUA_WANDER = 16398;
+	public static final int COLLIE_WANDER_MULTI = 16399;
+
+	/**
+	 * Border Collie
+	 */
+	public static final int COLLIE_WANDER = 16400;
+	public static final int CORGI_WANDER_MULTI = 16401;
+
+	/**
+	 * Corgi
+	 */
+	public static final int CORGI_WANDER = 16402;
+	public static final int GREYHOUND_WANDER_MULTI = 16403;
+
+	/**
+	 * Greyhound
+	 */
+	public static final int GREYHOUND_WANDER = 16404;
+	public static final int SAMOYED_WANDER_MULTI = 16405;
+
+	/**
+	 * Samoyed
+	 */
+	public static final int SAMOYED_WANDER = 16406;
+	public static final int SHEPARD_WANDER_MULTI = 16407;
+
+	/**
+	 * Bernese Mountain Dog
+	 */
+	public static final int SHEPARD_WANDER = 16408;
+	public static final int SHIBA_WANDER_MULTI = 16409;
+
+	/**
+	 * Shiba
+	 */
+	public static final int SHIBA_WANDER = 16410;
+	public static final int HUSKY_WANDER_MULTI = 16411;
+
+	/**
+	 * Husky
+	 */
+	public static final int HUSKY_WANDER = 16412;
+	public static final int YORKIE_WANDER_MULTI = 16413;
+
+	/**
+	 * Yorkie
+	 */
+	public static final int YORKIE_WANDER = 16414;
+	public static final int CHIHUAHUA_SHELTER_MULTI = 16415;
+
+	/**
+	 * Leo
+	 */
+	public static final int CHIHUAHUA_SHELTER = 16416;
+	public static final int COLLIE_SHELTER_MULTI = 16417;
+
+	/**
+	 * Victor
+	 */
+	public static final int COLLIE_SHELTER = 16418;
+	public static final int CORGI_SHELTER_MULTI = 16419;
+
+	/**
+	 * Loot
+	 */
+	public static final int CORGI_SHELTER = 16420;
+	public static final int GREYHOUND_SHELTER_MULTI = 16421;
+
+	/**
+	 * Wrigley
+	 */
+	public static final int GREYHOUND_SHELTER = 16422;
+	public static final int SAMOYED_SHELTER_MULTI = 16423;
+
+	/**
+	 * Artsi
+	 */
+	public static final int SAMOYED_SHELTER = 16424;
+	public static final int SHEPARD_SHELTER_MULTI = 16425;
+
+	/**
+	 * Timber
+	 */
+	public static final int SHEPARD_SHELTER = 16426;
+	public static final int SHIBA_SHELTER_MULTI = 16427;
+
+	/**
+	 * Keanna
+	 */
+	public static final int SHIBA_SHELTER = 16428;
+	public static final int HUSKY_SHELTER_MULTI = 16429;
+
+	/**
+	 * Zoey
+	 */
+	public static final int HUSKY_SHELTER = 16430;
+	public static final int YORKIE_SHELTER_MULTI = 16431;
+
+	/**
+	 * Smoky
+	 */
+	public static final int YORKIE_SHELTER = 16432;
+
+	/**
+	 * Labrador puppy
+	 */
+	public static final int LABRADOR_YELLOW_PUPPY = 16433;
+
+	/**
+	 * Labrador puppy
+	 */
+	public static final int LABRADOR_CHOCO_PUPPY = 16434;
+
+	/**
+	 * Labrador puppy
+	 */
+	public static final int LABRADOR_BLACK_PUPPY = 16435;
+
+	/**
+	 * Husky puppy
+	 */
+	public static final int HUSKY_BW_PUPPY = 16436;
+
+	/**
+	 * Husky puppy
+	 */
+	public static final int HUSKY_GREY_PUPPY = 16437;
+
+	/**
+	 * Husky puppy
+	 */
+	public static final int HUSKY_CHOCO_PUPPY = 16438;
+
+	/**
+	 * Chihuahua puppy
+	 */
+	public static final int CHIHUAHUA_TAN_PUPPY = 16439;
+
+	/**
+	 * Chihuahua puppy
+	 */
+	public static final int CHIHUAHUA_WHITE_PUPPY = 16440;
+
+	/**
+	 * Chihuahua puppy
+	 */
+	public static final int CHIHUAHUA_TOASTED_PUPPY = 16441;
+
+	/**
+	 * Border Collie puppy
+	 */
+	public static final int COLLIE_CHOCO_PUPPY = 16442;
+
+	/**
+	 * Border Collie puppy
+	 */
+	public static final int COLLIE_MERLE_PUPPY = 16443;
+
+	/**
+	 * Border Collie puppy
+	 */
+	public static final int COLLIE_BW_PUPPY = 16444;
+
+	/**
+	 * Corgi puppy
+	 */
+	public static final int CORGI_TAN_PUPPY = 16445;
+
+	/**
+	 * Corgi puppy
+	 */
+	public static final int CORGI_YELLOW_PUPPY = 16446;
+
+	/**
+	 * Corgi puppy
+	 */
+	public static final int CORGI_TOASTED_PUPPY = 16447;
+
+	/**
+	 * Greyhound puppy
+	 */
+	public static final int GREYHOUND_TAN_PUPPY = 16448;
+
+	/**
+	 * Greyhound puppy
+	 */
+	public static final int GREYHOUND_GREY_PUPPY = 16449;
+
+	/**
+	 * Greyhound puppy
+	 */
+	public static final int GREYHOUND_CREAM_PUPPY = 16450;
+
+	/**
+	 * Pug puppy
+	 */
+	public static final int PUG_FAWN_PUPPY = 16451;
+
+	/**
+	 * Pug puppy
+	 */
+	public static final int PUG_BROWN_PUPPY = 16452;
+
+	/**
+	 * Pug puppy
+	 */
+	public static final int PUG_BLACK_PUPPY = 16453;
+
+	/**
+	 * Samoyed puppy
+	 */
+	public static final int SAMOYED_WHITE_PUPPY = 16454;
+
+	/**
+	 * Samoyed puppy
+	 */
+	public static final int SAMOYED_YELLOW_PUPPY = 16455;
+
+	/**
+	 * Samoyed puppy
+	 */
+	public static final int SAMOYED_BLACK_PUPPY = 16456;
+
+	/**
+	 * Bernese Mountain Dog puppy
+	 */
+	public static final int SHEPARD_CHOCO_PUPPY = 16457;
+
+	/**
+	 * Bernese Mountain Dog puppy
+	 */
+	public static final int SHEPARD_MERLE_PUPPY = 16458;
+
+	/**
+	 * Bernese Mountain Dog puppy
+	 */
+	public static final int SHEPARD_TOASTED_PUPPY = 16459;
+
+	/**
+	 * Shiba puppy
+	 */
+	public static final int SHIBA_TAN_PUPPY = 16460;
+
+	/**
+	 * Shiba puppy
+	 */
+	public static final int SHIBA_WHITE_PUPPY = 16461;
+
+	/**
+	 * Shiba puppy
+	 */
+	public static final int SHIBA_TOASTED_PUPPY = 16462;
+
+	/**
+	 * Spaniel puppy
+	 */
+	public static final int SPANIEL_RED_PUPPY = 16463;
+
+	/**
+	 * Spaniel puppy
+	 */
+	public static final int SPANIEL_WHITE_PUPPY = 16464;
+
+	/**
+	 * Spaniel puppy
+	 */
+	public static final int SPANIEL_BLACK_PUPPY = 16465;
+
+	/**
+	 * Yorkie puppy
+	 */
+	public static final int YORKIE_BROWN_PUPPY = 16466;
+
+	/**
+	 * Yorkie puppy
+	 */
+	public static final int YORKIE_WHITE_PUPPY = 16467;
+
+	/**
+	 * Yorkie puppy
+	 */
+	public static final int YORKIE_YELLOW_PUPPY = 16468;
+	public static final int CRAB_MAINCRAB = 16469;
+	public static final int CRAB_MAINCRAB_PRACTISING = 16470;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_MAINCRAB_START = 16471;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_MAINCRAB_BLUSHING = 16472;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_MAINCRAB_START_NOMOVE = 16473;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_MAINCRAB_END = 16474;
+	public static final int BAW_WASP_1_MULTI = 16475;
+	public static final int BAW_WASP_2_MULTI = 16476;
+	public static final int BAW_WASP_3_MULTI = 16477;
+	public static final int BAW_KILLER_WASP_1_MULTI = 16478;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_MAINCRAB_CUTSCENE = 16479;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_CRAB_CUTSCENE = 16480;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_CRAB_CUTSCENE_ENDCRAB = 16481;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_CRAB_CUTSCENE_DANCING = 16482;
+
+	/**
+	 * Crab
+	 */
+	public static final int CRAB_BANDCRAB = 16483;
+	public static final int CRAB_SHYCRAB = 16484;
+
+	/**
+	 * 'Crab'
+	 */
+	public static final int CRAB_PENGUIN = 16485;
+
+	/**
+	 * Talia
+	 */
+	public static final int DOGQ_TALIA = 16486;
+	public static final int DOGQ_CHASE_MULTI = 16487;
+
+	/**
+	 * Chase
+	 */
+	public static final int DOGQ_CHASE = 16488;
+
+	/**
+	 * Chase
+	 */
+	public static final int DOGQ_CHASE_POST = 16489;
+
+	/**
+	 * Sky
+	 */
+	public static final int DOGQ_BLACK_LAB = 16490;
+	public static final int DOGQ_VARROCK_GUARD_MULTI = 16491;
+	public static final int DOGQ_VARROCK_GUARD_MULTI_POST = 16492;
+
+	/**
+	 * Guard
+	 */
+	public static final int DOGQ_VARROCK_GUARD = 16493;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_PREQUEST = 16494;
+
+	/**
+	 * Guard dog
+	 */
+	public static final int DOG_STRAY_CLEAN = 16495;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_QUEST = 16496;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_QUEST_DEN = 16497;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_QUEST_GOBLIN = 16498;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_QUEST_GOBLIN_DURING = 16499;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_QUEST_GOBLIN_POST = 16500;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_QUEST_OUTLAW = 16501;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_QUEST_OUTLAW_POST = 16502;
+	public static final int DOGQ_VARROCK_STRAY_DOG_MULTI_QUEST_FOLLOWER = 16503;
+
+	/**
+	 * Stray dog
+	 */
+	public static final int DOGQ_DOG_STRAY = 16504;
+
+	/**
+	 * Stray dog
+	 */
+	public static final int DOGQ_STRAY_DOG_FOLLOWER = 16505;
+	public static final int DOGQ_PUPPY_ONE_MULTI = 16506;
+	public static final int DOGQ_PUPPY_TWO_MULTI = 16507;
+	public static final int DOGQ_PUPPY_THREE_MULTI = 16508;
+	public static final int DOGQ_PUPPY_ONE_MULTI_DEN = 16509;
+	public static final int DOGQ_PUPPY_TWO_MULTI_DEN = 16510;
+	public static final int DOGQ_PUPPY_THREE_MULTI_DEN = 16511;
+	public static final int DOGQ_PUPPY_ONE_MULTI_SHELTER = 16512;
+	public static final int DOGQ_PUPPY_TWO_MULTI_SHELTER = 16513;
+	public static final int DOGQ_PUPPY_THREE_MULTI_SHELTER = 16514;
+
+	/**
+	 * Stray puppy
+	 */
+	public static final int DOGQ_PUPPY_ONE = 16515;
+
+	/**
+	 * Stray puppy
+	 */
+	public static final int DOGQ_PUPPY_TWO = 16516;
+
+	/**
+	 * Stray puppy
+	 */
+	public static final int DOGQ_PUPPY_THREE = 16517;
+
+	/**
+	 * Blaze
+	 */
+	public static final int DOGQ_PUPPY_ONE_NOOP = 16518;
+
+	/**
+	 * Vinny
+	 */
+	public static final int DOGQ_PUPPY_TWO_NOOP = 16519;
+
+	/**
+	 * Rumi
+	 */
+	public static final int DOGQ_PUPPY_THREE_NOOP = 16520;
+	public static final int DOGQ_GOBLIN_PICKLENOSE_MULTI = 16521;
+	public static final int DOGQ_GOBLIN_TOETALLER_MULTI = 16522;
+
+	/**
+	 * Picklenose
+	 */
+	public static final int DOGQ_GOBLIN_PICKLENOSE = 16523;
+
+	/**
+	 * Toetaller
+	 */
+	public static final int DOGQ_GOBLIN_TOETALLER = 16524;
+
+	/**
+	 * Banker
+	 */
+	public static final int DOGQ_BANKER = 16525;
+
+	/**
+	 * Guard
+	 */
+	public static final int DOGQ_GE_GUARD = 16526;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int DOGQ_OUTLAW1 = 16527;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int DOGQ_OUTLAW2 = 16528;
+
+	/**
+	 * Stray dog
+	 */
+	public static final int DOGQ_DOG_STRAY_COMBAT = 16529;
+
+	/**
+	 * Stray dog
+	 */
+	public static final int DOGQ_DOG_STRAY_CUTSCENE = 16530;
+
+	/**
+	 * Stray puppy
+	 */
+	public static final int DOGQ_PUPPY_ONE_CUTSCENE = 16531;
+
+	/**
+	 * Stray puppy
+	 */
+	public static final int DOGQ_PUPPY_TWO_CUTSCENE = 16532;
+
+	/**
+	 * Stray puppy
+	 */
+	public static final int DOGQ_PUPPY_THREE_CUTSCENE = 16533;
+
+	/**
+	 * Picklenose
+	 */
+	public static final int DOGQ_GOBLIN_CUTSCENE = 16534;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int DOGQ_OUTLAW1_CUTSCENE = 16535;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int DOGQ_OUTLAW2_CUTSCENE = 16536;
+
+	/**
+	 * Talia
+	 */
+	public static final int DOGQ_TALIA_CUTSCENE = 16537;
+
+	/**
+	 * Chase
+	 */
+	public static final int DOGQ_CHASE_CUTSCENE = 16538;
+
+	/**
+	 * Guard
+	 */
+	public static final int DOGQ_VARROCK_GUARD_CUTSCENE = 16539;
+
+	/**
+	 * Labrador
+	 */
+	public static final int POH_LABRADOR_YELLOW = 16540;
+
+	/**
+	 * Labrador
+	 */
+	public static final int POH_LABRADOR_BROWN = 16541;
+
+	/**
+	 * Labrador
+	 */
+	public static final int POH_LABRADOR_BLACK = 16542;
+
+	/**
+	 * Chihuahua
+	 */
+	public static final int POH_CHIHUAHUA_TAN = 16543;
+
+	/**
+	 * Chihuahua
+	 */
+	public static final int POH_CHIHUAHUA_WHITE = 16544;
+
+	/**
+	 * Chihuahua
+	 */
+	public static final int POH_CHIHUAHUA_TOASTED = 16545;
+
+	/**
+	 * Border Collie
+	 */
+	public static final int POH_COLLIE_CHOCO = 16546;
+
+	/**
+	 * Border Collie
+	 */
+	public static final int POH_COLLIE_MERLE = 16547;
+
+	/**
+	 * Border Collie
+	 */
+	public static final int POH_COLLIE_BW = 16548;
+
+	/**
+	 * Corgi
+	 */
+	public static final int POH_CORGI_TAN = 16549;
+
+	/**
+	 * Corgi
+	 */
+	public static final int POH_CORGI_YELLOW = 16550;
+
+	/**
+	 * Corgi
+	 */
+	public static final int POH_CORGI_TOASTED = 16551;
+
+	/**
+	 * Greyhound
+	 */
+	public static final int POH_GREYHOUND_TAN = 16552;
+
+	/**
+	 * Greyhound
+	 */
+	public static final int POH_GREYHOUND_GREY = 16553;
+
+	/**
+	 * Greyhound
+	 */
+	public static final int POH_GREYHOUND_CREAM = 16554;
+
+	/**
+	 * Husky
+	 */
+	public static final int POH_HUSKY_BW = 16555;
+
+	/**
+	 * Husky
+	 */
+	public static final int POH_HUSKY_GREY = 16556;
+
+	/**
+	 * Husky
+	 */
+	public static final int POH_HUSKY_CHOCO = 16557;
+
+	/**
+	 * Pug
+	 */
+	public static final int POH_PUG_FAWN = 16558;
+
+	/**
+	 * Pug
+	 */
+	public static final int POH_PUG_BROWN = 16559;
+
+	/**
+	 * Pug
+	 */
+	public static final int POH_PUG_BLACK = 16560;
+
+	/**
+	 * Samoyed
+	 */
+	public static final int POH_SAMOYED_WHITE = 16561;
+
+	/**
+	 * Samoyed
+	 */
+	public static final int POH_SAMOYED_YELLOW = 16562;
+
+	/**
+	 * Samoyed
+	 */
+	public static final int POH_SAMOYED_BLACK = 16563;
+
+	/**
+	 * Bernese Mountain Dog
+	 */
+	public static final int POH_SHEPARD_CHOCO = 16564;
+
+	/**
+	 * Bernese Mountain Dog
+	 */
+	public static final int POH_SHEPARD_MERLE = 16565;
+
+	/**
+	 * Bernese Mountain Dog
+	 */
+	public static final int POH_SHEPARD_TOASTED = 16566;
+
+	/**
+	 * Shiba
+	 */
+	public static final int POH_SHIBA_TAN = 16567;
+
+	/**
+	 * Shiba
+	 */
+	public static final int POH_SHIBA_WHITE = 16568;
+
+	/**
+	 * Shiba
+	 */
+	public static final int POH_SHIBA_TOASTED = 16569;
+
+	/**
+	 * Spaniel
+	 */
+	public static final int POH_SPANIEL_RED = 16570;
+
+	/**
+	 * Spaniel
+	 */
+	public static final int POH_SPANIEL_WHITE = 16571;
+
+	/**
+	 * Spaniel
+	 */
+	public static final int POH_SPANIEL_BLACK = 16572;
+
+	/**
+	 * Yorkie
+	 */
+	public static final int POH_YORKIE_BROWN = 16573;
+
+	/**
+	 * Yorkie
+	 */
+	public static final int POH_YORKIE_WHITE = 16574;
+
+	/**
+	 * Yorkie
+	 */
+	public static final int POH_YORKIE_YELLOW = 16575;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_TUTOR = 16576;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_TUTOR_INSTANCE = 16577;
+
+	/**
+	 * Bowman67
+	 */
+	public static final int PVPTUT_NPC_TO_KILL_1 = 16578;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_EXPERT_BOSS_MAGIC = 16579;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_EXPERT_BOSS_MELEE_VOIDWAKER = 16580;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_EXPERT_BOSS_MELEE_HALBERD = 16581;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_EXPERT_BOSS_RANGED = 16582;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_EXPERT_BOSS_TANK = 16583;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_EXPERT_BOSS_MELEE_MISTAKE = 16584;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_EXPERT_BOSS_RANGED_MISTAKE = 16585;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_EXPERT_BOSS_MAGIC_MISTAKE = 16586;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_BOSS_TUTOR = 16587;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MAGIC = 16588;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_RANGED = 16589;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MELEE = 16590;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MELEE_SPECIAL = 16591;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MORE_MAGIC_THAN_MELEE = 16592;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MORE_MELEE_THAN_MAGIC = 16593;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MORE_RANGED_THAN_MELEE = 16594;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MORE_MELEE_THAN_RANGED = 16595;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MORE_RANGED_THAN_MAGIC = 16596;
+
+	/**
+	 * Pete Kayer
+	 */
+	public static final int PVPTUT_MEDIUM_BOSS_MORE_MAGIC_THAN_RANGED = 16597;
+
+	/**
+	 * Blink
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_AGSMAUL_SPEC = 16598;
+
+	/**
+	 * Dave
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_ELDER_MAUL_SPEC = 16599;
+
+	/**
+	 * Double Decimation Daryl
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_DRAGON_DAGGER_SPEC = 16600;
+
+	/**
+	 * Walter Blue
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_WIZARD = 16601;
+
+	/**
+	 * Kinetic Katara
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_HARM_ORB_SPEC = 16602;
+
+	/**
+	 * Xx I DB0W I xX
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_RANGED_DBOW_SPEC_1 = 16603;
+
+	/**
+	 * Xx I DBOW I xX
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_RANGED_DBOW_SPEC_2 = 16604;
+
+	/**
+	 * I D CLAW U
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_DCLAWS_SPEC = 16605;
+
+	/**
+	 * IM 1 HP GL
+	 */
+	public static final int PVPTUT_COMBO_EATING_NPC_DHAROKS_SPEC = 16606;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_FREEZE_NPC = 16607;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_GEAR_SWITCH_NPC_MELEE = 16608;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_GEAR_SWITCH_NPC_RANGED = 16609;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_GEAR_SWITCH_NPC_MAGIC = 16610;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_PRAYER_NPC_AGS_SPEC = 16611;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_PRAYER_NPC_VOIDWAKER = 16612;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_PRAYER_NPC_GMAUL_SPEC = 16613;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_PRAYER_NPC_DCLAWS_SPEC = 16614;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_PRAYER_NPC_CROSSBOW = 16615;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_PRAYER_NPC_RANGED_DBOW_SPEC = 16616;
+
+	/**
+	 * Sparring partner
+	 */
+	public static final int PVPTUT_PRAYER_NPC_SPELL = 16617;
+
+	/**
+	 * Kevin
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_7 = 16618;
+
+	/**
+	 * Daniel
+	 */
+	public static final int PVPTUT_SA_NPC_SHOWCASE_1 = 16619;
+
+	/**
+	 * Rowenna
+	 */
+	public static final int PVPTUT_SA_NPC_SHOWCASE_2 = 16620;
+
+	/**
+	 * Adam
+	 */
+	public static final int PVPTUT_SA_NPC_SHOWCASE_3 = 16621;
+
+	/**
+	 * Kimmie
+	 */
+	public static final int PVPTUT_SA_NPC_SHOWCASE_4 = 16622;
+
+	/**
+	 * Jack
+	 */
+	public static final int PVPTUT_SA_NPC_SHOWCASE_5 = 16623;
+
+	/**
+	 * Kate
+	 */
+	public static final int PVPTUT_SA_NPC_SHOWCASE_6 = 16624;
+
+	/**
+	 * Blink
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_1 = 16625;
+
+	/**
+	 * Dave
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_2 = 16626;
+
+	/**
+	 * Double Decimation Daryl
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_3 = 16627;
+
+	/**
+	 * Xx I DBOW I xX
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_4 = 16628;
+
+	/**
+	 * Kinetic Katara
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_5 = 16629;
+
+	/**
+	 * I D CLAW U
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_6 = 16630;
+
+	/**
+	 * Orion
+	 */
+	public static final int OCELLUS_PET = 16631;
+
+	/**
+	 * Orion
+	 */
+	public static final int OCELLUS_PET_VARIANT_1 = 16632;
+
+	/**
+	 * Xari
+	 */
+	public static final int XARTH_PET = 16633;
+
+	/**
+	 * Archie
+	 */
+	public static final int GUARDIAN_PET = 16634;
+
+	/**
+	 * Chubbles
+	 */
+	public static final int JELLY_PET = 16635;
+
+	/**
+	 * Cole
+	 */
+	public static final int DAGONHAI_PET = 16636;
+
+	/**
+	 * Zeke
+	 */
+	public static final int EZEKIEL_PET = 16637;
+
+	/**
+	 * Mimi
+	 */
+	public static final int MOIA_PET = 16638;
+
+	/**
+	 * Dork
+	 */
+	public static final int BORK_PET = 16639;
+
+	/**
+	 * Bork
+	 */
+	public static final int TFA_BORK = 16640;
+
+	/**
+	 * The Smorks
+	 */
+	public static final int TFA_SMORK = 16641;
+	public static final int TFA_BORK_SMORK_HP_UI_HANDLER = 16642;
+
+	/**
+	 * Dagon'hai Elder
+	 */
+	public static final int TFA_DAGONHAI_LEADER = 16643;
+
+	/**
+	 * Dagon'hai Elder
+	 */
+	public static final int TFA_DAGONHAI_LEADER_UNSHIELDED = 16644;
+
+	/**
+	 * Dagon'hai Monk
+	 */
+	public static final int TFA_DAGONHAI_MINION_1 = 16645;
+
+	/**
+	 * Dagon'hai Monk
+	 */
+	public static final int TFA_DAGONHAI_MINION_1_UNSHIELDED = 16646;
+
+	/**
+	 * Dagon'hai Monk
+	 */
+	public static final int TFA_DAGONHAI_MINION_2 = 16647;
+
+	/**
+	 * Dagon'hai Monk
+	 */
+	public static final int TFA_DAGONHAI_MINION_2_UNSHIELDED = 16648;
+
+	/**
+	 * &#60;col=00ffff&#62;Cauldron&#60;/col&#62;
+	 */
+	public static final int TFA_DAGONHAI_FOCUS = 16649;
+
+	/**
+	 * Imp
+	 */
+	public static final int TFA_DAGONHAI_DEMON = 16650;
+
+	/**
+	 * &#60;col=00ffff&#62;Demonic rift&#60;/col&#62;
+	 */
+	public static final int TFA_DAGONHAI_RIFT = 16651;
+
+	/**
+	 * Ezekiel
+	 */
+	public static final int TFA_EZEKIEL = 16652;
+
+	/**
+	 * &#60;col=00ffff&#62;Animated Sword&#60;/col&#62;
+	 */
+	public static final int TFA_EZEKIEL_SWORD = 16653;
+	public static final int TFA_EZEKIEL_SWORD_NOOP = 16654;
+	public static final int TFA_EZEKIEL_FINALE_VFX = 16655;
+
+	/**
+	 * &#60;col=00ffff&#62;Sword&#60;/col&#62;
+	 */
+	public static final int TFA_EZEKIEL_DEATH_SWORD = 16656;
+
+	/**
+	 * &#60;col=00ffff&#62;Inert Guardian&#60;/col&#62;
+	 */
+	public static final int TFA_GUARDIAN_START = 16657;
+
+	/**
+	 * Archive Guardian
+	 */
+	public static final int TFA_GUARDIAN_DEAD = 16658;
+
+	/**
+	 * Archive Guardian
+	 */
+	public static final int TFA_GUARDIAN = 16659;
+
+	/**
+	 * Archive Guardian
+	 */
+	public static final int TFA_GUARDIAN_UNSHIELDED = 16660;
+
+	/**
+	 * &#60;col=00ffff&#62;Inert Guardian&#60;/col&#62;
+	 */
+	public static final int TFA_GUARDIAN_BATTERY_INACTIVE = 16661;
+
+	/**
+	 * &#60;col=00ffff&#62;Inert Guardian&#60;/col&#62;
+	 */
+	public static final int TFA_GUARDIAN_BATTERY_ACTIVE = 16662;
+
+	/**
+	 * &#60;col=00ffff&#62;Inert Guardian&#60;/col&#62;
+	 */
+	public static final int TFA_GUARDIAN_BATTERY_DESTROYED = 16663;
+
+	/**
+	 * &#60;col=00ffff&#62;Vine&#60;/col&#62;
+	 */
+	public static final int ARCHIVE_GUARDIAN_TENTACLE = 16664;
+
+	/**
+	 * Dreadnoth the Jellied
+	 */
+	public static final int TFA_JELLY_BOSS = 16665;
+
+	/**
+	 * Jelly
+	 */
+	public static final int TFA_JELLY_MINION = 16666;
+
+	/**
+	 * Moia
+	 */
+	public static final int TFA_MOIA = 16667;
+	public static final int TFA_INVISIBLE_NPC = 16668;
+	public static final int TFA_INVISIBLE_NPC_2X2 = 16669;
+
+	/**
+	 * Undead binder
+	 */
+	public static final int TFA_MOIA_MINION = 16670;
+	public static final int TFA_OCELLUS_INTRO = 16671;
+
+	/**
+	 * Hooded Figure
+	 */
+	public static final int TFA_OCELLUS_INTRO_NOT_MET = 16672;
+
+	/**
+	 * Ocellus
+	 */
+	public static final int TFA_OCELLUS_INTRO_MET = 16673;
+
+	/**
+	 * Ocellus
+	 */
+	public static final int TFA_OCELLUS_P1 = 16674;
+	public static final int TFA_OCELLUS_P2 = 16675;
+
+	/**
+	 * &#60;col=00ffff&#62;The Blade&#60;/col&#62;
+	 */
+	public static final int TFA_OCELLUS_P2_SWORD_HITBOX = 16676;
+
+	/**
+	 * Ocellus
+	 */
+	public static final int TFA_OCELLUS_P3 = 16677;
+
+	/**
+	 * Void Rift
+	 */
+	public static final int TFA_OCELLUS_P3_BOMBPORTAL_BASIC = 16678;
+
+	/**
+	 * Void Siphon
+	 */
+	public static final int TFA_OCELLUS_P3_BOMBPORTAL_HEAL = 16679;
+
+	/**
+	 * Void Augmenter
+	 */
+	public static final int TFA_OCELLUS_P3_BOMBPORTAL_BUFF = 16680;
+
+	/**
+	 * &#60;col=00ffff&#62;Void Vine&#60;/col&#62;
+	 */
+	public static final int TFA_OCELLUS_P3_VOID_VINE = 16681;
+
+	/**
+	 * Ocellus
+	 */
+	public static final int TFA_OCELLUS_P3_ANIM_DEBUG = 16682;
+
+	/**
+	 * &#60;col=00ffff&#62;The Blade&#60;/col&#62;
+	 */
+	public static final int TFA_BLADE_NPC_VAULT_ENTRY = 16683;
+
+	/**
+	 * Xarth
+	 */
+	public static final int TFA_XARTH = 16684;
+	public static final int TFA_XARTH_RUBBLE_NPC = 16685;
+	public static final int TFA_XARTH_RUBBLE_NPC_DESTROYED = 16686;
+
+	/**
+	 * Corpse
+	 */
+	public static final int TFA_XARTH_CORPSE = 16687;
+
+	/**
+	 * Corpse
+	 */
+	public static final int TFA_XARTH_CORPSE_DOUSED = 16688;
+	public static final int TFA_BUTTERFLY01 = 16689;
+
+	/**
+	 * &#60;col=00ffff&#62;Rift&#60;/col&#62;
+	 */
+	public static final int TFA_VAULT_EXIT_SMALL = 16690;
+
+	/**
+	 * &#60;col=00ffff&#62;Sprite&#60;/col&#62;
+	 */
+	public static final int TFA_GATHERING_SPRITE = 16691;
+
+	/**
+	 * Record Keeper
+	 */
+	public static final int TFA_RECORD_KEEPER = 16692;
+
+	/**
+	 * Wizard apprentice
+	 */
+	public static final int TFA_WIZARD_APPRENTICE = 16693;
+
+	/**
+	 * Druid
+	 */
+	public static final int LOBBY_ALLIANCE_DRUID_1 = 16694;
+
+	/**
+	 * Druid
+	 */
+	public static final int LOBBY_ALLIANCE_DRUID_2 = 16695;
+
+	/**
+	 * Armacus Selles
+	 */
+	public static final int ARMACUS_SELLES = 16696;
+
+	/**
+	 * Eva Cashien
+	 */
+	public static final int EVA_CASHIEN = 16697;
+
+	/**
+	 * Ivy Sophista
+	 */
+	public static final int TFA_IVY_SOPHISTA = 16698;
+
+	/**
+	 * Guardian of Armadyl
+	 */
+	public static final int TFA_MESSENGER = 16699;
+
+	/**
+	 * Alliance Navigator
+	 */
+	public static final int TFA_ROOM_NAVIGATOR = 16700;
+	public static final int TFA_ARMACUS_SELLES_ENDING = 16701;
+	public static final int TFA_IVY_SOPHISTA_ENDING = 16702;
+	public static final int TFA_EVA_CASHIEN_ENDING = 16703;
+
+	/**
+	 * Banker
+	 */
+	public static final int TFA_LOBBY_BANKER = 16704;
+
+	/**
+	 * General Montoya
+	 */
+	public static final int GENERAL_MONTOYA = 16705;
+
+	/**
+	 * Alliance builder
+	 */
+	public static final int ALLIANCE_BUILDER_1 = 16706;
+
+	/**
+	 * Alliance builder
+	 */
+	public static final int ALLIANCE_BUILDER_2 = 16707;
+
+	/**
+	 * Alliance builder
+	 */
+	public static final int ALLIANCE_BUILDER_3 = 16708;
+
+	/**
+	 * Alliance builder
+	 */
+	public static final int ALLIANCE_BUILDER_4 = 16709;
+
+	/**
+	 * Temple Knight
+	 */
+	public static final int ALLIANCE_TEMPLE_KNIGHT_GUARD_1 = 16710;
+
+	/**
+	 * Temple Knight
+	 */
+	public static final int ALLIANCE_TEMPLE_KNIGHT_GUARD_2 = 16711;
+
+	/**
+	 * Temple Knight
+	 */
+	public static final int ALLIANCE_TEMPLE_KNIGHT_GUARD_3 = 16712;
+
+	/**
+	 * Temple Knight
+	 */
+	public static final int ALLIANCE_TEMPLE_KNIGHT_GUARD_4 = 16713;
+
+	/**
+	 * Temple Knight
+	 */
+	public static final int ALLIANCE_TEMPLE_KNIGHT_1 = 16714;
+
+	/**
+	 * Temple Knight
+	 */
+	public static final int ALLIANCE_TEMPLE_KNIGHT_2 = 16715;
+
+	/**
+	 * Druid
+	 */
+	public static final int ALLIANCE_DRUID_1 = 16716;
+
+	/**
+	 * Druid
+	 */
+	public static final int ALLIANCE_DRUID_2 = 16717;
+
+	/**
+	 * Guardian of Armadyl
+	 */
+	public static final int ALLIANCE_GUARDIAN_OF_ARMADYL_1 = 16718;
+
+	/**
+	 * Guardian of Armadyl
+	 */
+	public static final int ALLIANCE_GUARDIAN_OF_ARMADYL_2 = 16719;
+
+	/**
+	 * Guardian of Armadyl
+	 */
+	public static final int ALLIANCE_GUARDIAN_OF_ARMADYL_3 = 16720;
+
+	/**
+	 * Guardian of Armadyl
+	 */
+	public static final int ALLIANCE_GUARDIAN_OF_ARMADYL_4 = 16721;
+
+	/**
+	 * Guardian of Armadyl
+	 */
+	public static final int ALLIANCE_GUARDIAN_OF_ARMADYL_5 = 16722;
+
+	/**
+	 * Guardian of Armadyl
+	 */
+	public static final int ALLIANCE_GUARDIAN_OF_ARMADYL_6 = 16723;
+
+	/**
+	 * Armacus Selles
+	 */
+	public static final int ARMACUS_SELLES_POSTGUARDIAN = 16724;
+
+	/**
+	 * Eva Cashien
+	 */
+	public static final int EVA_CASHIEN_SWORD = 16725;
+
+	/**
+	 * Ivy Sophista
+	 */
+	public static final int TFA_IVY_SOPHISTA_NOOP = 16726;
+
+	/**
+	 * Armacus Selles
+	 */
+	public static final int ARMACUS_SELLES_CUTSCENE = 16727;
+
+	/**
+	 * Eva Cashien
+	 */
+	public static final int EVA_CASHIEN_CUTSCENE = 16728;
+
+	/**
+	 * Ivy Sophista
+	 */
+	public static final int TFA_IVY_SOPHISTA_CUTSCENE = 16729;
+
+	/**
+	 * &#60;col=00ffff&#62;Chest&#60;/col&#62;
+	 */
+	public static final int TFA_UNIQUE_CHEST_VAULT_CLOSED = 16730;
+
+	/**
+	 * &#60;col=00ffff&#62;Chest&#60;/col&#62;
+	 */
+	public static final int TFA_UNIQUE_CHEST_VAULT_OPEN = 16731;
+
+	/**
+	 * &#60;col=00ffff&#62;Chest&#60;/col&#62;
+	 */
+	public static final int TFA_REWARDS_CHEST_VAULT_CLOSED_NOTMINE = 16732;
+
+	/**
+	 * &#60;col=00ffff&#62;Chest&#60;/col&#62;
+	 */
+	public static final int TFA_REWARDS_CHEST_VAULT_CLOSED_MINE = 16733;
+
+	/**
+	 * &#60;col=00ffff&#62;Rift&#60;/col&#62;
+	 */
+	public static final int TFA_REWARDS_CHEST_VAULT_OPEN_NOTMINE = 16734;
+
+	/**
+	 * &#60;col=00ffff&#62;Rift&#60;/col&#62;
+	 */
+	public static final int TFA_REWARDS_CHEST_VAULT_OPEN_MINE = 16735;
+	public static final int TFA_REWARDS_CHEST_VAULT_1_CLOSED = 16736;
+	public static final int TFA_REWARDS_CHEST_VAULT_1_OPEN = 16737;
+	public static final int TFA_REWARDS_CHEST_VAULT_2_CLOSED = 16738;
+	public static final int TFA_REWARDS_CHEST_VAULT_2_OPEN = 16739;
+	public static final int TFA_REWARDS_CHEST_VAULT_3_CLOSED = 16740;
+	public static final int TFA_REWARDS_CHEST_VAULT_3_OPEN = 16741;
+	public static final int TFA_REWARDS_CHEST_VAULT_4_CLOSED = 16742;
+	public static final int TFA_REWARDS_CHEST_VAULT_4_OPEN = 16743;
+	public static final int TFA_REWARDS_CHEST_VAULT_5_CLOSED = 16744;
+	public static final int TFA_REWARDS_CHEST_VAULT_5_OPEN = 16745;
+	public static final int TFA_REWARDS_CHEST_VAULT_6_CLOSED = 16746;
+	public static final int TFA_REWARDS_CHEST_VAULT_6_OPEN = 16747;
+	public static final int TFA_REWARDS_CHEST_VAULT_7_CLOSED = 16748;
+	public static final int TFA_REWARDS_CHEST_VAULT_7_OPEN = 16749;
+	public static final int TFA_REWARDS_CHEST_VAULT_8_CLOSED = 16750;
+	public static final int TFA_REWARDS_CHEST_VAULT_8_OPEN = 16751;
+
+	/**
+	 * Sir Lancelot
+	 */
+	public static final int SIR_LANCELOT_CUTSCENE = 16752;
+
+	/**
+	 * Sir Gawain
+	 */
+	public static final int SIR_GAWAIN_CUTSCENE = 16753;
+
+	/**
+	 * Sir Kay
+	 */
+	public static final int SIR_KAY_CUTSCENE = 16754;
+
+	/**
+	 * Sir Bedivere
+	 */
+	public static final int SIR_BEDIVERE_CUTSCENE = 16755;
+
+	/**
+	 * Sir Tristram
+	 */
+	public static final int SIR_TRISTRAM_CUTSCENE = 16756;
+
+	/**
+	 * Sir Pelleas
+	 */
+	public static final int SIR_PELLEAS_CUTSCENE = 16757;
+
+	/**
+	 * Sir Lucan
+	 */
+	public static final int SIR_LUCAN_CUTSCENE = 16758;
+
+	/**
+	 * Sir Palomedes
+	 */
+	public static final int SIR_PALOMEDES_CUTSCENE = 16759;
+
+	/**
+	 * King Arthur
+	 */
+	public static final int KING_ARTHUR_CUTSCENE = 16760;
+
+	/**
+	 * Quartermaster
+	 */
+	public static final int TFA_MIDRAID_SUPPLIES_NPC = 16761;
+
+	/**
+	 * Quartermaster
+	 */
+	public static final int TFA_MIDRAID_SUPPLIES_NPC_INACTIVE = 16762;
+
+	/**
+	 * Orion
+	 */
+	public static final int POH_OCELLUS_PET = 16763;
+
+	/**
+	 * Orion
+	 */
+	public static final int POH_OCELLUS_PET_VARIANT_1 = 16764;
+
+	/**
+	 * Xari
+	 */
+	public static final int POH_XARTH_PET = 16765;
+
+	/**
+	 * Archie
+	 */
+	public static final int POH_GUARDIAN_PET = 16766;
+
+	/**
+	 * Chubbles
+	 */
+	public static final int POH_JELLY_PET = 16767;
+
+	/**
+	 * Cole
+	 */
+	public static final int POH_DAGONHAI_PET = 16768;
+
+	/**
+	 * Zeke
+	 */
+	public static final int POH_EZEKIEL_PET = 16769;
+
+	/**
+	 * Mimi
+	 */
+	public static final int POH_MOIA_PET = 16770;
+
+	/**
+	 * Dork
+	 */
+	public static final int POH_BORK_PET = 16771;
+	public static final int GRAVEYARD_WARBAND_DOCK_NPC = 16772;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int GRAVEYARD_WARBAND_BOARDING_NPC = 16773;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int GRAVEYARD_WARBAND_CUTSCENE_LEADER = 16774;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int GRAVEYARD_WARBAND_CUTSCENE_BACKGROUND = 16775;
+
+	/**
+	 * Reflection
+	 */
+	public static final int GRAVEYARD_VISION_PLAYERCLONE = 16776;
+
+	/**
+	 * Olaf Hradson
+	 */
+	public static final int GRAVEYARD_FEAST_OLAF = 16777;
+
+	/**
+	 * Volf Olafson
+	 */
+	public static final int GRAVEYARD_FEAST_VOLF = 16778;
+
+	/**
+	 * Ingrid Hradson
+	 */
+	public static final int GRAVEYARD_FEAST_INGRID = 16779;
+
+	/**
+	 * Ospak
+	 */
+	public static final int GRAVEYARD_FEAST_HECKLER_1 = 16780;
+
+	/**
+	 * Styrmir
+	 */
+	public static final int GRAVEYARD_FEAST_HECKLER_2 = 16781;
+
+	/**
+	 * Torbrund
+	 */
+	public static final int GRAVEYARD_FEAST_HECKLER_3 = 16782;
+
+	/**
+	 * Fridgeir
+	 */
+	public static final int GRAVEYARD_FEAST_HECKLER_4 = 16783;
+
+	/**
+	 * Brundt the Chieftain
+	 */
+	public static final int GRAVEYARD_BRUNDT_ECHO = 16784;
+
+	/**
+	 * Olaf Hradson
+	 */
+	public static final int GRAVEYARD_OLAF_ECHO = 16785;
+
+	/**
+	 * Volf Olafson
+	 */
+	public static final int GRAVEYARD_VOLF_ECHO = 16786;
+
+	/**
+	 * Ræun
+	 */
+	public static final int GRAVEYARD_RAEUN_ECHO = 16787;
+	public static final int GRAVEYARD_ECHO_1_GUARD_CAPTAIN_OVERWORLD = 16788;
+	public static final int GRAVEYARD_ECHO_1_GUARD_MINION_1_OVERWORLD = 16789;
+	public static final int GRAVEYARD_ECHO_1_GUARD_MINION_2_OVERWORLD = 16790;
+	public static final int GRAVEYARD_ECHO_1_GUARD_MINION_3_OVERWORLD = 16791;
+	public static final int GRAVEYARD_ECHO_2_GUARD_CAPTAIN_OVERWORLD = 16792;
+	public static final int GRAVEYARD_ECHO_2_GUARD_MINION_1_OVERWORLD = 16793;
+	public static final int GRAVEYARD_ECHO_2_GUARD_MINION_2_OVERWORLD = 16794;
+	public static final int GRAVEYARD_ECHO_2_GUARD_MINION_3_OVERWORLD = 16795;
+	public static final int GRAVEYARD_ECHO_3_GUARD_CAPTAIN_OVERWORLD = 16796;
+	public static final int GRAVEYARD_ECHO_3_GUARD_MINION_1_OVERWORLD = 16797;
+	public static final int GRAVEYARD_ECHO_3_GUARD_MINION_2_OVERWORLD = 16798;
+	public static final int GRAVEYARD_ECHO_3_GUARD_MINION_3_OVERWORLD = 16799;
+	public static final int GRAVEYARD_ECHO_4_GUARD_CAPTAIN_OVERWORLD = 16800;
+	public static final int GRAVEYARD_ECHO_4_GUARD_MINION_1_OVERWORLD = 16801;
+	public static final int GRAVEYARD_ECHO_4_GUARD_MINION_2_OVERWORLD = 16802;
+	public static final int GRAVEYARD_ECHO_4_GUARD_MINION_3_OVERWORLD = 16803;
+
+	/**
+	 * Mikasi
+	 */
+	public static final int MIKASI_LUMBRIDGE_DIARY = 16804;
+
+	/**
+	 * Lan the Butcher
+	 */
+	public static final int KW_BUTCHER_LAN_VIS = 16805;
+
+	/**
+	 * Feoras
+	 */
+	public static final int LUMBRIDGE_BLACKSMITH = 16806;
+
+	/**
+	 * Cadmus
+	 */
+	public static final int CADMUS = 16807;
+
+	/**
+	 * Wilfred
+	 */
+	public static final int WILFRED = 16808;
+
+	/**
+	 * Monlum
+	 */
+	public static final int MONLUM = 16809;
+
+	/**
+	 * Finlay
+	 */
+	public static final int FINLAY = 16810;
+
+	/**
+	 * Arthur
+	 */
+	public static final int CLUE_HUNTER_ARTHUR = 16811;
+	public static final int DEADMAN_NIGEL_VARROCK = 16812;
+
+	/**
+	 * Death's Delegate
+	 */
+	public static final int DEATHS_DELEGATE = 16813;
+
+	/**
+	 * Ironman tutor
+	 */
+	public static final int IRONMAN_TUTOR_1_VIS = 16814;
+
+	/**
+	 * Hatius Cosaintus
+	 */
+	public static final int HATIUS_COSAINTUS = 16815;
+
+	/**
+	 * Sani
+	 */
+	public static final int VARROCK_SANI = 16816;
+
+	/**
+	 * Flotsam
+	 */
+	public static final int CRAB_FLOTSAM_1 = 16817;
+
+	/**
+	 * Flotsam
+	 */
+	public static final int CRAB_FLOTSAM_2 = 16818;
+
+	/**
+	 * Flotsam
+	 */
+	public static final int CRAB_FLOTSAM_3 = 16819;
+	public static final int CRAB_FLOTSAM_MULTI = 16820;
+
+	/**
+	 * Captain Harlan
+	 */
+	public static final int CAPTAIN_HARLAN = 16821;
+
+	/**
+	 * Captain Harlan
+	 */
+	public static final int CAPTAIN_HARLAN_CUTSCENE = 16822;
+	public static final int MBA_MUDFOOT_RUINED_BUILDING = 16823;
+	public static final int MBA_MUDFOOT_WINDMILL = 16824;
+	public static final int MBA_MUDFOOT_WOODS = 16825;
+	public static final int MBA_MUDFOOT_GRAVEYARD = 16826;
+	public static final int MBA_MUDFOOT_FOLLOWER = 16827;
+	public static final int MBA_MUDFOOT_FOLLOWER_SPEAR = 16828;
+
+	/**
+	 * Mudfoot
+	 */
+	public static final int MBA_MUDFOOT_VIS = 16829;
+
+	/**
+	 * Mudfoot
+	 */
+	public static final int MBA_MUDFOOT_SPEAR_VIS = 16830;
+
+	/**
+	 * Mudfoot
+	 */
+	public static final int MBA_MUDFOOT_SPEAR_COMBAT = 16831;
+
+	/**
+	 * Mudfoot
+	 */
+	public static final int MBA_MUDFOOT_ROCKS_COMBAT = 16832;
+	public static final int MBA_OUTLAW_RANGED_GENERAL_STORE = 16833;
+	public static final int MBA_OUTLAW_RANGED_WINDMILL = 16834;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int MBA_OUTLAW_RANGED_VIS = 16835;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int MBA_OUTLAW_RANGED_NOOP_VIS = 16836;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int MBA_OUTLAW_RANGED_COMBAT = 16837;
+	public static final int MBA_OUTLAW_MAGIC_WOODS = 16838;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int MBA_OUTLAW_MAGIC_VIS = 16839;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int MBA_OUTLAW_MAGIC_COMBAT = 16840;
+	public static final int MBA_OUTLAW_MELEE_GRAVEYARD = 16841;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int MBA_OUTLAW_MELEE_VIS = 16842;
+
+	/**
+	 * Outlaw
+	 */
+	public static final int MBA_OUTLAW_MELEE_COMBAT = 16843;
+
+	/**
+	 * Maris
+	 */
+	public static final int MARIS = 16844;
+	public static final int WOTW_BETTY_LANDS_END = 16845;
+	public static final int WOTW_BETTY_HOSIDIUS = 16846;
+	public static final int WOTW_BETTY_HOSIDIUS_INSIDE = 16847;
+	public static final int WOTW_BETTY_PISCARILIUS = 16848;
+	public static final int WOTW_BETTY_PISCARILIUS_JAIL = 16849;
+
+	/**
+	 * Betty
+	 */
+	public static final int WOTW_BETTY_CHILD = 16850;
+
+	/**
+	 * Betty
+	 */
+	public static final int WOTW_BETTY_CUTSCENE = 16851;
+
+	/**
+	 * Hooded Figure
+	 */
+	public static final int WOTW_BETTY_CUTSCENE_HOODED = 16852;
+
+	/**
+	 * Familiar Voice
+	 */
+	public static final int WOTW_BETTY_CUTSCENE_PRE_REVEAL = 16853;
+
+	/**
+	 * Betty
+	 */
+	public static final int WOTW_BETTY_CUTSCENE_REVEALED = 16854;
+
+	/**
+	 * Betty
+	 */
+	public static final int WOTW_BETTY_CUTSCENE_REVEALED_DEAD = 16855;
+	public static final int WOTW_HUDSON_LANDS_END = 16856;
+	public static final int WOTW_HUDSON_PISCARILIUS = 16857;
+	public static final int WOTW_HUDSON_SHAYZIEN = 16858;
+	public static final int WOTW_HUDSON_HIDEOUT = 16859;
+	public static final int WOTW_HUDSON_POSTQUEST = 16860;
+
+	/**
+	 * Sergeant Hudson
+	 */
+	public static final int WOTW_HUDSON_CHILD = 16861;
+
+	/**
+	 * Sergeant Hudson
+	 */
+	public static final int WOTW_HUDSON_CUTSCENE = 16862;
+	public static final int WOTW_SOLDIER_LANDS_END_1 = 16863;
+	public static final int WOTW_SOLDIER_PISCARILIUS_1 = 16864;
+	public static final int WOTW_SOLDIER_SHAYZIEN_1 = 16865;
+
+	/**
+	 * Corporal Breiman
+	 */
+	public static final int WOTW_SOLDIER_CHILD_1 = 16866;
+
+	/**
+	 * Corporal Breiman
+	 */
+	public static final int WOTW_SOLDIER_CUTSCENE_1 = 16867;
+	public static final int WOTW_SOLDIER_LANDS_END_2 = 16868;
+	public static final int WOTW_SOLDIER_PISCARILIUS_2 = 16869;
+	public static final int WOTW_SOLDIER_SHAYZIEN_2 = 16870;
+
+	/**
+	 * Corporal Campter
+	 */
+	public static final int WOTW_SOLDIER_CHILD_2 = 16871;
+
+	/**
+	 * Corporal Campter
+	 */
+	public static final int WOTW_SOLDIER_CUTSCENE_2 = 16872;
+
+	/**
+	 * Monk
+	 */
+	public static final int WOTW_MONK = 16873;
+
+	/**
+	 * Joyce
+	 */
+	public static final int WOTW_FARMER = 16874;
+
+	/**
+	 * Kyle
+	 */
+	public static final int WOTW_FORESTER = 16875;
+	public static final int BAW_KILLER_WASP_2_MULTI = 16876;
+	public static final int BAW_KILLER_WASP_3_MULTI = 16877;
+	public static final int BAW_HONEY_BUZZARD_MULTI = 16878;
+
+	/**
+	 * Honey Buzzard
+	 */
+	public static final int BAW_HONEY_BUZZARD = 16879;
+	public static final int BAW_BLACK_HONEY_BUZZARD_MULTI = 16880;
+
+	/**
+	 * Black Honey Buzzard
+	 */
+	public static final int BAW_BLACK_HONEY_BUZZARD = 16881;
+
+	/**
+	 * Juvenile Snail
+	 */
+	public static final int SNAILQUEST_SNAIL = 16882;
+
+	/**
+	 * Leech
+	 */
+	public static final int SNAILQUEST_LEECH = 16883;
+
+	/**
+	 * SnelmLover500
+	 */
+	public static final int SNAILQUEST_SNELMLOVER = 16884;
+
+	/**
+	 * SnelmLover500
+	 */
+	public static final int SNAILQUEST_SNELMLOVER_COMBAT = 16885;
+
+	/**
+	 * Keith
+	 */
+	public static final int KEBOS_FARMER_1_VIS = 16886;
+	public static final int ANL_DISHOP_DENNIS_MULTI = 16887;
+
+	/**
+	 * Dishop Dennis
+	 */
+	public static final int ANL_DISHOP_DENNIS = 16888;
+
+	/**
+	 * Sir Loin
+	 */
+	public static final int ANL_SIR_LOIN = 16889;
+
+	/**
+	 * Fermenter of chaos
+	 */
+	public static final int ANL_FERMENTER_OF_CHAOS = 16890;
+
+	/**
+	 * Goblin meat tenderiser
+	 */
+	public static final int ANL_GOBLIN_MEAT_TENDERISER = 16891;
+
+	/**
+	 * Gardener of Armadyl
+	 */
+	public static final int ANL_GARDENER_OF_ARMADYL = 16892;
+
+	/**
+	 * Bandit cactus cultivator
+	 */
+	public static final int ANL_BANDIT_CACTUS_CULTIVATOR = 16893;
+	public static final int RAG_ODD_OLD_MAN_NOSACK = 16894;
+
+	/**
+	 * Odd Old Man
+	 */
+	public static final int RAG_ODD_OLD_MAN_VIS = 16895;
+
+	/**
+	 * Odd Old Man
+	 */
+	public static final int RAG_ODD_OLD_MAN_NOSACK_VIS = 16896;
+
+	/**
+	 * Death
+	 */
+	public static final int RAG3_DEATH = 16897;
+
+	/**
+	 * Romeo
+	 */
+	public static final int RAG3_ROMEO = 16898;
+
+	/**
+	 * Gielinor Guide
+	 */
+	public static final int RAG3_NEWBIE_BASICS_INSTRUCTOR = 16899;
+
+	/**
+	 * Survival Expert
+	 */
+	public static final int RAG3_NEWBIE_SURVIVAL_INSTRUCTOR = 16900;
+
+	/**
+	 * Fishing spot
+	 */
+	public static final int RAG3_NEWBIEFISHING = 16901;
+
+	/**
+	 * King Roald
+	 */
+	public static final int RAG3_KING_ROALD = 16902;
+
+	/**
+	 * Lost Soul
+	 */
+	public static final int RAG3_GHOST = 16903;
+
+	/**
+	 * Archmage Sedridor
+	 */
+	public static final int RAG3_HEAD_WIZARD = 16904;
+
+	/**
+	 * Archmage Sedridor
+	 */
+	public static final int RAG3_HEAD_WIZARD_COMBAT = 16905;
+
+	/**
+	 * Wizard Traiborn
+	 */
+	public static final int RAG3_TRAIBORN = 16906;
+
+	/**
+	 * Wizard Traiborn
+	 */
+	public static final int RAG3_TRAIBORN_CAMDOZAAL = 16907;
+
+	/**
+	 * Tolna
+	 */
+	public static final int RAG3_TOLNA_CHILD = 16908;
+
+	/**
+	 * Tolna
+	 */
+	public static final int RAG3_TOLNA1 = 16909;
+
+	/**
+	 * Tolna
+	 */
+	public static final int RAG3_TOLNA2 = 16910;
+
+	/**
+	 * Tolna
+	 */
+	public static final int RAG3_TOLNA3 = 16911;
+
+	/**
+	 * Skeletal Horror
+	 */
+	public static final int RAG3_SKELETAL_HORROR = 16912;
+
+	/**
+	 * Skeletal Horror
+	 */
+	public static final int RAG3_SKELETAL_HORROR_CUTSCENE = 16913;
+
+	/**
+	 * Horrifying Creature
+	 */
+	public static final int RAG3_STALKER = 16914;
+
+	/**
+	 * Odd Old Man
+	 */
+	public static final int RAG3_ODD_OLD_MAN_CUTSCENE = 16915;
+
+	/**
+	 * Odd Old Man
+	 */
+	public static final int RAG3_ODD_OLD_MAN_CUTSCENE_TRANCE = 16916;
+
+	/**
+	 * Shade
+	 */
+	public static final int RAG3_SHADE = 16917;
+
+	/**
+	 * Shadow
+	 */
+	public static final int RAG3_SHADOW = 16918;
+
+	/**
+	 * Ancient Banshee
+	 */
+	public static final int RAG3_BANSHEE = 16919;
+	public static final int RAG3_HIDDEN_GHOST = 16920;
+
+	/**
+	 * Ghost
+	 */
+	public static final int RAG3_HIDDEN_GHOST_VIS = 16921;
+
+	/**
+	 * &#60;col=00ffff&#62;Shadow Rift&#60;/col&#62;
+	 */
+	public static final int RAG3_HORROR_RIFT = 16922;
+
+	/**
+	 * Skeletal Hand
+	 */
+	public static final int RAG3_CRAWLING_HAND = 16923;
+	public static final int GRAVEYARD_ECHO_5_GUARD_CAPTAIN_OVERWORLD = 16924;
+	public static final int GRAVEYARD_ECHO_5_GUARD_MINION_1_OVERWORLD = 16925;
+	public static final int GRAVEYARD_ECHO_5_GUARD_MINION_2_OVERWORLD = 16926;
+	public static final int GRAVEYARD_ECHO_5_GUARD_MINION_3_OVERWORLD = 16927;
+	public static final int GRAVEYARD_ECHO_6_GUARD_CAPTAIN_OVERWORLD = 16928;
+	public static final int GRAVEYARD_ECHO_6_GUARD_MINION_1_OVERWORLD = 16929;
+	public static final int GRAVEYARD_ECHO_6_GUARD_MINION_2_OVERWORLD = 16930;
+	public static final int GRAVEYARD_ECHO_6_GUARD_MINION_3_OVERWORLD = 16931;
+
+	/**
+	 * Skeleton captain
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_CAPTAIN_1_COMBAT = 16932;
+
+	/**
+	 * Skeleton captain
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_CAPTAIN_2_COMBAT = 16933;
+
+	/**
+	 * Skeleton captain
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_CAPTAIN_3_COMBAT = 16934;
+
+	/**
+	 * Skeleton captain
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_CAPTAIN_4_COMBAT = 16935;
+
+	/**
+	 * Skeleton captain
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_CAPTAIN_5_COMBAT = 16936;
+
+	/**
+	 * Skeleton captain
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_CAPTAIN_6_COMBAT = 16937;
+
+	/**
+	 * Skeleton Fremennik
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_MINIONS_1_COMBAT = 16938;
+
+	/**
+	 * Skeleton Fremennik
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_MINIONS_2_COMBAT = 16939;
+
+	/**
+	 * Skeleton Fremennik
+	 */
+	public static final int GRAVEYARD_ECHO_GUARD_MINIONS_3_COMBAT = 16940;
+
+	/**
+	 * Dolly
+	 */
+	public static final int GRAVEYARD_CAVE01_DOLLY01 = 16941;
+	public static final int GRAVEYARD_WARBAND_DOCK_NPC_POST = 16942;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int GRAVEYARD_WARBAND_BOARDING_NPC_POST = 16943;
+
+	/**
+	 * Ræun
+	 */
+	public static final int RAEUN = 16944;
+	public static final int RAEUN_FREMENNIK_SAILOR_1_MULTI = 16945;
+	public static final int RAEUN_FREMENNIK_SAILOR_2_MULTI = 16946;
+	public static final int RAEUN_FREMENNIK_SAILOR_3_MULTI = 16947;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_1_CHAINED = 16948;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_2_CHAINED = 16949;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_3_CHAINED = 16950;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_1_FREE_ME = 16951;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_2_FREE_ME = 16952;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_3_FREE_ME = 16953;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_1_COMBAT = 16954;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_2_COMBAT = 16955;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_3_COMBAT = 16956;
+
+	/**
+	 * Soul chains
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_1_CHAINS_TO_ATTACK = 16957;
+
+	/**
+	 * Soul chains
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_2_CHAINS_TO_ATTACK = 16958;
+
+	/**
+	 * Soul chains
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_3_CHAINS_TO_ATTACK = 16959;
+	public static final int RAEUN_CHAIN_SPOT = 16960;
+	public static final int RAEUN_FREMENNIK_SAILOR_1_OVERWORLD = 16961;
+	public static final int RAEUN_FREMENNIK_SAILOR_2_OVERWORLD = 16962;
+	public static final int RAEUN_FREMENNIK_SAILOR_3_OVERWORLD = 16963;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_1_CHAINED_OVERWORLD = 16964;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_2_CHAINED_OVERWORLD = 16965;
+
+	/**
+	 * Fremennik warrior
+	 */
+	public static final int RAEUN_FREMENNIK_SAILOR_3_CHAINED_OVERWORLD = 16966;
+
+	/**
+	 * Volf Olafson
+	 */
+	public static final int GRAVEYARD_VOLF_CAPTAINS_FIGHT = 16967;
+
+	/**
+	 * Fremennik captain
+	 */
+	public static final int GRAVEYARD_FREMENNIK_CAPTAIN_1 = 16968;
+
+	/**
+	 * Fremennik captain
+	 */
+	public static final int GRAVEYARD_FREMENNIK_CAPTAIN_2 = 16969;
+
+	/**
+	 * Fremennik captain
+	 */
+	public static final int GRAVEYARD_FREMENNIK_CAPTAIN_3 = 16970;
+
+	/**
+	 * Skeleton Fremennik
+	 */
+	public static final int GRAVEYARD_FREMENNIK_CAPTAINS_MINIONS_1 = 16971;
+
+	/**
+	 * Skeleton Fremennik
+	 */
+	public static final int GRAVEYARD_FREMENNIK_CAPTAINS_MINIONS_2 = 16972;
+
+	/**
+	 * Skeleton Fremennik
+	 */
+	public static final int GRAVEYARD_FREMENNIK_CAPTAINS_MINIONS_3 = 16973;
+
+	/**
+	 * Skeleton Fremennik
+	 */
+	public static final int GRAVEYARD_FREMENNIK_CAPTAINS_MINIONS_4 = 16974;
+
+	/**
+	 * Skeleton Fremennik
+	 */
+	public static final int GRAVEYARD_FREMENNIK_CAPTAINS_MINIONS_VOLF = 16975;
+	public static final int OLAF_CAMP = 16976;
+	public static final int OLAF_HOME = 16977;
+	public static final int OLAF_VOLF_MULTI = 16978;
+	public static final int GRAVEYARD_VOLF_LONGHALL_MULTI = 16979;
+	public static final int GRAVEYARD_VOLF_HOME_MULTI = 16980;
+	public static final int GRAVEYARD_VOLF_BOAT = 16981;
+	public static final int GRAVEYARD_VOLF_EXPLORATION = 16982;
+
+	/**
+	 * Volf Olafson
+	 */
+	public static final int OLAF_VOLF_2OP = 16983;
+
+	/**
+	 * Combo Cameron
+	 */
+	public static final int PVPTUT_WHIP_MAUL_COMBO_SPEC = 16984;
+
+	/**
+	 * Kevin
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_EXTRA = 16985;
+
+	/**
+	 * Larry
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_8 = 16986;
+
+	/**
+	 * Joe
+	 */
+	public static final int PVPTUT_SA_NPC_PARTNER_9 = 16987;
+
+	/**
+	 * TankTester
+	 */
+	public static final int PVPTUT_VENG_NPC_PARTNER_1 = 16988;
+
+	/**
+	 * DharokFan
+	 */
+	public static final int PVPTUT_VENG_NPC_PARTNER_2 = 16989;
+
+	/**
+	 * 2Fast4U
+	 */
+	public static final int PVPTUT_VENG_NPC_PARTNER_3 = 16990;
+
+	/**
+	 * 2Fast4U
+	 */
+	public static final int PVPTUT_VENG_NPC_PARTNER_4 = 16991;
+
+	/**
+	 * 2Fast4U
+	 */
+	public static final int PVPTUT_VENG_NPC_PARTNER_5 = 16992;
+
+	/**
+	 * UrSpadeIsMine
+	 */
+	public static final int PVPTUT_VENG_NPC_PARTNER_6 = 16993;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_MAGIC = 16994;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_RANGED = 16995;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_MELEE = 16996;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_SPECIAL = 16997;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_MORE_MAGIC_THAN_MELEE = 16998;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_MORE_MELEE_THAN_MAGIC = 16999;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_MORE_RANGED_THAN_MELEE = 17000;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_MORE_MELEE_THAN_RANGED = 17001;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_MORE_RANGED_THAN_MAGIC = 17002;
+
+	/**
+	 * Kasper
+	 */
+	public static final int PVPTUT_VENGEANCE_EXTENDED_NPC_MORE_MAGIC_THAN_RANGED = 17003;
 /* This file is automatically generated. Do not edit. */
 }
