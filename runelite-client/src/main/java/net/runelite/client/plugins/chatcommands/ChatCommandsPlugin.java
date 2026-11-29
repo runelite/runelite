@@ -41,12 +41,12 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import javax.inject.Inject;
+import lombok.Data;
 import lombok.Value;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
@@ -94,7 +94,6 @@ import net.runelite.client.util.AsyncBufferedImage;
 import net.runelite.client.util.ImageUtil;
 import net.runelite.client.util.QuantityFormatter;
 import net.runelite.client.util.Text;
-import net.runelite.http.api.chat.Duels;
 import net.runelite.http.api.item.ItemPrice;
 import org.apache.commons.text.WordUtils;
 
@@ -201,6 +200,21 @@ public class ChatCommandsPlugin extends Plugin
 
 	@Inject
 	private Gson gson;
+
+	@Data
+	public static class Duels
+	{
+		int wins;
+		int losses;
+		int winningStreak;
+		int losingStreak;
+	}
+
+	@Data
+	public static class Pets
+	{
+		List<Integer> petList;
+	}
 
 	@Override
 	public void startUp()
@@ -1003,7 +1017,7 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitKc(playerName, boss, kc);
+				chatClient.submit(playerName, boss, kc);
 			}
 			catch (Exception ex)
 			{
@@ -1049,7 +1063,7 @@ public class ChatCommandsPlugin extends Plugin
 		final int kc;
 		try
 		{
-			kc = chatClient.getKc(player, search);
+			kc = (int) chatClient.get(player, search);
 		}
 		catch (IOException ex)
 		{
@@ -1090,7 +1104,12 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitDuels(playerName, wins, losses, winningStreak, losingStreak);
+				Duels duels = new Duels();
+				duels.setWins(wins);
+				duels.setLosses(losses);
+				duels.setWinningStreak(winningStreak);
+				duels.setLosingStreak(losingStreak);
+				chatClient.submit(playerName, "duels", duels);
 			}
 			catch (Exception ex)
 			{
@@ -1127,7 +1146,7 @@ public class ChatCommandsPlugin extends Plugin
 		Duels duels;
 		try
 		{
-			duels = chatClient.getDuels(player);
+			duels = chatClient.get(player, "duels", Duels.class);
 		}
 		catch (IOException ex)
 		{
@@ -1183,7 +1202,7 @@ public class ChatCommandsPlugin extends Plugin
 		int qp;
 		try
 		{
-			qp = chatClient.getQp(player);
+			qp = (int) chatClient.get(player, "qp");
 		}
 		catch (IOException ex)
 		{
@@ -1213,7 +1232,7 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitQp(playerName, qp);
+				chatClient.submit(playerName, "qp", qp);
 			}
 			catch (Exception ex)
 			{
@@ -1258,7 +1277,7 @@ public class ChatCommandsPlugin extends Plugin
 		final double pb;
 		try
 		{
-			pb = chatClient.getPb(player, search);
+			pb = chatClient.get(player, "pb");
 		}
 		catch (IOException ex)
 		{
@@ -1298,7 +1317,7 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitPb(playerName, boss, pb);
+				chatClient.submit(playerName, "pb", pb);
 			}
 			catch (Exception ex)
 			{
@@ -1335,7 +1354,7 @@ public class ChatCommandsPlugin extends Plugin
 		int gc;
 		try
 		{
-			gc = chatClient.getGc(player);
+			gc = (int) chatClient.get(player, "gc");
 		}
 		catch (IOException ex)
 		{
@@ -1365,7 +1384,7 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitGc(playerName, gc);
+				chatClient.submit(playerName, "gc",  gc);
 			}
 			catch (Exception ex)
 			{
@@ -1406,10 +1425,10 @@ public class ChatCommandsPlugin extends Plugin
 			player = Text.sanitize(chatMessage.getName());
 		}
 
-		Set<Integer> playerPetList;
+		Pets playerpets;
 		try
 		{
-			playerPetList = chatClient.getPetList(player);
+			playerpets = chatClient.get(player, "pets", Pets.class);
 		}
 		catch (IOException ex)
 		{
@@ -1429,13 +1448,13 @@ public class ChatCommandsPlugin extends Plugin
 		ChatMessageBuilder responseBuilder = new ChatMessageBuilder()
 			.append(ChatColorType.NORMAL)
 			.append("Pets: ")
-			.append("(" + playerPetList.size() + ")");
+			.append("(" + playerpets.petList.size() + ")");
 
 		// Append pets that the player owns
 		for (int petIdx = 0; petIdx < pets.length; ++petIdx)
 		{
 			final int petId = pets[petIdx];
-			if (playerPetList.contains(petId))
+			if (playerpets.petList.contains(petId))
 			{
 				responseBuilder.append(" ").img(petsIconIdx + petIdx);
 			}
@@ -1466,7 +1485,9 @@ public class ChatCommandsPlugin extends Plugin
 				List<Integer> petList = getPetList();
 				if (!petList.isEmpty())
 				{
-					chatClient.submitPetList(playerName, petList);
+					Pets pets = new Pets();
+					pets.petList = petList;
+					chatClient.submit(playerName, "pets", pets);
 				}
 			}
 			catch (Exception ex)
@@ -1504,7 +1525,7 @@ public class ChatCommandsPlugin extends Plugin
 		int num;
 		try
 		{
-			num = chatClient.getKc(player, "Combat Achievements");
+			num = (int) chatClient.get(player, "cas");
 		}
 		catch (IOException ex)
 		{
@@ -1539,7 +1560,7 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitKc(playerName, "Combat Achievements", tasks);
+				chatClient.submit(playerName, "cas", tasks);
 			}
 			catch (Exception ex)
 			{
@@ -1576,7 +1597,7 @@ public class ChatCommandsPlugin extends Plugin
 		int num;
 		try
 		{
-			num = chatClient.getKc(player, "Collections Logged");
+			num = (int) chatClient.get(player, "clog");
 		}
 		catch (IOException ex)
 		{
@@ -1606,7 +1627,7 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitKc(playerName, "Collections Logged", clog);
+				chatClient.submit(playerName, "clog", clog);
 			}
 			catch (Exception ex)
 			{

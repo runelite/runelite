@@ -187,14 +187,14 @@ public class SlayerPluginTest
 	@Test
 	public void testTaskLookup() throws IOException
 	{
-		net.runelite.http.api.chat.Task task = new net.runelite.http.api.chat.Task();
-		task.setTask("Abyssal demons");
-		task.setLocation("The Abyss");
-		task.setAmount(42);
-		task.setInitialAmount(42);
+		SlayerPlugin.TaskData task = new SlayerPlugin.TaskData();
+		task.task = "Abyssal demons";
+		task.location = "The Abyss";
+		task.amount = 42;
+		task.initialAmount = 42;
 
 		when(slayerConfig.taskCommand()).thenReturn(true);
-		when(chatClient.getTask(anyString())).thenReturn(task);
+		when(chatClient.get(anyString(), eq("task"), eq(SlayerPlugin.TaskData.class))).thenReturn(task);
 
 		MessageNode messageNode = mock(MessageNode.class);
 		ChatMessage setMessage = new ChatMessage();
@@ -210,14 +210,14 @@ public class SlayerPluginTest
 	@Test
 	public void testTaskLookupInvalid() throws IOException
 	{
-		net.runelite.http.api.chat.Task task = new net.runelite.http.api.chat.Task();
-		task.setTask("task<");
-		task.setLocation("loc");
-		task.setAmount(42);
-		task.setInitialAmount(42);
+		SlayerPlugin.TaskData task = new SlayerPlugin.TaskData();
+		task.task = "task<";
+		task.location = "loc";
+		task.amount = 42;
+		task.initialAmount = 42;
 
 		when(slayerConfig.taskCommand()).thenReturn(true);
-		when(chatClient.getTask(anyString())).thenReturn(task);
+		when(chatClient.get(anyString(), eq("task"), eq(SlayerPlugin.TaskData.class))).thenReturn(task);
 
 		MessageNode messageNode = mock(MessageNode.class);
 		ChatMessage chatMessage = new ChatMessage();
