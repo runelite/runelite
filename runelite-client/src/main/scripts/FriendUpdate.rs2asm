@@ -114,7 +114,7 @@ LABEL99:
    iconst                 1
    iload                  0
    if_sethide            
-   jump                   LABEL494
+   jump                   LABEL493
 LABEL103:
    iload                  17
    iconst                 -1
@@ -138,39 +138,38 @@ LABEL118:
    iconst                 1
    iload                  0
    if_sethide            
-   jump                   LABEL494
+   jump                   LABEL493
 LABEL122:
    iload                  17
    iconst                 0
    if_icmpeq              LABEL126
-   jump                   LABEL138
+   jump                   LABEL137
 LABEL126:
-   sconst                 "You may add friends by using the button below, or by "
-   sconst                 "right-clicking"
-   sconst                 "long pressing"
-   invoke                 1971
-   sconst                 " on a message from them and selecting to add them as a friend."
+   sconst                 "<bool_m="
+   invoke                 1972
+   tostring              
+   sconst                 ">You may add friends by using the button below, or by <cond,!bool_m,right-clicking,long pressing> on a message from them and selecting to add them as a friend."
    join_string            3
    iload                  7
    if_settext            
    iconst                 1
    iload                  0
    if_sethide            
-   jump                   LABEL494
-LABEL138:
+   jump                   LABEL493
+LABEL137:
    invoke                 1972
    istore                 14
    iload                  14
    iconst                 1
-   if_icmpeq              LABEL144
-   jump                   LABEL149
-LABEL144:
+   if_icmpeq              LABEL143
+   jump                   LABEL148
+LABEL143:
    iconst                 8
    iconst                 5
    iload                  13
    scale                 
    istore                 13
-LABEL149:
+LABEL148:
    sconst                 ""
    iload                  7
    if_settext            
@@ -180,43 +179,43 @@ LABEL149:
    3628                  
    get_varc_int           183
    switch                
-      1: LABEL159
-      2: LABEL162
-      3: LABEL167
-      8: LABEL172
-      9: LABEL177
-      4: LABEL182
-      5: LABEL202
-   jump                   LABEL221
-LABEL159:
+      1: LABEL158
+      2: LABEL161
+      3: LABEL166
+      8: LABEL171
+      9: LABEL176
+      4: LABEL181
+      5: LABEL201
+   jump                   LABEL220
+LABEL158:
    iconst                 0
    3629                  
-   jump                   LABEL221
-LABEL162:
+   jump                   LABEL220
+LABEL161:
    iconst                 1
    3633                  
    iconst                 1
    3630                  
-   jump                   LABEL221
-LABEL167:
+   jump                   LABEL220
+LABEL166:
    iconst                 1
    3633                  
    iconst                 0
    3630                  
-   jump                   LABEL221
-LABEL172:
+   jump                   LABEL220
+LABEL171:
    iconst                 1
    3633                  
    iconst                 1
    3632                  
-   jump                   LABEL221
-LABEL177:
+   jump                   LABEL220
+LABEL176:
    iconst                 1
    3633                  
    iconst                 0
    3632                  
-   jump                   LABEL221
-LABEL182:
+   jump                   LABEL220
+LABEL181:
    iconst                 1
    3633                  
    iconst                 1
@@ -225,26 +224,26 @@ LABEL182:
    3631                  
    get_varc_int           205
    switch                
-      3: LABEL193
-      8: LABEL196
-      9: LABEL199
+      3: LABEL192
+      8: LABEL195
+      9: LABEL198
    iconst                 1
    3630                  
-   jump                   LABEL201
-LABEL193:
+   jump                   LABEL200
+LABEL192:
    iconst                 0
    3630                  
-   jump                   LABEL201
-LABEL196:
+   jump                   LABEL200
+LABEL195:
    iconst                 1
    3632                  
-   jump                   LABEL201
-LABEL199:
+   jump                   LABEL200
+LABEL198:
    iconst                 0
    3632                  
+LABEL200:
+   jump                   LABEL220
 LABEL201:
-   jump                   LABEL221
-LABEL202:
    iconst                 1
    3633                  
    iconst                 1
@@ -253,31 +252,31 @@ LABEL202:
    3631                  
    get_varc_int           205
    switch                
-      3: LABEL213
-      8: LABEL216
-      9: LABEL219
+      3: LABEL212
+      8: LABEL215
+      9: LABEL218
    iconst                 1
    3630                  
-   jump                   LABEL221
-LABEL213:
+   jump                   LABEL220
+LABEL212:
    iconst                 0
    3630                  
-   jump                   LABEL221
-LABEL216:
+   jump                   LABEL220
+LABEL215:
    iconst                 1
    3632                  
-   jump                   LABEL221
-LABEL219:
+   jump                   LABEL220
+LABEL218:
    iconst                 0
    3632                  
-LABEL221:
+LABEL220:
    3639                  
-LABEL222:
+LABEL221:
    iload                  9
    iload                  17
-   if_icmplt              LABEL226
-   jump                   LABEL486
-LABEL226:
+   if_icmplt              LABEL225
+   jump                   LABEL485
+LABEL225:
    iload                  9
    friend_getname        
    ostore                 1
@@ -325,9 +324,9 @@ LABEL226:
    istore                 11
    iload                  11
    iconst                 0
-   if_icmpne              LABEL273
-   jump                   LABEL295
-LABEL273:
+   if_icmpne              LABEL272
+   jump                   LABEL294
+LABEL272:
    iconst                 1
    sconst                 "Message"
    cc_setop              
@@ -336,32 +335,32 @@ LABEL273:
    cc_setop              
    iload                  15
    iconst                 1
-   if_icmpeq              LABEL283
-   jump                   LABEL291
-LABEL283:
+   if_icmpeq              LABEL282
+   jump                   LABEL290
+LABEL282:
    iload                  16
    iload                  11
-   if_icmpne              LABEL287
-   jump                   LABEL291
-LABEL287:
+   if_icmpne              LABEL286
+   jump                   LABEL290
+LABEL286:
    iconst                 4
    sconst                 "Switch world"
    cc_setop              
-   jump                   LABEL294
-LABEL291:
+   jump                   LABEL293
+LABEL290:
    iconst                 4
    sconst                 ""
    cc_setop              
+LABEL293:
+   jump                   LABEL300
 LABEL294:
-   jump                   LABEL301
-LABEL295:
    iconst                 1
    sconst                 ""
    cc_setop              
    iconst                 2
    sconst                 "Message"
    cc_setop              
-LABEL301:
+LABEL300:
    iconst                 3
    sconst                 "Delete"
    cc_setop              
@@ -404,14 +403,14 @@ LABEL301:
    oload                  1
    string_length         
    iconst                 0
-   if_icmpgt              LABEL343
-   jump                   LABEL393
-LABEL343:
+   if_icmpgt              LABEL342
+   jump                   LABEL392
+LABEL342:
    iload                  14
    iconst                 1
-   if_icmpeq              LABEL347
-   jump                   LABEL362
-LABEL347:
+   if_icmpeq              LABEL346
+   jump                   LABEL361
+LABEL346:
    iconst                 10
    sconst                 "Reveal previous name"
    cc_setop              
@@ -426,8 +425,8 @@ LABEL347:
    iload                  11
    sconst                 "isiiissi"
    cc_setonop            
-   jump                   LABEL390
-LABEL362:
+   jump                   LABEL389
+LABEL361:
    sconst                 "Previous name:<br>"
    oload                  1
    join_string            2
@@ -456,11 +455,11 @@ LABEL362:
    iload                  11
    sconst                 "isiiissi"
    cc_setonop            
-LABEL390:
+LABEL389:
    iconst                 0
    cc_sethide             1
-   jump                   LABEL410
-LABEL393:
+   jump                   LABEL409
+LABEL392:
    iconst                 40
    iload                  8
    sconst                 "i"
@@ -478,7 +477,7 @@ LABEL393:
    iload                  11
    sconst                 "isiiissi"
    cc_setonop            
-LABEL410:
+LABEL409:
    iload                  5
    iconst                 4
    iload                  10
@@ -508,20 +507,20 @@ LABEL410:
    cc_settextshadow      
    iload                  11
    iconst                 0
-   if_icmpeq              LABEL441
-   jump                   LABEL446
-LABEL441:
+   if_icmpeq              LABEL440
+   jump                   LABEL445
+LABEL440:
    sconst                 "Offline"
    cc_settext            
    iconst                 16711680
    cc_setcolour          
-   jump                   LABEL477
-LABEL446:
+   jump                   LABEL476
+LABEL445:
    iload                  11
    map_world             
-   if_icmpeq              LABEL450
-   jump                   LABEL458
-LABEL450:
+   if_icmpeq              LABEL449
+   jump                   LABEL457
+LABEL449:
    sconst                 "World "
    iload                  11
    tostring              
@@ -529,13 +528,13 @@ LABEL450:
    cc_settext            
    iconst                 901389
    cc_setcolour          
-   jump                   LABEL477
-LABEL458:
+   jump                   LABEL476
+LABEL457:
    iload                  11
    iconst                 5000
-   if_icmpgt              LABEL462
-   jump                   LABEL470
-LABEL462:
+   if_icmpgt              LABEL461
+   jump                   LABEL469
+LABEL461:
    sconst                 "<col=ffff00>Classic "
    iload                  11
    iconst                 5000
@@ -543,17 +542,17 @@ LABEL462:
    tostring              
    join_string            2
    cc_settext            
-   jump                   LABEL475
-LABEL470:
+   jump                   LABEL474
+LABEL469:
    sconst                 "<col=ffff00>World "
    iload                  11
    tostring              
    join_string            2
    cc_settext            
-LABEL475:
+LABEL474:
    iconst                 16776960
    cc_setcolour          
-LABEL477:
+LABEL476:
    iload                  9
    iconst                 1
    add                   
@@ -562,24 +561,24 @@ LABEL477:
    add                   
    istore                 12
    istore                 9
-   jump                   LABEL222
-LABEL486:
+   jump                   LABEL221
+LABEL485:
    iload                  17
    iconst                 1
-   if_icmpge              LABEL490
-   jump                   LABEL494
-LABEL490:
+   if_icmpge              LABEL489
+   jump                   LABEL493
+LABEL489:
    iload                  12
    iconst                 5
    add                   
    istore                 12
-LABEL494:
+LABEL493:
    iload                  12
    iload                  5
    if_getheight          
-   if_icmpgt              LABEL499
-   jump                   LABEL508
-LABEL499:
+   if_icmpgt              LABEL498
+   jump                   LABEL507
+LABEL498:
    iconst                 0
    iload                  12
    iload                  5
@@ -588,8 +587,8 @@ LABEL499:
    iload                  5
    get_varc_int           9
    invoke                 72
-   jump                   LABEL516
-LABEL508:
+   jump                   LABEL515
+LABEL507:
    iconst                 0
    iconst                 0
    iload                  5
@@ -598,5 +597,5 @@ LABEL508:
    iload                  5
    iconst                 0
    invoke                 72
-LABEL516:
+LABEL515:
    return                

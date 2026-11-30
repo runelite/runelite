@@ -7,14 +7,14 @@
    if_lcmpge              LABEL4
    jump                   LABEL23
 LABEL4:
+   sconst                 "<long_0="
    lload                  0
-   sconst                 ","
-   4126                  
-   sconst                 " x "
+   4125                  
+   sconst                 "><long_0:spacer> x "
    iload                  0
    oc_name               
    sconst                 "."
-   join_string            4
+   join_string            5
    iconst                 27 ; ITEM_EXAMINE
    sconst                 "mes"
    runelite_callback     

@@ -33,31 +33,35 @@
    get_varc_int           103
    iconst                 1
    if_icmpeq              LABEL30
-   jump                   LABEL36
+   jump                   LABEL39
 LABEL30:
    sconst                 "Total XP:"
    ostore                 0
-   invoke                 1008
-   invoke                 1009
-   ostore                 1
-   jump                   LABEL45
-LABEL36:
-   sconst                 "Total XP:|Free Total Level:"
-   ostore                 0
-   invoke                 1008
-   invoke                 1009
-   sconst                 "|"
-   invoke                 1320
-   tostring              
+   sconst                 "<long_0="
+   invoke                 5035
+   4125                  
+   sconst                 "><long_0:spacer>"
    join_string            3
    ostore                 1
-LABEL45:
+   jump                   LABEL49
+LABEL39:
+   sconst                 "Total XP:|Free Total Level:"
+   ostore                 0
+   sconst                 "<long_0="
+   invoke                 5035
+   4125                  
+   sconst                 "><long_0:spacer>|"
+   invoke                 1320
+   tostring              
+   join_string            4
+   ostore                 1
+LABEL49:
    iconst                 1736
    invoke                 3697
    iconst                 1
-   if_icmpeq              LABEL50
-   jump                   LABEL65
-LABEL50:
+   if_icmpeq              LABEL54
+   jump                   LABEL69
+LABEL54:
    oload                  0
    sconst                 "|"
    invoke                 7699
@@ -65,20 +69,20 @@ LABEL50:
    append                
    ostore                 0
    oload                  1
-   sconst                 "<int_0="
+   sconst                 "|<int_0="
    iconst                 -1
    invoke                 7698
    tostring              
-   sconst                 ">|<int_0:spacer>"
+   sconst                 "><int_0:spacer>"
    join_string            3
    append                
    ostore                 1
-LABEL65:
+LABEL69:
    invoke                 1972
    iconst                 1
-   if_icmpeq              LABEL69
-   jump                   LABEL100
-LABEL69:
+   if_icmpeq              LABEL73
+   jump                   LABEL104
+LABEL73:
    iconst                 1
    sconst                 "Toggle Total XP"
    iload                  0
@@ -96,14 +100,14 @@ LABEL69:
    if_setonop            
    get_varc_int           218
    iload                  0
-   if_icmpeq              LABEL88
-   jump                   LABEL99
-LABEL88:
+   if_icmpeq              LABEL92
+   jump                   LABEL103
+LABEL92:
    get_varc_int           217
    iconst                 -1
-   if_icmpeq              LABEL92
-   jump                   LABEL99
-LABEL92:
+   if_icmpeq              LABEL96
+   jump                   LABEL103
+LABEL96:
    iload                  0
    iconst                 -1
    iload                  1
@@ -111,9 +115,9 @@ LABEL92:
    oload                  1
    iconst                 495
    invoke                 2344
-LABEL99:
-   jump                   LABEL120
-LABEL100:
+LABEL103:
+   jump                   LABEL124
+LABEL104:
    iconst                 992
    iconst                 -2147483645
    iconst                 -1
@@ -134,5 +138,5 @@ LABEL100:
    if_setonmouseleave    
    iconst                 0
    set_varc_int           2
-LABEL120:
+LABEL124:
    return                
