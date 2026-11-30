@@ -4048,7 +4048,6 @@ public final class SpotanimID
 	public static final int VFX_BORK_14_CYCLE_STUN_SPOTANIM01 = 4041;
 	public static final int VFX_SMORK_CANNON_ATTACK_SPOTANIM01 = 4042;
 	public static final int VFX_SMORK_BIG_CANNON_ATTACK_SPOTANIM01 = 4043;
-	public static final int VFX_SMORK_BIG_CANNON_ATTACK_FLASH_SPOTANIM01 = 4044;
 	public static final int VFX_SMORK_NAPALM_FIRE_PROJANIM01 = 4045;
 	public static final int VFX_SMORK_NAPALM_FIRE_SPOTANIM01 = 4046;
 	public static final int VFX_SMORK_NAPALM_SPLAT_SPOTANIM01 = 4047;

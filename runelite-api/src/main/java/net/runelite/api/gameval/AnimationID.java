@@ -14563,7 +14563,6 @@ public final class AnimationID
 	public static final int NPC_BORK_14_CYCLE_STUN_SPOTANIM01 = 14563;
 	public static final int NPC_SMORK_CANNON_ATTACK_SPOTANIM01 = 14564;
 	public static final int NPC_SMORK_BIG_CANNON_ATTACK_SPOTANIM01 = 14565;
-	public static final int NPC_SMORK_BIG_CANNON_ATTACK_FLASH_SPOTANIM01 = 14566;
 	public static final int NPC_SMORK_NAPALM_ATTACK_PROJANIM01 = 14567;
 	public static final int NPC_SMORK_NAPALM_SPLAT_SPOTANIM01 = 14568;
 	public static final int NPC_SMORK_NAPALM_DESPAWN_SPOTANIM01 = 14569;
