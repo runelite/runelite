@@ -1017,7 +1017,7 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submit(playerName, boss, kc);
+				chatClient.submit(playerName, "kc." + boss, kc);
 			}
 			catch (Exception ex)
 			{
@@ -1063,7 +1063,7 @@ public class ChatCommandsPlugin extends Plugin
 		final int kc;
 		try
 		{
-			kc = (int) chatClient.get(player, search);
+			kc = (int) chatClient.get(player, "kc." + search);
 		}
 		catch (IOException ex)
 		{
@@ -1277,7 +1277,7 @@ public class ChatCommandsPlugin extends Plugin
 		final double pb;
 		try
 		{
-			pb = chatClient.get(player, "pb");
+			pb = chatClient.get(player, "pb." + search);
 		}
 		catch (IOException ex)
 		{
@@ -1317,7 +1317,7 @@ public class ChatCommandsPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submit(playerName, "pb", pb);
+				chatClient.submit(playerName, "pb." + boss, pb);
 			}
 			catch (Exception ex)
 			{
