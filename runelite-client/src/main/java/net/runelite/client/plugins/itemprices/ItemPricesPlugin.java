@@ -200,7 +200,7 @@ public class ItemPricesPlugin extends Plugin
 				return null;
 			}
 
-			if (componentId == InterfaceID.Bankmain.ITEMS && w.getItemQuantityMode() == ItemQuantityMode.NEVER)
+			if (w.getItemQuantityMode() == ItemQuantityMode.NEVER)
 			{
 				return null;
 			}
