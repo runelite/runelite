@@ -680,7 +680,7 @@ public class ChatCommandsPluginTest
 	{
 		when(chatCommandsConfig.killcount()).thenReturn(true);
 
-		when(chatClient.get(PLAYER_NAME, "Kalphite Queen (Echo)")).thenReturn(1d);
+		when(chatClient.get(PLAYER_NAME, "kc.Kalphite Queen (Echo)")).thenReturn(1d);
 
 		MessageNode messageNode = mock(MessageNode.class);
 
