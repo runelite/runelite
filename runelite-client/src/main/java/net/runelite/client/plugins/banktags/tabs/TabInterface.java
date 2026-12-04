@@ -1132,7 +1132,7 @@ public class TabInterface
 	private void setTabScrollOffset(int scrollOffset)
 	{
 		int maxScroll = tabManager.size() - tabCount;
-                tabScrollOffset = Ints.constrainToRange(scrollOffset, 0, maxScroll);
+		tabScrollOffset = Ints.constrainToRange(scrollOffset, 0, maxScroll);
 
 		config.position(tabScrollOffset);
 
