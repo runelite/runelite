@@ -91,7 +91,6 @@ import net.runelite.client.util.HotkeyListener;
 import net.runelite.client.util.ImageCapture;
 import net.runelite.client.util.Text;
 import static net.runelite.client.util.Text.sanitize;
-import net.runelite.http.api.chat.LayoutRoom;
 
 @PluginDescriptor(
 	name = "Chambers Of Xeric",
@@ -112,6 +111,11 @@ public class RaidsPlugin extends Plugin
 	private static final DecimalFormat POINTS_FORMAT = new DecimalFormat("#,###");
 	private static final String LAYOUT_COMMAND = "!layout";
 	private static final int MAX_LAYOUT_LEN = 300;
+
+	public static class LayoutData
+	{
+		RaidRoom[] rooms;
+	}
 
 	@Inject
 	private RuneLiteConfig runeLiteConfig;
@@ -718,10 +722,10 @@ public class RaidsPlugin extends Plugin
 			player = sanitize(chatMessage.getName());
 		}
 
-		LayoutRoom[] layout;
+		LayoutData layoutData;
 		try
 		{
-			layout = chatClient.getLayout(player);
+			layoutData = chatClient.get(player, "layout", LayoutData.class);
 		}
 		catch (IOException ex)
 		{
@@ -729,13 +733,13 @@ public class RaidsPlugin extends Plugin
 			return;
 		}
 
+		var layout = layoutData.rooms;
 		if (layout == null || layout.length == 0)
 		{
 			return;
 		}
 
 		String layoutMessage = Joiner.on(", ").join(Arrays.stream(layout)
-			.map(l -> RaidRoom.valueOf(l.name()))
 			.filter(room -> room.getType() == RoomType.COMBAT || room.getType() == RoomType.PUZZLE)
 			.map(RaidRoom::getName)
 			.toArray());
@@ -769,15 +773,13 @@ public class RaidsPlugin extends Plugin
 		final String playerName = client.getLocalPlayer().getName();
 		List<RaidRoom> orderedRooms = raid.getOrderedRooms();
 
-		LayoutRoom[] layoutRooms = orderedRooms.stream()
-			.map(room -> LayoutRoom.valueOf(room.name()))
-			.toArray(LayoutRoom[]::new);
-
 		scheduledExecutorService.execute(() ->
 		{
 			try
 			{
-				chatClient.submitLayout(playerName, layoutRooms);
+				LayoutData layoutData = new LayoutData();
+				layoutData.rooms = orderedRooms.toArray(new RaidRoom[0]);
+				chatClient.submit(playerName, "layout", layoutData);
 			}
 			catch (Exception ex)
 			{

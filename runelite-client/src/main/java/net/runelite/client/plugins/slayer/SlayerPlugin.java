@@ -48,6 +48,7 @@ import javax.inject.Named;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
@@ -110,6 +111,15 @@ public class SlayerPlugin extends Plugin
 	// Task streak
 	private static final int KRYSTILIA_SLAYER_MASTER = 7;
 	private static final int MORTIMER_SLAYER_MASTER = 10;
+
+	@ToString
+	public static class TaskData
+	{
+		String task;
+		int amount;
+		int initialAmount;
+		String location;
+	}
 
 	@Inject
 	private Client client;
@@ -730,10 +740,10 @@ public class SlayerPlugin extends Plugin
 				.replace('\u00A0', ' ');
 		}
 
-		net.runelite.http.api.chat.Task task;
+		TaskData task;
 		try
 		{
-			task = chatClient.getTask(player);
+			task = chatClient.get(player, "task", TaskData.class);
 		}
 		catch (IOException ex)
 		{
@@ -741,30 +751,30 @@ public class SlayerPlugin extends Plugin
 			return;
 		}
 
-		if (TASK_STRING_VALIDATION.matcher(task.getTask()).find() || task.getTask().length() > TASK_STRING_MAX_LENGTH ||
-			TASK_STRING_VALIDATION.matcher(task.getLocation()).find() || task.getLocation().length() > TASK_STRING_MAX_LENGTH ||
-			Task.getTask(task.getTask()) == null || !isValidLocation(task.getLocation()))
+		if (TASK_STRING_VALIDATION.matcher(task.task).find() || task.task.length() > TASK_STRING_MAX_LENGTH ||
+			TASK_STRING_VALIDATION.matcher(task.location).find() || task.location.length() > TASK_STRING_MAX_LENGTH ||
+			Task.getTask(task.task) == null || !isValidLocation(task.location))
 		{
 			log.debug("Validation failed for task name or location: {}", task);
 			return;
 		}
 
-		int killed = task.getInitialAmount() - task.getAmount();
+		int killed = task.initialAmount - task.amount;
 
 		StringBuilder sb = new StringBuilder();
-		sb.append(task.getTask());
-		if (!Strings.isNullOrEmpty(task.getLocation()))
+		sb.append(task.task);
+		if (!Strings.isNullOrEmpty(task.location))
 		{
-			sb.append(" (").append(task.getLocation()).append(')');
+			sb.append(" (").append(task.location).append(')');
 		}
 		sb.append(": ");
 		if (killed < 0)
 		{
-			sb.append(task.getAmount()).append(" left");
+			sb.append(task.amount).append(" left");
 		}
 		else
 		{
-			sb.append(killed).append('/').append(task.getInitialAmount()).append(" killed");
+			sb.append(killed).append('/').append(task.initialAmount).append(" killed");
 		}
 
 		String response = new ChatMessageBuilder()
@@ -792,7 +802,12 @@ public class SlayerPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitTask(playerName, capsString(taskName), amount, initialAmount, taskLocation);
+				TaskData t = new TaskData();
+				t.task = capsString(taskName);
+				t.amount = amount;
+				t.initialAmount = initialAmount;
+				t.location = taskLocation != null ? taskLocation : "";
+				chatClient.submit(playerName, "task", t);
 			}
 			catch (Exception ex)
 			{

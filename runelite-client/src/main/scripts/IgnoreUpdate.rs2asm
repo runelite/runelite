@@ -72,39 +72,38 @@ LABEL57:
    iconst                 1
    iload                  0
    if_sethide            
-   jump                   LABEL274
+   jump                   LABEL273
 LABEL61:
    iload                  12
    iconst                 0
    if_icmpeq              LABEL65
-   jump                   LABEL77
+   jump                   LABEL76
 LABEL65:
-   sconst                 "You may ignore users by using the button below, or by "
-   sconst                 "right-clicking"
-   sconst                 "long pressing"
-   invoke                 1971
-   sconst                 " on a message from them and selecting to add them to your ignore list."
+   sconst                 "<bool_m="
+   invoke                 1972
+   tostring              
+   sconst                 ">You may ignore users by using the button below, or by <cond,!bool_m,right-clicking,long pressing> on a message from them and selecting to add them to your ignore list."
    join_string            3
    iload                  5
    if_settext            
    iconst                 1
    iload                  0
    if_sethide            
-   jump                   LABEL274
-LABEL77:
+   jump                   LABEL273
+LABEL76:
    invoke                 1972
    istore                 11
    iload                  11
    iconst                 1
-   if_icmpeq              LABEL83
-   jump                   LABEL88
-LABEL83:
+   if_icmpeq              LABEL82
+   jump                   LABEL87
+LABEL82:
    iconst                 8
    iconst                 5
    iload                  10
    scale                 
    istore                 10
-LABEL88:
+LABEL87:
    sconst                 ""
    iload                  5
    if_settext            
@@ -114,29 +113,29 @@ LABEL88:
    3640                  
    get_varc_int           184
    switch                
-      1: LABEL98
-      2: LABEL101
-      3: LABEL104
-   jump                   LABEL106
-LABEL98:
+      1: LABEL97
+      2: LABEL100
+      3: LABEL103
+   jump                   LABEL105
+LABEL97:
    iconst                 0
    3641                  
-   jump                   LABEL106
-LABEL101:
+   jump                   LABEL105
+LABEL100:
    iconst                 1
    3642                  
-   jump                   LABEL106
-LABEL104:
+   jump                   LABEL105
+LABEL103:
    iconst                 0
    3642                  
-LABEL106:
+LABEL105:
    3643                  
-LABEL107:
+LABEL106:
    iload                  7
    iload                  12
-   if_icmplt              LABEL111
-   jump                   LABEL266
-LABEL111:
+   if_icmplt              LABEL110
+   jump                   LABEL265
+LABEL110:
    iload                  7
    ignore_getname        
    ostore                 1
@@ -221,14 +220,14 @@ LABEL111:
    oload                  1
    string_length         
    iconst                 0
-   if_icmpgt              LABEL193
-   jump                   LABEL241
-LABEL193:
+   if_icmpgt              LABEL192
+   jump                   LABEL240
+LABEL192:
    iload                  11
    iconst                 1
-   if_icmpeq              LABEL197
-   jump                   LABEL211
-LABEL197:
+   if_icmpeq              LABEL196
+   jump                   LABEL210
+LABEL196:
    iconst                 10
    sconst                 "Reveal previous name"
    cc_setop              
@@ -242,8 +241,8 @@ LABEL197:
    oload                  0
    sconst                 "isiiiss"
    cc_setonop            
-   jump                   LABEL238
-LABEL211:
+   jump                   LABEL237
+LABEL210:
    sconst                 "Previous name:<br>"
    oload                  1
    join_string            2
@@ -271,11 +270,11 @@ LABEL211:
    sconst                 "null"
    sconst                 "isiiiss"
    cc_setonop            
-LABEL238:
+LABEL237:
    iconst                 0
    cc_sethide             1
-   jump                   LABEL257
-LABEL241:
+   jump                   LABEL256
+LABEL240:
    iconst                 40
    iload                  6
    sconst                 "i"
@@ -292,7 +291,7 @@ LABEL241:
    sconst                 "null"
    sconst                 "isiiiss"
    cc_setonop            
-LABEL257:
+LABEL256:
    iload                  7
    iconst                 1
    add                   
@@ -301,24 +300,24 @@ LABEL257:
    add                   
    istore                 9
    istore                 7
-   jump                   LABEL107
-LABEL266:
+   jump                   LABEL106
+LABEL265:
    iload                  12
    iconst                 1
-   if_icmpge              LABEL270
-   jump                   LABEL274
-LABEL270:
+   if_icmpge              LABEL269
+   jump                   LABEL273
+LABEL269:
    iload                  9
    iconst                 5
    add                   
    istore                 9
-LABEL274:
+LABEL273:
    iload                  9
    iload                  3
    if_getheight          
-   if_icmpgt              LABEL279
-   jump                   LABEL289
-LABEL279:
+   if_icmpgt              LABEL278
+   jump                   LABEL288
+LABEL278:
    iconst                 0
    iload                  9
    iload                  3
@@ -328,8 +327,8 @@ LABEL279:
    iload                  3
    if_getscrolly         
    invoke                 72
-   jump                   LABEL297
-LABEL289:
+   jump                   LABEL296
+LABEL288:
    iconst                 0
    iconst                 0
    iload                  3
@@ -338,5 +337,5 @@ LABEL289:
    iload                  3
    iconst                 0
    invoke                 72
-LABEL297:
+LABEL296:
    return                

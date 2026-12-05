@@ -36,6 +36,7 @@ import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.widgets.Widget;
 import net.runelite.api.widgets.WidgetUtil;
+import net.runelite.api.widgets.ItemQuantityMode;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.game.ItemManager;
@@ -195,6 +196,11 @@ public class ItemPricesPlugin extends Plugin
 		{
 			Widget w = menuEntry.getWidget();
 			if (w == null)
+			{
+				return null;
+			}
+
+			if (w.getItemQuantityMode() == ItemQuantityMode.NEVER)
 			{
 				return null;
 			}
