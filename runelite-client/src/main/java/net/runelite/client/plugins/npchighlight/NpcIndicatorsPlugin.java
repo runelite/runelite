@@ -52,7 +52,10 @@ import net.runelite.api.MenuAction;
 import net.runelite.api.MenuEntry;
 import net.runelite.api.NPC;
 import net.runelite.api.NPCComposition;
+import net.runelite.api.Player;
+import net.runelite.api.WorldEntity;
 import net.runelite.api.WorldView;
+import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.GameTick;
@@ -643,7 +646,29 @@ public class NpcIndicatorsPlugin extends Plugin
 		removeOldHighlightedRespawns();
 		validateSpawnedNpcs();
 		lastTickUpdate = Instant.now();
-		lastPlayerLocation = client.getLocalPlayer().getWorldLocation();
+		Player local = client.getLocalPlayer();
+		if (local != null)
+		{
+			lastPlayerLocation = getTopLevelWorldLocation(local);
+		}
+	}
+
+	private WorldPoint getTopLevelWorldLocation(Player player)
+	{
+		WorldView playerWorldView = player.getWorldView();
+		if (playerWorldView.isTopLevel())
+		{
+			return player.getWorldLocation();
+		}
+
+		WorldEntity playerWorldEntity = client.getTopLevelWorldView().worldEntities().byIndex(playerWorldView.getId());
+		if (playerWorldEntity == null)
+		{
+			return player.getWorldLocation();
+		}
+
+		LocalPoint topLevelLocalLocation = playerWorldEntity.transformToMainWorld(player.getLocalLocation());
+		return WorldPoint.fromLocal(client, topLevelLocalLocation);
 	}
 
 	private static boolean isInViewRange(WorldPoint wp1, WorldPoint wp2)
@@ -804,7 +829,7 @@ public class NpcIndicatorsPlugin extends Plugin
 					}
 				}
 
-				if (isInViewRange(client.getLocalPlayer().getWorldLocation(), npc.coord))
+				if (isInViewRange(getTopLevelWorldLocation(client.getLocalPlayer()), npc.coord))
 				{
 					final MemorizedNpc mn = memorizedNpcs.get(npc.index);
 

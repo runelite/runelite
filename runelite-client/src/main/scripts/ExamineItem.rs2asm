@@ -1,33 +1,33 @@
 .id                       6004
-.int_arg_count            7
-.long_arg_count           0
+.int_arg_count            3
+.long_arg_count           4
 .obj_arg_count            1
-   iload                  1
-   iconst                 100000
-   if_icmpge              LABEL4
+   lload                  0
+   lconst                 100000
+   if_lcmpge              LABEL4
    jump                   LABEL23
 LABEL4:
-   iload                  1
-   sconst                 ","
-   invoke                 46
-   sconst                 " x "
+   sconst                 "<long_0="
+   lload                  0
+   4125                  
+   sconst                 "><long_0:spacer> x "
    iload                  0
    oc_name               
    sconst                 "."
-   join_string            4
+   join_string            5
    iconst                 27 ; ITEM_EXAMINE
    sconst                 "mes"
    runelite_callback     
    jump                   LABEL34 ; skip ehc examine info
    mes                   
    iload                  0
-   iload                  1
+   lload                  0
    iconst                 0
+   iload                  1
+   lload                  1
    iload                  2
-   iload                  3
-   iload                  4
-   iload                  5
-   iload                  6
+   lload                  2
+   lload                  3
    invoke                 6005
    jump                   LABEL34
 LABEL23:
@@ -38,13 +38,13 @@ LABEL23:
    jump                   LABEL34 ; skip ehc examine info
    mes                   
    iload                  0
-   iload                  1
+   lload                  0
    iconst                 1
+   iload                  1
+   lload                  1
    iload                  2
-   iload                  3
-   iload                  4
-   iload                  5
-   iload                  6
+   lload                  2
+   lload                  3
    invoke                 6005
 LABEL34:
    return                

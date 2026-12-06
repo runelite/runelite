@@ -27,8 +27,9 @@ package net.runelite.client.plugins.slayer;
 
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Strings;
-import com.google.inject.Binder;
+import com.google.inject.Module;
 import com.google.inject.Provides;
+import com.google.inject.util.Providers;
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
@@ -47,6 +48,7 @@ import javax.inject.Named;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
@@ -108,6 +110,16 @@ public class SlayerPlugin extends Plugin
 
 	// Task streak
 	private static final int KRYSTILIA_SLAYER_MASTER = 7;
+	private static final int MORTIMER_SLAYER_MASTER = 10;
+
+	@ToString
+	public static class TaskData
+	{
+		String task;
+		int amount;
+		int initialAmount;
+		String location;
+	}
 
 	@Inject
 	private Client client;
@@ -150,6 +162,9 @@ public class SlayerPlugin extends Plugin
 
 	@Inject
 	private NpcOverlayService npcOverlayService;
+
+	@Inject
+	private SlayerPluginServiceImpl slayerPluginService;
 
 	@Getter(AccessLevel.PACKAGE)
 	private final List<NPC> targets = new ArrayList<>();
@@ -200,9 +215,9 @@ public class SlayerPlugin extends Plugin
 	};
 
 	@Override
-	public void configure(Binder binder)
+	public Module getPublicModule()
 	{
-		binder.bind(SlayerPluginService.class).to(SlayerPluginServiceImpl.class);
+		return b -> b.bind(SlayerPluginService.class).toProvider(Providers.of(slayerPluginService));
 	}
 
 	@Override
@@ -327,7 +342,10 @@ public class SlayerPlugin extends Plugin
 			|| varpId == VarPlayerID.SLAYER_AREA
 			|| varpId == VarPlayerID.SLAYER_TARGET
 			|| varbitId == VarbitID.SLAYER_TARGET_BOSSID
-			|| varpId == VarPlayerID.SLAYER_COUNT_ORIGINAL)
+			|| varpId == VarPlayerID.SLAYER_COUNT_ORIGINAL
+			|| varbitId == VarbitID.SLAYER_MODIFIER_ID
+			|| varbitId == VarbitID.SLAYER_MODIFIER_VALUE
+			|| varbitId == VarbitID.SLAYER_MODIFIER_NEGATIVE)
 		{
 			clientThread.invokeLater(this::updateTask);
 		}
@@ -342,7 +360,7 @@ public class SlayerPlugin extends Plugin
 				addCounter();
 			}
 		}
-		else if (varbitId == VarbitID.SLAYER_TASKS_COMPLETED || varbitId == VarbitID.SLAYER_WILDERNESS_TASKS_COMPLETED)
+		else if (varbitId == VarbitID.SLAYER_TASKS_COMPLETED || varbitId == VarbitID.SLAYER_WILDERNESS_TASKS_COMPLETED || varpId == VarPlayerID.SLAYER_MORTIMER_TASKS_COMPLETED)
 		{
 			setProfileConfig(SlayerConfig.STREAK_KEY, varbitChanged.getValue());
 
@@ -403,6 +421,12 @@ public class SlayerPlugin extends Plugin
 			}
 
 			int initialAmount = client.getVarpValue(VarPlayerID.SLAYER_COUNT_ORIGINAL);
+			if (client.getVarbitValue(VarbitID.SLAYER_MODIFIER_ID) == 2)
+			{
+				boolean isNegative = client.getVarbitValue(VarbitID.SLAYER_MODIFIER_NEGATIVE) == 1;
+				int modifierValue = client.getVarbitValue(VarbitID.SLAYER_MODIFIER_VALUE);
+				initialAmount += isNegative ? -modifierValue : modifierValue;
+			}
 
 			if (loginFlag)
 			{
@@ -467,9 +491,8 @@ public class SlayerPlugin extends Plugin
 			return;
 		}
 
-		String chatMsg = Text.removeTags(event.getMessage()); //remove color and linebreaks
-
-		if (chatMsg.equals(CHAT_SUPERIOR_MESSAGE))
+		var msg = event.getMessage();
+		if (msg.contains(CHAT_SUPERIOR_MESSAGE))
 		{
 			notifier.notify(config.showSuperiorNotification(), CHAT_SUPERIOR_MESSAGE);
 		}
@@ -667,9 +690,19 @@ public class SlayerPlugin extends Plugin
 				+ " " + initialAmount;
 		}
 
-		final int streak = client.getVarbitValue(VarbitID.SLAYER_MASTER) == KRYSTILIA_SLAYER_MASTER
-			? client.getVarbitValue(VarbitID.SLAYER_WILDERNESS_TASKS_COMPLETED)
-			: client.getVarbitValue(VarbitID.SLAYER_TASKS_COMPLETED);
+		final int streak;
+		switch (client.getVarbitValue(VarbitID.SLAYER_MASTER))
+		{
+			case KRYSTILIA_SLAYER_MASTER:
+				streak = client.getVarbitValue(VarbitID.SLAYER_WILDERNESS_TASKS_COMPLETED);
+				break;
+			case MORTIMER_SLAYER_MASTER:
+				streak = client.getVarpValue(VarPlayerID.SLAYER_MORTIMER_TASKS_COMPLETED);
+				break;
+			default:
+				streak = client.getVarbitValue(VarbitID.SLAYER_TASKS_COMPLETED);
+				break;
+		}
 		counter = new TaskCounter(taskImg, this, amount);
 		counter.setTooltip(String.format(taskTooltip, capsString(taskName), client.getVarbitValue(VarbitID.SLAYER_POINTS),  streak));
 
@@ -707,10 +740,10 @@ public class SlayerPlugin extends Plugin
 				.replace('\u00A0', ' ');
 		}
 
-		net.runelite.http.api.chat.Task task;
+		TaskData task;
 		try
 		{
-			task = chatClient.getTask(player);
+			task = chatClient.get(player, "task", TaskData.class);
 		}
 		catch (IOException ex)
 		{
@@ -718,30 +751,30 @@ public class SlayerPlugin extends Plugin
 			return;
 		}
 
-		if (TASK_STRING_VALIDATION.matcher(task.getTask()).find() || task.getTask().length() > TASK_STRING_MAX_LENGTH ||
-			TASK_STRING_VALIDATION.matcher(task.getLocation()).find() || task.getLocation().length() > TASK_STRING_MAX_LENGTH ||
-			Task.getTask(task.getTask()) == null || !isValidLocation(task.getLocation()))
+		if (TASK_STRING_VALIDATION.matcher(task.task).find() || task.task.length() > TASK_STRING_MAX_LENGTH ||
+			TASK_STRING_VALIDATION.matcher(task.location).find() || task.location.length() > TASK_STRING_MAX_LENGTH ||
+			Task.getTask(task.task) == null || !isValidLocation(task.location))
 		{
 			log.debug("Validation failed for task name or location: {}", task);
 			return;
 		}
 
-		int killed = task.getInitialAmount() - task.getAmount();
+		int killed = task.initialAmount - task.amount;
 
 		StringBuilder sb = new StringBuilder();
-		sb.append(task.getTask());
-		if (!Strings.isNullOrEmpty(task.getLocation()))
+		sb.append(task.task);
+		if (!Strings.isNullOrEmpty(task.location))
 		{
-			sb.append(" (").append(task.getLocation()).append(')');
+			sb.append(" (").append(task.location).append(')');
 		}
 		sb.append(": ");
 		if (killed < 0)
 		{
-			sb.append(task.getAmount()).append(" left");
+			sb.append(task.amount).append(" left");
 		}
 		else
 		{
-			sb.append(killed).append('/').append(task.getInitialAmount()).append(" killed");
+			sb.append(killed).append('/').append(task.initialAmount).append(" killed");
 		}
 
 		String response = new ChatMessageBuilder()
@@ -769,7 +802,12 @@ public class SlayerPlugin extends Plugin
 		{
 			try
 			{
-				chatClient.submitTask(playerName, capsString(taskName), amount, initialAmount, taskLocation);
+				TaskData t = new TaskData();
+				t.task = capsString(taskName);
+				t.amount = amount;
+				t.initialAmount = initialAmount;
+				t.location = taskLocation != null ? taskLocation : "";
+				chatClient.submit(playerName, "task", t);
 			}
 			catch (Exception ex)
 			{

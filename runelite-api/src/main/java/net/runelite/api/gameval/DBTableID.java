@@ -97,7 +97,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_QUESTPOINTS = 17;
+		public static final int COL_QUESTPOINTS_OVERRIDE = 17;
 
 		/**
 		 * integer
@@ -185,29 +185,34 @@ public final class DBTableID
 		public static final int COL_FTUE_STARTER = 36;
 
 		/**
+		 * integer
+		 */
+		public static final int COL_STARTER_ORDER = 37;
+
+		/**
 		 * boolean
 		 */
-		public static final int COL_CR_CAN_RECOMMEND = 37;
+		public static final int COL_CR_CAN_RECOMMEND = 38;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_CR_EXPERIENCE_PROFILE = 38;
+		public static final int COL_CR_EXPERIENCE_PROFILE = 39;
 
 		/**
 		 * string
 		 */
-		public static final int COL_CR_RECOMMENDATION_REASON = 39;
+		public static final int COL_CR_RECOMMENDATION_REASON = 40;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_CR_RECOMMENDATION_REASON_IS_PRIMARY = 40;
+		public static final int COL_CR_RECOMMENDATION_REASON_IS_PRIMARY = 41;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 48;
+		public static final int COL_RESTRICTED_CONTENT = 49;
 
 		public static final class Row
 		{
@@ -231,7 +236,6 @@ public final class DBTableID
 			public static final int QUEST_CORSAIRCURSE = 18;
 			public static final int QUEST_CREATUREOFFENKENSTRAIN = 19;
 			public static final int MINIQUEST_CURSEOFTHEEMPTYLORD = 20;
-			public static final int MINIQUEST_DADDYSHOME = 21;
 			public static final int QUEST_DARKNESSOFHALLOWVALE = 22;
 			public static final int QUEST_DEATHPLATEAU = 23;
 			public static final int QUEST_DEATHTOTHEDORGESHUUN = 24;
@@ -421,34 +425,21 @@ public final class DBTableID
 			public static final int QUEST_TROUBLEDTORTUGANS = 7106;
 			public static final int QUEST_REDREEF = 7107;
 			public static final int QUEST_BURIALATSEA = 7108;
+			public static final int QUEST_FALLENFROMGRACE = 7133;
 			public static final int QUEST_LEARNINGTHEROPES = 9643;
 			public static final int QUEST_IDESOFMILK = 9645;
-		}
-	}
-
-	public static final class Events
-	{
-		public static final int ID = 1;
-
-		public static final class Row
-		{
-			public static final int XMAS_2022 = 2331;
-			public static final int BIRTHDAY_2023 = 2341;
-			public static final int EASTER_2023 = 2342;
-			public static final int PRIDE_2023 = 2506;
-			public static final int BIRTHDAY_2024 = 3288;
-			public static final int HALLOWEEN_2023 = 3431;
-			public static final int XMAS_2023 = 3446;
-			public static final int EASTER_2024 = 3528;
-			public static final int PRIDE_2024 = 3594;
-			public static final int HALLOWEEN_2024 = 3935;
-			public static final int XMAS_2024 = 4228;
-			public static final int BIRTHDAY_2025 = 4318;
-			public static final int XMAS_2025 = 4968;
-			public static final int EASTER_2025 = 5107;
-			public static final int HALLOWEEN_2025 = 6989;
-			public static final int BIRTHDAY_2026 = 7033;
-			public static final int EASTER_2026 = 13319;
+			public static final int QUEST_NEWLEAF = 13708;
+			public static final int QUEST_RAGANDBONEMAN3 = 13730;
+			public static final int QUEST_BLOODMOONRISES = 16414;
+			public static final int QUEST_RUFFSITUATION = 16971;
+			public static final int QUEST_CRABQUEST = 16972;
+			public static final int MINIQUEST_FRACTUREDARCHIVE = 17027;
+			public static final int QUEST_DADDYSHOME = 17229;
+			public static final int QUEST_MUDFOOTSBIGADVENTURE = 17230;
+			public static final int QUEST_WRITINGSONTHEWALL = 17231;
+			public static final int QUEST_SHELLOFAFRIEND = 17315;
+			public static final int QUEST_BIRDSANDTHEWASPS = 17316;
+			public static final int QUEST_GRAVEYARD = 17328;
 		}
 	}
 
@@ -584,7 +575,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 8;
+		public static final int COL_RESTRICTED_CONTENT = 8;
 
 		public static final class Row
 		{
@@ -732,7 +723,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 6;
+		public static final int COL_RESTRICTED_CONTENT = 6;
 
 		public static final class Row
 		{
@@ -827,7 +818,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 8;
+		public static final int COL_RESTRICTED_CONTENT = 8;
 
 		public static final class Row
 		{
@@ -899,7 +890,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 8;
+		public static final int COL_RESTRICTED_CONTENT = 8;
 
 		public static final class Row
 		{
@@ -1142,7 +1133,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 12;
+		public static final int COL_RESTRICTED_CONTENT = 12;
 
 		/**
 		 * string
@@ -1250,7 +1241,6 @@ public final class DBTableID
 			public static final int CLUEHELPER_CRYPTIC_EASY_DRAWERS2_0_47_52_31_14 = 1324;
 			public static final int CLUEHELPER_CRYPTIC_EASY_DRAWERS1_1_40_51_14_62 = 1325;
 			public static final int CLUEHELPER_CRYPTIC_EASY_DRAWERS2_0_48_51_25_13 = 1326;
-			public static final int CLUEHELPER_CRYPTIC_EASY_BOXES2_1_50_50_9_18 = 1327;
 			public static final int CLUEHELPER_CRYPTIC_EASY_CHESTCLOSED = 1328;
 			public static final int CLUEHELPER_CRYPTIC_EASY_CHESTCLOSED_1_51_49_37_33 = 1329;
 			public static final int CLUEHELPER_CRYPTIC_EASY_BOXES3_0_41_51_30_35 = 1330;
@@ -1445,6 +1435,7 @@ public final class DBTableID
 			public static final int CLUEHELPER_CRYPTIC_ELITE_EARTH_NAGUA = 5180;
 			public static final int CLUEHELPER_CRYPTIC_HARD_0_36_43_20_20 = 7045;
 			public static final int CLUEHELPER_CRYPTIC_ELITE_GRYPHON_BOSS = 7046;
+			public static final int CLUEHELPER_CRYPTIC_EASY_BOXES2_0_45_53_6_57 = 17195;
 		}
 	}
 
@@ -1520,7 +1511,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 13;
+		public static final int COL_RESTRICTED_CONTENT = 13;
 
 		public static final class Row
 		{
@@ -1705,7 +1696,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 9;
+		public static final int COL_RESTRICTED_CONTENT = 9;
 
 		public static final class Row
 		{
@@ -1765,7 +1756,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 7;
+		public static final int COL_RESTRICTED_CONTENT = 7;
 
 		public static final class Row
 		{
@@ -1834,7 +1825,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 7;
+		public static final int COL_RESTRICTED_CONTENT = 7;
 
 		public static final class Row
 		{
@@ -2030,7 +2021,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 8;
+		public static final int COL_RESTRICTED_CONTENT = 8;
 
 		public static final class Row
 		{
@@ -2104,7 +2095,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 7;
+		public static final int COL_RESTRICTED_CONTENT = 7;
 
 		public static final class Row
 		{
@@ -2392,7 +2383,6 @@ public final class DBTableID
 			public static final int CLUEHELPER_TARGET_NPC_VIGGORA_1 = 1026;
 			public static final int CLUEHELPER_TARGET_NPC_VIGGORA_2 = 1027;
 			public static final int CLUEHELPER_TARGET_NPC_VIGGORA_3 = 1028;
-			public static final int CLUEHELPER_TARGET_NPC_IRON_MAN_TUTOR = 1029;
 			public static final int CLUEHELPER_TARGET_NPC_ALI_THE_KEBAB_SELLER = 1030;
 			public static final int CLUEHELPER_TARGET_NPC_CAPTAIN_KHALED = 1031;
 			public static final int CLUEHELPER_TARGET_NPC_DREZEL = 1032;
@@ -2419,6 +2409,7 @@ public final class DBTableID
 			public static final int CLUEHELPER_TARGET_NPC_SULISAL = 5186;
 			public static final int CLUEHELPER_TARGET_NPC_TORGAN = 7071;
 			public static final int CLUEHELPER_TARGET_NPC_LEAGUE_TUTOR = 13322;
+			public static final int CLUEHELPER_TARGET_NPC_CAPTAIN_HARLAN = 17197;
 		}
 	}
 
@@ -2901,7 +2892,6 @@ public final class DBTableID
 			public static final int CLUEHELPER_TARGET_COORD_0_53_50_7_46 = 507;
 			public static final int CLUEHELPER_TARGET_COORD_0_42_50_11_51 = 508;
 			public static final int CLUEHELPER_TARGET_COORD_0_55_50_26_51 = 509;
-			public static final int CLUEHELPER_TARGET_COORD_0_55_50_24_56 = 510;
 			public static final int CLUEHELPER_TARGET_COORD_0_44_51_25_3 = 511;
 			public static final int CLUEHELPER_TARGET_COORD_0_49_47_32_33 = 512;
 			public static final int CLUEHELPER_TARGET_COORD_0_39_47_46_23 = 513;
@@ -3112,6 +3102,7 @@ public final class DBTableID
 			public static final int CLUEHELPER_TARGET_COORD_0_50_36_49_45 = 7066;
 			public static final int CLUEHELPER_TARGET_COORD_0_33_55_27_42 = 7068;
 			public static final int CLUEHELPER_TARGET_COORD_0_32_40_21_48 = 7069;
+			public static final int CLUEHELPER_TARGET_COORD_0_55_50_24_55 = 16413;
 		}
 	}
 
@@ -3810,17 +3801,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class DbgDummyTable
-	{
-		public static final int ID = 29;
-
-		public static final class Row
-		{
-			public static final int DBG_DUMMY_ROW1 = 672;
-			public static final int DBG_DUMMY_ROW0 = 2199;
-		}
-	}
-
 	public static final class FswInfoFreshTable
 	{
 		public static final int ID = 30;
@@ -4129,6 +4109,11 @@ public final class DBTableID
 			public static final int EASTER26_EGG_COMPANION_CHICK = 13316;
 			public static final int EASTER26_EGG_COMPANION_MELTED = 13317;
 			public static final int EASTER26_EGG_COMPANION_DRAGON = 13318;
+			public static final int TFA_CAPE_T1 = 17014;
+			public static final int TFA_CAPE_T2 = 17015;
+			public static final int TFA_CAPE_T3 = 17016;
+			public static final int TFA_CAPE_T4 = 17017;
+			public static final int TFA_CAPE_T5 = 17018;
 		}
 	}
 
@@ -4170,7 +4155,6 @@ public final class DBTableID
 			public static final int COMBINATION_LOCK_DATASET_ALPHABETIC_REVERSED = 3511;
 			public static final int VMQ3_TOWER_LOCK_DATASET_ALPHABETIC = 3783;
 			public static final int COMBINATION_LOCK_DATASET_VMQ4_JANUS_LOCK = 5195;
-			public static final int COMBINATION_LOCK_DATASET_ALPHABETIC_EASTER26 = 13320;
 		}
 	}
 
@@ -4432,6 +4416,41 @@ public final class DBTableID
 		 */
 		public static final int COL_OMNISHOP_SHOP_ALLOW_SELLING = 16;
 
+		/**
+		 * boolean
+		 */
+		public static final int COL_OMNISHOP_SHOP_SHOW_STOCK = 17;
+
+		/**
+		 * boolean
+		 */
+		public static final int COL_OMNISHOP_SHOP_SHOW_COST_IN_INFO = 18;
+
+		/**
+		 * boolean
+		 */
+		public static final int COL_OMNISHOP_SHOP_DEBOUNCE_PURCHASE_BUTTONS = 19;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_OMNISHOP_BUY_Q1 = 20;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_OMNISHOP_BUY_Q2 = 21;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_OMNISHOP_BUY_Q3 = 22;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_OMNISHOP_BUY_Q4 = 23;
+
 		public static final class Row
 		{
 			public static final int AGILITYARENA_REWARDS_NEWSHOP = 583;
@@ -4449,8 +4468,23 @@ public final class DBTableID
 			public static final int CW_SHOP_DATA = 5063;
 			public static final int ENT_TOTEMS_SHOP = 5458;
 			public static final int ENT_TOTEMS_SHOP_IRONMAN = 5459;
+			public static final int GOTR_REWARD_SHOP_ALL = 7142;
+			public static final int GOTR_REWARD_SHOP_NONE = 7226;
+			public static final int GOTR_REWARD_SHOP_LAW = 7227;
+			public static final int GOTR_REWARD_SHOP_DEATH = 7228;
+			public static final int GOTR_REWARD_SHOP_BLOOD = 7229;
+			public static final int GOTR_REWARD_SHOP_LAW_DEATH = 7230;
+			public static final int GOTR_REWARD_SHOP_LAW_BLOOD = 7231;
+			public static final int GOTR_REWARD_SHOP_DEATH_BLOOD = 7232;
 			public static final int SAILING_BOAT_SHOP = 8548;
 			public static final int DEADMAN_SKULL_SHOP = 9575;
+			public static final int VAMPYRIUM_CONSUMABLE_SHOP = 16873;
+			public static final int VAMPYRIUM_CONSUMABLE_SHOP_IVAN = 16874;
+			public static final int TEMPOROSS_SHOP_DATA = 16951;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP = 17150;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_FAILURE = 17151;
+			public static final int ROOFTOPS_SHOP_DATA = 17332;
+			public static final int ROOFTOPS_SHOP_DATA_COINS = 17333;
 		}
 	}
 
@@ -4524,49 +4558,54 @@ public final class DBTableID
 		public static final int COL_OMNISHOP_STOCK_MAX_PURCHASE = 15;
 
 		/**
+		 * boolean
+		 */
+		public static final int COL_OMNISHOP_STOCK_HIDE_COUNT = 16;
+
+		/**
 		 * integer
 		 */
-		public static final int COL_OMNISHOP_STOCK_SHOW_UNLIMITED = 16;
+		public static final int COL_OMNISHOP_STOCK_SHOW_UNLIMITED = 17;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_OMNISHOP_STOCK_BUYABLE = 17;
+		public static final int COL_OMNISHOP_STOCK_BUYABLE = 18;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_OMNISHOP_STOCK_SELLABLE = 18;
+		public static final int COL_OMNISHOP_STOCK_SELLABLE = 19;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_OMNISHOP_STOCK_SOLD_NOTED = 19;
+		public static final int COL_OMNISHOP_STOCK_SOLD_NOTED = 20;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_OMNISHOP_STOCK_VIEW_ONLY = 20;
+		public static final int COL_OMNISHOP_STOCK_VIEW_ONLY = 21;
 
 		/**
 		 * string
 		 */
-		public static final int COL_OMNISHOP_STOCK_NAME_OVERRIDE = 21;
+		public static final int COL_OMNISHOP_STOCK_NAME_OVERRIDE = 22;
 
 		/**
 		 * dbrow
 		 */
-		public static final int COL_OMNISHOP_STOCK_DESCRIPTION_DYNAMIC = 22;
+		public static final int COL_OMNISHOP_STOCK_DESCRIPTION_DYNAMIC = 23;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_OMNISHOP_STOCK_USE_SHORTNAME = 23;
+		public static final int COL_OMNISHOP_STOCK_USE_SHORTNAME = 24;
 
 		/**
 		 * string
 		 */
-		public static final int COL_OMNISHOP_STOCK_SHORTNAME = 24;
+		public static final int COL_OMNISHOP_STOCK_SHORTNAME = 25;
 
 		public static final class Row
 		{
@@ -4775,6 +4814,16 @@ public final class DBTableID
 			public static final int ENT_TOTEMS_SHOP_STOCK_MASK = 5463;
 			public static final int ENT_TOTEMS_SHOP_IRONMAN_STOCK_MASK = 5464;
 			public static final int ENT_TOTEMS_SHOP_STOCK_BRANCH = 5465;
+			public static final int GOTR_SHOP_DATA_BLOOD_TALISMAN = 7233;
+			public static final int GOTR_SHOP_DATA_DEATH_TALISMAN = 7234;
+			public static final int GOTR_SHOP_DATA_LAW_TALISMAN = 7235;
+			public static final int GOTR_SHOP_DATA_NATURE_TALISMAN = 7236;
+			public static final int GOTR_SHOP_DATA_COSMIC_TALISMAN = 7237;
+			public static final int GOTR_SHOP_DATA_CHAOS_TALISMAN = 7238;
+			public static final int GOTR_SHOP_DATA_BODY_TALISMAN = 7239;
+			public static final int GOTR_SHOP_DATA_MIND_TALISMAN = 7240;
+			public static final int GOTR_SHOP_DATA_FIRE_TALISMAN = 7241;
+			public static final int GOTR_SHOP_DATA_EARTH_TALISMAN = 7242;
 			public static final int SAILING_SHIP_STOCK_RAFT = 8549;
 			public static final int SAILING_SHIP_STOCK_SKIFF = 8550;
 			public static final int SAILING_SHIP_STOCK_SLOOP = 8551;
@@ -4842,6 +4891,61 @@ public final class DBTableID
 			public static final int DEADMAN_SKULL_SHOP_QUEST_LAMP_DRAGONKIN_STORYLINE = 9635;
 			public static final int DEADMAN_SKULL_SHOP_QUEST_LAMP_MAHJARRAT_STORYLINE_1 = 9636;
 			public static final int DEADMAN_SKULL_SHOP_QUEST_LAMP_MAHJARRAT_STORYLINE_2 = 9637;
+			public static final int VAMPYRIUM_STICKY_POTION = 16875;
+			public static final int VAMPYRIUM_CHUNKY_POTION = 16876;
+			public static final int VAMPYRIUM_SLIMY_POTION = 16877;
+			public static final int VAMPYRIUM_FROTHY_POTION = 16878;
+			public static final int VAMPYRIUM_MYSTERY_JERKY = 16879;
+			public static final int VAMPYRIUM_MYSTERY_KEBAB = 16880;
+			public static final int VAMPYRIUM_CONGEALED_BLOOD = 16881;
+			public static final int VAMPYRIUM_STICKY_POTION_3 = 16882;
+			public static final int VAMPYRIUM_STICKY_POTION_2 = 16883;
+			public static final int VAMPYRIUM_STICKY_POTION_1 = 16884;
+			public static final int VAMPYRIUM_CHUNKY_POTION_3 = 16885;
+			public static final int VAMPYRIUM_CHUNKY_POTION_2 = 16886;
+			public static final int VAMPYRIUM_CHUNKY_POTION_1 = 16887;
+			public static final int VAMPYRIUM_SLIMY_POTION_3 = 16888;
+			public static final int VAMPYRIUM_SLIMY_POTION_2 = 16889;
+			public static final int VAMPYRIUM_SLIMY_POTION_1 = 16890;
+			public static final int VAMPYRIUM_FROTHY_POTION_3 = 16891;
+			public static final int VAMPYRIUM_FROTHY_POTION_2 = 16892;
+			public static final int VAMPYRIUM_FROTHY_POTION_1 = 16893;
+			public static final int GOTR_SHOP_DATA_WATER_TALISMAN = 16898;
+			public static final int GOTR_SHOP_DATA_AIR_TALISMAN = 16940;
+			public static final int GOTR_SHOP_DATA_ABYSSAL_NEEDLE = 16941;
+			public static final int GOTR_SHOP_DATA_GUARDIANS_EYE = 16942;
+			public static final int GOTR_SHOP_DATA_RING_OF_ELEMENTS = 16943;
+			public static final int GOTR_SHOP_DATA_HAT_OF_THE_EYE = 16944;
+			public static final int GOTR_SHOP_DATA_ROBE_TOP_OF_THE_EYE = 16945;
+			public static final int GOTR_SHOP_DATA_ROBE_BOTTOM_OF_THE_EYE = 16946;
+			public static final int GOTR_SHOP_DATA_BOOTS_OF_THE_EYE = 16947;
+			public static final int GOTR_SHOP_DATA_ABYSSAL_LANTERN = 16948;
+			public static final int TEMPOROSS_SHOP_DATA_FISH_BARREL = 16952;
+			public static final int TEMPOROSS_SHOP_DATA_TACKLE_BOX = 16953;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_NOTE = 17152;
+			public static final int TFA_MIDRAID_SUPPLIES_LEFTOVERS = 17153;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_KRILL = 17154;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_MANTARAY = 17155;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_HALIBUT = 17156;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_2DOSEPRAYERRESTORE = 17157;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_4DOSEPRAYERRESTORE = 17158;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_4DOSEPOTIONOFSARADOMIN = 17159;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_4DOSE2RESTORE = 17160;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_2DOSERANGERSPOTION = 17161;
+			public static final int TFA_MIDRAID_SUPPLIES_SHOP_2DOSE2COMBAT = 17162;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_HOOD = 17334;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_TOP = 17335;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_LEGS = 17336;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_GLOVES = 17337;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_BOOTS = 17338;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_CAPE = 17339;
+			public static final int ROOFTOPS_SHOP_DATA_AMYLASE_PACK = 17340;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_HOOD_COINS = 17342;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_TOP_COINS = 17343;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_LEGS_COINS = 17344;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_GLOVES_COINS = 17345;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_BOOTS_COINS = 17346;
+			public static final int ROOFTOPS_SHOP_DATA_GRACEFUL_CAPE_COINS = 17347;
 		}
 	}
 
@@ -4915,33 +5019,10 @@ public final class DBTableID
 			public static final int OMNISHOP_CURRENCY_CW_PLAUDITS = 5105;
 			public static final int OMNISHOP_CURRENCY_ENT_TOTEMS_RESEARCH_POINTS = 5460;
 			public static final int OMNISHOP_CURRENCY_DEADMAN_SKULL_POINTS = 9576;
-		}
-	}
-
-	public static final class OmnishopPurseData
-	{
-		public static final int ID = 42;
-
-		public static final class Row
-		{
-			public static final int OMNISHOP_PURSE_TEST_1 = 2487;
-			public static final int FORESTRY_KIT_PURSE = 3281;
-			public static final int FORESTRY_KIT_BASKET_CLOSED_PURSE = 3282;
-			public static final int FORESTRY_KIT_BASKET_OPEN_PURSE = 3283;
-			public static final int FORESTRY_SHOP_LOG_STORAGE_PURSE = 3354;
-		}
-	}
-
-	public static final class WhispererSeedSpawns
-	{
-		public static final int ID = 43;
-
-		public static final class Row
-		{
-			public static final int WHISPERER_SEED_PATTERN_1 = 3379;
-			public static final int WHISPERER_SEED_PATTERN_1_VARIANT = 3380;
-			public static final int WHISPERER_SEED_PATTERN_2 = 3381;
-			public static final int WHISPERER_SEED_PATTERN_2_VARIANT = 3382;
+			public static final int OMNISHOP_CURRENCY_ABYSSAL_PEARL = 16949;
+			public static final int OMNISHOP_CURRENCY_SPIRIT_FLAKES = 16954;
+			public static final int OMNISHOP_CURRENCY_TFA_SUPPLY_POINTS = 17149;
+			public static final int OMNISHOP_CURRENCY_MARKS_OF_GRACE = 17341;
 		}
 	}
 
@@ -5010,14 +5091,19 @@ public final class DBTableID
 		public static final int COL_SECONDARY_TRACK = 11;
 
 		/**
-		 * integer
+		 * dbrow
 		 */
-		public static final int COL_RELEASE_TYPE = 12;
+		public static final int COL_PARENT_TRACK = 12;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 13;
+		public static final int COL_RELEASE_TYPE = 13;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_RESTRICTED_CONTENT = 14;
 
 		public static final class Row
 		{
@@ -5872,275 +5958,48 @@ public final class DBTableID
 			public static final int MUSIC_GREAT_CONCH_2 = 7094;
 			public static final int MUSIC_GREAT_CONCH_UNDERGROUND = 7095;
 			public static final int MUSIC_SCAPE_SAIL = 7096;
+			public static final int MUSIC_MAD_ANGEL_BOSS = 7132;
 			public static final int MUSIC_BRUTUS_COW_BOSS = 8662;
-		}
-	}
-
-	public static final class WoodcuttingResource
-	{
-		public static final int ID = 45;
-
-		public static final class Row
-		{
-			public static final int WOODCUTTING_RESOURCE_YEW_TREE = 3251;
-			public static final int WOODCUTTING_RESOURCE_YEW_TREE_FARMING_PATCH = 3252;
-			public static final int WOODCUTTING_RESOURCE_TEAK_TREE = 3256;
-			public static final int WOODCUTTING_RESOURCE_TEAK_TREE_FARMING_PATCH = 3257;
-			public static final int WOODCUTTING_RESOURCE_MAHOGANY_TREE = 3261;
-			public static final int WOODCUTTING_RESOURCE_MAHOGANY_TREE_FARMING_PATCH = 3262;
-			public static final int WOODCUTTING_RESOURCE_MAPLE_TREE = 3266;
-			public static final int WOODCUTTING_RESOURCE_MAPLE_TREE_FARMING_PATCH = 3267;
-			public static final int WOODCUTTING_RESOURCE_MAGIC_TREE = 3271;
-			public static final int WOODCUTTING_RESOURCE_MAGIC_TREE_FARMING_PATCH = 3272;
-			public static final int WOODCUTTING_RESOURCE_REDWOOD_TREE = 3276;
-			public static final int WOODCUTTING_RESOURCE_REDWOOD_TREE_FARMING_PATCH = 3277;
-			public static final int WOODCUTTING_RESOURCE_ARCTIC_PINE = 3317;
-			public static final int WOODCUTTING_RESOURCE_WILLOW_TREE = 3320;
-			public static final int WOODCUTTING_RESOURCE_WILLOW_TREE_FARMING_PATCH = 3321;
-			public static final int WOODCUTTING_RESOURCE_HOLLOW_TREE = 3325;
-			public static final int WOODCUTTING_RESOURCE_OAK_TREE = 3328;
-			public static final int WOODCUTTING_RESOURCE_OAK_TREE_FARMING_PATCH = 3329;
-			public static final int WOODCUTTING_RESOURCE_RISING_ROOTS_TREE = 3333;
-			public static final int WOODCUTTING_RESOURCE_MISC_MAPLE_TREE = 3340;
-			public static final int WOODCUTTING_RESOURCE_MISC_TEAK_TREE = 3343;
-			public static final int WOODCUTTING_RESOURCE_MISC_MAHOGANY_TREE = 3346;
-			public static final int WOODCUTTING_RESOURCE_CAMPHOR_TREE = 9424;
-			public static final int WOODCUTTING_RESOURCE_CAMPHOR_TREE_FARMING_PATCH = 9425;
-			public static final int WOODCUTTING_RESOURCE_IRONWOOD_TREE = 9430;
-			public static final int WOODCUTTING_RESOURCE_IRONWOOD_TREE_FARMING_PATCH = 9431;
-			public static final int WOODCUTTING_RESOURCE_JATOBA_TREE = 9436;
-			public static final int WOODCUTTING_RESOURCE_ROSEWOOD_TREE = 9440;
-			public static final int WOODCUTTING_RESOURCE_ROSEWOOD_TREE_FARMING_PATCH = 9441;
-		}
-	}
-
-	public static final class WoodcuttingBasicResourceData
-	{
-		public static final int ID = 46;
-
-		public static final class Row
-		{
-			public static final int WOODCUTTING_RESOURCE_YEW_TREE_DATA = 3253;
-			public static final int WOODCUTTING_RESOURCE_YEW_TREE_FARMING_PATCH_DATA = 3254;
-			public static final int WOODCUTTING_RESOURCE_TEAK_TREE_DATA = 3258;
-			public static final int WOODCUTTING_RESOURCE_TEAK_TREE_FARMING_PATCH_DATA = 3259;
-			public static final int WOODCUTTING_RESOURCE_MAHOGANY_TREE_DATA = 3263;
-			public static final int WOODCUTTING_RESOURCE_MAHOGANY_TREE_FARMING_PATCH_DATA = 3264;
-			public static final int WOODCUTTING_RESOURCE_MAPLE_TREE_DATA = 3268;
-			public static final int WOODCUTTING_RESOURCE_MAPLE_TREE_FARMING_PATCH_DATA = 3269;
-			public static final int WOODCUTTING_RESOURCE_MAGIC_TREE_DATA = 3273;
-			public static final int WOODCUTTING_RESOURCE_MAGIC_TREE_FARMING_PATCH_DATA = 3274;
-			public static final int WOODCUTTING_RESOURCE_REDWOOD_TREE_DATA = 3278;
-			public static final int WOODCUTTING_RESOURCE_REDWOOD_TREE_FARMING_PATCH_DATA = 3279;
-			public static final int WOODCUTTING_RESOURCE_ARCTIC_PINE_DATA = 3318;
-			public static final int WOODCUTTING_RESOURCE_WILLOW_TREE_DATA = 3322;
-			public static final int WOODCUTTING_RESOURCE_WILLOW_TREE_FARMING_PATCH_DATA = 3323;
-			public static final int WOODCUTTING_RESOURCE_HOLLOW_TREE_DATA = 3326;
-			public static final int WOODCUTTING_RESOURCE_OAK_TREE_DATA = 3330;
-			public static final int WOODCUTTING_RESOURCE_OAK_TREE_FARMING_PATCH_DATA = 3331;
-			public static final int WOODCUTTING_RESOURCE_RISING_ROOTS_TREE_DATA = 3334;
-			public static final int WOODCUTTING_RESOURCE_CAMPHOR_TREE_DATA = 9426;
-			public static final int WOODCUTTING_RESOURCE_CAMPHOR_TREE_FARMING_PATCH_DATA = 9427;
-			public static final int WOODCUTTING_RESOURCE_IRONWOOD_TREE_DATA = 9432;
-			public static final int WOODCUTTING_RESOURCE_IRONWOOD_TREE_FARMING_PATCH_DATA = 9433;
-			public static final int WOODCUTTING_RESOURCE_JATOBA_TREE_DATA = 9437;
-			public static final int WOODCUTTING_RESOURCE_ROSEWOOD_TREE_DATA = 9442;
-			public static final int WOODCUTTING_RESOURCE_ROSEWOOD_TREE_FARMING_PATCH_DATA = 9443;
-		}
-	}
-
-	public static final class GatheringEventSaplingLoc
-	{
-		public static final int ID = 47;
-
-		public static final class Row
-		{
-			public static final int GATHERING_EVENT_SAPLING_1X1 = 3336;
-			public static final int GATHERING_EVENT_SAPLING_2X2 = 3337;
-			public static final int GATHERING_EVENT_SAPLING_3X3 = 3338;
-			public static final int GATHERING_EVENT_SAPLING_4X4 = 3469;
-		}
-	}
-
-	public static final class GroupGatheringResource
-	{
-		public static final int ID = 48;
-
-		public static final class Row
-		{
-			public static final int GROUP_GATHERING_RESOURCE_YEW_TREE = 3255;
-			public static final int GROUP_GATHERING_RESOURCE_TEAK_TREE = 3260;
-			public static final int GROUP_GATHERING_RESOURCE_MAHOGANY_TREE = 3265;
-			public static final int GROUP_GATHERING_RESOURCE_MAPLE_TREE = 3270;
-			public static final int GROUP_GATHERING_RESOURCE_MAGIC_TREE = 3275;
-			public static final int GROUP_GATHERING_RESOURCE_REDWOOD_TREE = 3280;
-			public static final int GROUP_GATHERING_RESOURCE_ARCTIC_PINE = 3319;
-			public static final int GROUP_GATHERING_RESOURCE_WILLOW_TREE = 3324;
-			public static final int GROUP_GATHERING_RESOURCE_HOLLOW_TREE = 3327;
-			public static final int GROUP_GATHERING_RESOURCE_OAK_TREE = 3332;
-			public static final int GROUP_GATHERING_RESOURCE_RISING_ROOTS_TREE = 3335;
-			public static final int GROUP_GATHERING_RESOURCE_MISC_MAPLE_TREE = 3342;
-			public static final int GROUP_GATHERING_RESOURCE_MISC_TEAK_TREE = 3345;
-			public static final int GROUP_GATHERING_RESOURCE_MISC_MAHOGANY_TREE = 3348;
-			public static final int GROUP_GATHERING_RESOURCE_CAMPHOR_TREE = 9428;
-			public static final int GROUP_GATHERING_RESOURCE_IRONWOOD_TREE = 9434;
-			public static final int GROUP_GATHERING_RESOURCE_JATOBA_TREE = 9438;
-			public static final int GROUP_GATHERING_RESOURCE_ROSEWOOD_TREE = 9444;
-		}
-	}
-
-	public static final class GatheringEventChanceData
-	{
-		public static final int ID = 49;
-
-		public static final class Row
-		{
-			public static final int GATHERING_EVENTS_TREE_YEW = 2507;
-			public static final int GATHERING_EVENTS_TREE_TEAK = 2508;
-			public static final int GATHERING_EVENTS_TREE_MAHOGANY = 2509;
-			public static final int GATHERING_EVENTS_TREE_MAPLE = 2510;
-			public static final int GATHERING_EVENTS_TREE_MAGIC = 3349;
-			public static final int GATHERING_EVENTS_TREE_ARCTIC_PINE = 3350;
-			public static final int GATHERING_EVENTS_TREE_WILLOW = 3351;
-			public static final int GATHERING_EVENTS_TREE_OAK = 3352;
-			public static final int GATHERING_EVENTS_TREE_CAMPHOR = 9429;
-			public static final int GATHERING_EVENTS_TREE_IRONWOOD = 9435;
-			public static final int GATHERING_EVENTS_TREE_JATOBA = 9439;
-			public static final int GATHERING_EVENTS_TREE_ROSEWOOD = 9445;
-		}
-	}
-
-	public static final class GatheringEventEventsList
-	{
-		public static final int ID = 50;
-
-		public static final class Row
-		{
-			public static final int GATHERING_EVENTS_LIST_TREE_GENERAL_PURPOSE = 3339;
-		}
-	}
-
-	public static final class MiscWoodcuttingResourceData
-	{
-		public static final int ID = 51;
-
-		public static final class Row
-		{
-			public static final int WOODCUTTING_RESOURCE_MISC_MAPLE_TREE_DATA = 3341;
-			public static final int WOODCUTTING_RESOURCE_MISC_TEAK_TREE_DATA = 3344;
-			public static final int WOODCUTTING_RESOURCE_MISC_MAHOGANY_TREE_DATA = 3347;
-		}
-	}
-
-	public static final class Dt2LassarBarrier
-	{
-		public static final int ID = 52;
-
-		public static final class Row
-		{
-			public static final int DT2_LASSAR_BARRIER_T1_A = 3383;
-			public static final int DT2_LASSAR_BARRIER_T1_B = 3384;
-			public static final int DT2_LASSAR_BARRIER_T1_C = 3385;
-			public static final int DT2_LASSAR_BARRIER_T1_D = 3386;
-			public static final int DT2_LASSAR_BARRIER_T2_A = 3387;
-			public static final int DT2_LASSAR_BARRIER_T2_B = 3388;
-			public static final int DT2_LASSAR_BARRIER_T2_C = 3389;
-			public static final int DT2_LASSAR_BARRIER_T2_D = 3390;
-			public static final int DT2_LASSAR_BARRIER_T3_A = 3391;
-		}
-	}
-
-	public static final class Dt2LassarRemnant
-	{
-		public static final int ID = 53;
-
-		public static final class Row
-		{
-			public static final int DT2_LASSAR_REMNANT_1 = 3392;
-			public static final int DT2_LASSAR_REMNANT_2 = 3393;
-			public static final int DT2_LASSAR_REMNANT_3 = 3394;
-			public static final int DT2_LASSAR_REMNANT_4 = 3395;
-			public static final int DT2_LASSAR_REMNANT_5 = 3396;
-			public static final int DT2_LASSAR_REMNANT_6 = 3397;
-			public static final int DT2_LASSAR_REMNANT_7 = 3398;
-			public static final int DT2_LASSAR_REMNANT_8 = 3399;
-			public static final int DT2_LASSAR_REMNANT_9 = 3400;
-			public static final int DT2_LASSAR_REMNANT_10 = 4233;
-		}
-	}
-
-	public static final class Dt2LassarDoor
-	{
-		public static final int ID = 54;
-
-		public static final class Row
-		{
-			public static final int DT2_LASSAR_DOOR_1 = 3401;
-			public static final int DT2_LASSAR_DOOR_2 = 3402;
-		}
-	}
-
-	public static final class Dt2LassarChest
-	{
-		public static final int ID = 55;
-
-		public static final class Row
-		{
-			public static final int DT2_LASSAR_CHEST_1 = 3403;
-			public static final int DT2_LASSAR_CHEST_2 = 3404;
-			public static final int DT2_LASSAR_CHEST_3 = 3405;
-		}
-	}
-
-	public static final class Dt2LassarGhosts
-	{
-		public static final int ID = 56;
-
-		public static final class Row
-		{
-			public static final int DT2_LASSAR_GHOSTS = 3406;
-		}
-	}
-
-	public static final class Dt2LassarNpcs
-	{
-		public static final int ID = 57;
-
-		public static final class Row
-		{
-			public static final int DT2_LASSAR_NPCS = 3407;
-		}
-	}
-
-	public static final class Dt2LassarItems
-	{
-		public static final int ID = 58;
-
-		public static final class Row
-		{
-			public static final int DT2_LASSAR_ITEMS = 3408;
-		}
-	}
-
-	public static final class Dt2LassarBraziers
-	{
-		public static final int ID = 59;
-
-		public static final class Row
-		{
-			public static final int DT2_LASSAR_BRAZIERS_1 = 3409;
-		}
-	}
-
-	public static final class Dt2ScarMaze
-	{
-		public static final int ID = 60;
-
-		public static final class Row
-		{
-			public static final int DT2_SCAR_MAZE_1 = 3410;
-			public static final int DT2_SCAR_MAZE_2 = 3411;
-			public static final int DT2_SCAR_MAZE_3 = 3412;
+			public static final int MUSIC_SEVERED = 13704;
+			public static final int MUSIC_HORROR = 13705;
+			public static final int MUSIC_THE_GRAVEYARD_AREA = 15238;
+			public static final int MUSIC_GRAVEYARD_OLAF_BARD_SONG = 15239;
+			public static final int MUSIC_SAILING_COMBAT = 16223;
+			public static final int MUSIC_RED_ROCK_ISLAND = 16224;
+			public static final int MUSIC_RED_REEFS_UNDERWATER = 16225;
+			public static final int MUSIC_SAILING_COMBAT_02 = 16226;
+			public static final int MUSIC_SUGADINTIS_HIDEOUT = 16393;
+			public static final int MUSIC_WYRD_BOSS = 16394;
+			public static final int MUSIC_DRAKAN_BOSS_1 = 16395;
+			public static final int MUSIC_DRAKAN_BOSS_3 = 16396;
+			public static final int MUSIC_DRAKAN_BOSS_4 = 16397;
+			public static final int MUSIC_DRAKAN_BOSS_4_MAIN_SECTION = 16398;
+			public static final int MUSIC_MAGGOT_BOSS = 16399;
+			public static final int MUSIC_HOPEFUL_LAMENT = 16400;
+			public static final int MUSIC_HOPELESS_LAMENT = 16401;
+			public static final int MUSIC_HIDEOUT_PREPARATION = 16402;
+			public static final int MUSIC_HIDEOUT_PREPARATION_2 = 16403;
+			public static final int MUSIC_HIDEOUT_DEFENCE_PART_1 = 16404;
+			public static final int MUSIC_HIDEOUT_DEFENCE_PART_2 = 16405;
+			public static final int MUSIC_HIDEOUT_DEFENCE_PART_3 = 16406;
+			public static final int MUSIC_HIDEOUT_DEFENCE_PART_4 = 16407;
+			public static final int MUSIC_DRAKANS_SPEECH = 16408;
+			public static final int MUSIC_SOTFA_FOREST = 16409;
+			public static final int MUSIC_CASTLE_DRAKAN = 16410;
+			public static final int MUSIC_SANGVESTI = 16411;
+			public static final int MUSIC_BRIDGE_ATTACK = 16412;
+			public static final int MUSIC_TFA_LOBBY = 17001;
+			public static final int MUSIC_TFA_BOSS_ARCHIVE_GUARDIAN = 17002;
+			public static final int MUSIC_TFA_BOSS_EZEKIEL = 17003;
+			public static final int MUSIC_TFA_BOSS_BORK = 17004;
+			public static final int MUSIC_TFA_BOSS_DAGONHAI = 17005;
+			public static final int MUSIC_TFA_BOSS_JELLY = 17006;
+			public static final int MUSIC_TFA_BOSS_MOIA = 17007;
+			public static final int MUSIC_TFA_BOSS_XARTH = 17008;
+			public static final int MUSIC_TFA_BOSS_OCELLUS = 17009;
+			public static final int MUSIC_TFA_BOSS_OCELLUS_2 = 17010;
+			public static final int MUSIC_ELEMENTARY = 17194;
+			public static final int MUSIC_GRAVEYARD_RAEUN_BOSS = 17196;
 		}
 	}
 
@@ -6244,18 +6103,6 @@ public final class DBTableID
 			public static final int CLAN_SETTING_OPTIONS_COLLECTION_BROADCASTS_EVERY_X_LOGS = 4100;
 			public static final int CLAN_SETTING_OPTIONS_BROADCASTEVENTS_NOTIFICATION = 4101;
 			public static final int CLAN_SETTING_OPTIONS_BROADCASTMAINGAME_NOTIFICATION = 4102;
-		}
-	}
-
-	public static final class VarlamoreThievingHouse
-	{
-		public static final int ID = 63;
-
-		public static final class Row
-		{
-			public static final int VARLAMORE_THIEVING_HOUSE_1 = 3516;
-			public static final int VARLAMORE_THIEVING_HOUSE_2 = 3517;
-			public static final int VARLAMORE_THIEVING_HOUSE_3 = 3518;
 		}
 	}
 
@@ -6560,32 +6407,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class Vmq3TowerTrial3
-	{
-		public static final int ID = 70;
-
-		public static final class Row
-		{
-			public static final int VMQ3_TRIAL_3_SUSPECT_1 = 3702;
-			public static final int VMQ3_TRIAL_3_SUSPECT_2 = 3703;
-			public static final int VMQ3_TRIAL_3_SUSPECT_3 = 3704;
-			public static final int VMQ3_TRIAL_3_SUSPECT_4 = 3705;
-		}
-	}
-
-	public static final class Vmq3TowerTrial4Cone
-	{
-		public static final int ID = 71;
-
-		public static final class Row
-		{
-			public static final int VMQ3_TRIAL_4_CONE_NORTH = 3706;
-			public static final int VMQ3_TRIAL_4_CONE_SOUTH = 3707;
-			public static final int VMQ3_TRIAL_4_CONE_EAST = 3708;
-			public static final int VMQ3_TRIAL_4_CONE_WEST = 3709;
-		}
-	}
-
 	public static final class PendantOfAtesTeleports
 	{
 		public static final int ID = 72;
@@ -6618,58 +6439,6 @@ public final class DBTableID
 			public static final int PENDANT_OF_ATES_ALDARIN = 184;
 			public static final int PENDANT_OF_ATES_TLATI = 3784;
 			public static final int PENDANT_OF_ATES_AUBURN = 3785;
-		}
-	}
-
-	public static final class EaaShameGame
-	{
-		public static final int ID = 73;
-
-		public static final class Row
-		{
-			public static final int EAA_SHAME_GAME_CHOICE_1 = 3714;
-			public static final int EAA_SHAME_GAME_CHOICE_2 = 3715;
-			public static final int EAA_SHAME_GAME_CHOICE_3 = 3716;
-			public static final int EAA_SHAME_GAME_CHOICE_4 = 3717;
-			public static final int EAA_SHAME_GAME_CHOICE_5 = 3718;
-			public static final int EAA_SHAME_GAME_CHOICE_6 = 3719;
-			public static final int EAA_SHAME_GAME_CHOICE_7 = 3720;
-			public static final int EAA_SHAME_GAME_CHOICE_8 = 3721;
-			public static final int EAA_SHAME_GAME_CHOICE_9 = 3722;
-			public static final int EAA_SHAME_GAME_CHOICE_10 = 3723;
-			public static final int EAA_SHAME_GAME_CHOICE_11 = 3724;
-			public static final int EAA_SHAME_GAME_CHOICE_12 = 3725;
-			public static final int EAA_SHAME_GAME_CHOICE_13 = 3726;
-			public static final int EAA_SHAME_GAME_CHOICE_14 = 3727;
-			public static final int EAA_SHAME_GAME_CHOICE_15 = 3728;
-			public static final int EAA_SHAME_GAME_CHOICE_16 = 3729;
-			public static final int EAA_SHAME_GAME_CHOICE_17 = 3730;
-			public static final int EAA_SHAME_GAME_CHOICE_18 = 3731;
-			public static final int EAA_SHAME_GAME_CHOICE_19 = 3732;
-		}
-	}
-
-	public static final class VarlamoreWyrmAgilityRoute
-	{
-		public static final int ID = 74;
-
-		public static final class Row
-		{
-			public static final int VARLAMORE_WYRM_AGILITY_ROUTE_BASIC = 3762;
-			public static final int VARLAMORE_WYRM_AGILITY_ROUTE_ADVANCED = 3763;
-		}
-	}
-
-	public static final class HueySpecialAttack
-	{
-		public static final int ID = 75;
-
-		public static final class Row
-		{
-			public static final int HUEY_SPECIAL_ATTACK_P1 = 3776;
-			public static final int HUEY_SPECIAL_ATTACK_P2 = 3777;
-			public static final int HUEY_SPECIAL_ATTACK_P3 = 3778;
-			public static final int HUEY_SPECIAL_ATTACK_P4 = 3779;
 		}
 	}
 
@@ -6777,6 +6546,9 @@ public final class DBTableID
 			public static final int COMBAT_INTERFACE_EGG = 5376;
 			public static final int COMBAT_INTERFACE_SAILING_CANNON = 13321;
 			public static final int COMBAT_INTERFACE_MULTI_MELEE = 16265;
+			public static final int COMBAT_INTERFACE_SLASHFLAIL = 16914;
+			public static final int COMBAT_INTERFACE_EXTENDING_CHAINMACE = 17170;
+			public static final int COMBAT_INTERFACE_BOOK_SELFPOWERING = 17171;
 		}
 	}
 
@@ -6950,8 +6722,11 @@ public final class DBTableID
 			public static final int HISCORES_BOSSES_THE_ROYAL_TITANS = 4234;
 			public static final int HISCORES_BOSSES_YAMA = 5130;
 			public static final int HISCORES_BOSSES_DOOM_OF_MOKHAIOTL = 5484;
+			public static final int HISCORES_BOSSES_MAD_ANGEL = 7208;
+			public static final int HISCORES_BOSSES_MAGGOT_KING = 7209;
 			public static final int HISCORES_BOSSES_GRYPHON_BOSS = 9447;
 			public static final int HISCORES_BOSSES_COWBOSS = 9655;
+			public static final int HISCORES_BOSSES_FRACTURED_ARCHIVE = 17175;
 		}
 	}
 
@@ -7083,6 +6858,9 @@ public final class DBTableID
 			public static final int VENGEANCE_ANIM_TOGGLE_LIST = 4094;
 			public static final int ALCHEMY_ANIM_TOGGLE_LIST = 4095;
 			public static final int NPC_CONTACT_ANIM_TOGGLE_LIST = 4096;
+			public static final int RESURRECTION_COSMETIC_TOGGLE_LIST_ZOMBIE = 8114;
+			public static final int RESURRECTION_COSMETIC_TOGGLE_LIST_SKELETON = 8115;
+			public static final int RESURRECTION_COSMETIC_TOGGLE_LIST_GHOST = 8116;
 		}
 	}
 
@@ -7157,158 +6935,6 @@ public final class DBTableID
 			public static final int LEAGUES_ECHO_HESPORI = 4225;
 			public static final int LEAGUES_ECHO_SOL_HEREDIT = 4226;
 			public static final int LEAGUES_ECHO_AMOXLIATL = 16179;
-		}
-	}
-
-	public static final class MagicEnchant
-	{
-		public static final int ID = 86;
-
-		public static final class Row
-		{
-			public static final int MAGIC_ENCHANT_SAPPHIRE_AMULET = 4235;
-			public static final int MAGIC_ENCHANT_SAPPHIRE_RING = 4236;
-			public static final int MAGIC_ENCHANT_SAPPHIRE_NECKLACE = 4237;
-			public static final int MAGIC_ENCHANT_SAPPHIRE_BRACELET = 4238;
-			public static final int MAGIC_ENCHANT_OPAL_AMULET = 4239;
-			public static final int MAGIC_ENCHANT_OPAL_RING = 4240;
-			public static final int MAGIC_ENCHANT_OPAL_NECKLACE = 4241;
-			public static final int MAGIC_ENCHANT_OPAL_BRACELET = 4242;
-			public static final int MAGIC_ENCHANT_SILVTHRIL_ROD = 4243;
-			public static final int MAGIC_ENCHANT_SILVTHRIL_ROD2 = 4244;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_SAPPHIRE_AMULET = 4245;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_OPAL_AMULET = 4246;
-			public static final int MAGIC_ENCHANT_EMERALD_AMULET = 4247;
-			public static final int MAGIC_ENCHANT_PRENATURE_AMULET = 4248;
-			public static final int MAGIC_ENCHANT_EMERALD_RING = 4249;
-			public static final int MAGIC_ENCHANT_EMERALD_NECKLACE = 4250;
-			public static final int MAGIC_ENCHANT_EMERALD_BRACELET = 4251;
-			public static final int MAGIC_ENCHANT_JADE_AMULET = 4252;
-			public static final int MAGIC_ENCHANT_JADE_RING = 4253;
-			public static final int MAGIC_ENCHANT_JADE_NECKLACE = 4254;
-			public static final int MAGIC_ENCHANT_JADE_BRACELET = 4255;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_EMERALD_AMULET = 4256;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_JADE_AMULET = 4257;
-			public static final int MAGIC_ENCHANT_SILVER_SICKLE_EMERALD = 4258;
-			public static final int MAGIC_ENCHANT_RUBY_AMULET = 4259;
-			public static final int MAGIC_ENCHANT_RUBY_RING = 4260;
-			public static final int MAGIC_ENCHANT_RUBY_NECKLACE = 4261;
-			public static final int MAGIC_ENCHANT_RUBY_BRACELET = 4262;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_RUBY_AMULET = 4263;
-			public static final int MAGIC_ENCHANT_TOPAZ_AMULET = 4264;
-			public static final int MAGIC_ENCHANT_TOPAZ_RING = 4265;
-			public static final int MAGIC_ENCHANT_TOPAZ_NECKLACE = 4266;
-			public static final int MAGIC_ENCHANT_TOPAZ_BRACELET = 4267;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_TOPAZ_AMULET = 4268;
-			public static final int MAGIC_ENCHANT_SILVER_SICKLE_RUBY = 4269;
-			public static final int MAGIC_ENCHANT_DIAMOND_AMULET = 4270;
-			public static final int MAGIC_ENCHANT_DIAMOND_RING = 4271;
-			public static final int MAGIC_ENCHANT_DIAMOND_BRACELET = 4272;
-			public static final int MAGIC_ENCHANT_DIAMOND_NECKLACE = 4273;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_DIAMOND_AMULET = 4274;
-			public static final int MAGIC_ENCHANT_DRAGONSTONE_AMULET = 4275;
-			public static final int MAGIC_ENCHANT_DRAGONSTONE_RING = 4276;
-			public static final int MAGIC_ENCHANT_DRAGONSTONE_NECKLACE = 4277;
-			public static final int MAGIC_ENCHANT_DRAGONSTONE_BRACELET = 4278;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_DRAGONSTONE_AMULET = 4279;
-			public static final int MAGIC_ENCHANT_ONYX_AMULET = 4280;
-			public static final int MAGIC_ENCHANT_ONYX_NECKLACE = 4281;
-			public static final int MAGIC_ENCHANT_ONYX_BRACELET = 4282;
-			public static final int MAGIC_ENCHANT_ONYX_RING = 4283;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_ONYX_AMULET = 4284;
-			public static final int MAGIC_ENCHANT_ZENYTE_AMULET = 4285;
-			public static final int MAGIC_ENCHANT_ZENYTE_NECKLACE = 4286;
-			public static final int MAGIC_ENCHANT_ZENYTE_BRACELET = 4287;
-			public static final int MAGIC_ENCHANT_ZENYTE_RING = 4288;
-			public static final int MAGIC_ENCHANT_UNSTRUNG_ZENYTE_AMULET = 4289;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CYLINDER1 = 4290;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CUBE1 = 4291;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_ICOSAHENDRON1 = 4292;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_PENTAMID1 = 4293;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CYLINDER2 = 4294;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CUBE2 = 4295;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_ICOSAHENDRON2 = 4296;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_PENTAMID2 = 4297;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CYLINDER3 = 4298;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CUBE3 = 4299;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_ICOSAHENDRON3 = 4300;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_PENTAMID3 = 4301;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CYLINDER4 = 4302;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CUBE4 = 4303;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_ICOSAHENDRON4 = 4304;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_PENTAMID4 = 4305;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CYLINDER5 = 4306;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CUBE5 = 4307;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_ICOSAHENDRON5 = 4308;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_PENTAMID5 = 4309;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CYLINDER6 = 4310;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CUBE6 = 4311;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_ICOSAHENDRON6 = 4312;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_PENTAMID6 = 4313;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CYLINDER7 = 4314;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_CUBE7 = 4315;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_ICOSAHENDRON7 = 4316;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_PENTAMID7 = 4317;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_DRAGONSTONE1 = 4319;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_DRAGONSTONE2 = 4320;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_DRAGONSTONE3 = 4321;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_DRAGONSTONE4 = 4322;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_DRAGONSTONE5 = 4323;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_DRAGONSTONE6 = 4324;
-			public static final int MAGIC_ENCHANT_MAGICTRAINING_DRAGONSTONE7 = 4325;
-		}
-	}
-
-	public static final class Charges
-	{
-		public static final int ID = 87;
-
-		public static final class Row
-		{
-			public static final int CHARGES_TRIDENT_OF_THE_SEAS = 4326;
-			public static final int CHARGES_TRIDENT_OF_THE_SEAS_E = 4327;
-			public static final int CHARGES_WARPED_SCEPTRE = 4328;
-			public static final int CHARGES_TUMEKENS_SHADOW = 4329;
-			public static final int CHARGES_TRIDENT_OF_THE_SWAMP = 4330;
-			public static final int CHARGES_TRIDENT_OF_THE_SWAMP_E = 4331;
-			public static final int CHARGES_TOXIC_BLOWPIPE = 4332;
-			public static final int CHARGES_SERPENTINE_HELM = 4333;
-			public static final int CHARGES_TOXIC_STAFF_OF_THE_DEAD = 4334;
-			public static final int CHARGES_BOW_OF_FAERDHINEN = 4335;
-			public static final int CHARGES_BLADE_OF_SAELDOR = 4336;
-			public static final int CHARGES_CRYSTAL_ARMOUR = 4337;
-			public static final int CHARGES_CRYSTAL_TOOLS = 4338;
-			public static final int CHARGES_ARCLIGHT = 4339;
-			public static final int CHARGES_BRYOPHYTAS_STAFF = 4340;
-			public static final int CHARGES_BONECRUSHER = 4341;
-			public static final int CHARGES_ASH_SANCTIFIER = 4342;
-			public static final int CHARGES_CIRCLET_OF_WATER = 4343;
-			public static final int CHARGES_SOUL_BEARER = 4344;
-			public static final int CHARGES_CELESTIAL_RING = 4345;
-			public static final int CHARGES_WILDERNESS_WEAPON = 4346;
-			public static final int CHARGES_BRACELET_OF_ETHEREUM = 4347;
-			public static final int CHARGES_SANGUINESTI_STAFF = 4348;
-			public static final int CHARGES_RING_OF_SUFFERING = 4349;
-			public static final int CHARGES_XERICS_TALISMAN = 4350;
-			public static final int CHARGES_RING_OF_SHADOWS = 4351;
-			public static final int CHARGES_VENATOR_BOW = 4352;
-			public static final int CHARGES_TONALZTICS_OF_RALOS = 4353;
-			public static final int CHARGES_DIZANAS_QUIVER = 4354;
-			public static final int CHARGES_ECHO_BOOTS = 4355;
-			public static final int CHARGES_AMULET_OF_BLOOD_FURY = 4356;
-			public static final int CHARGES_TOME_OF_WATER = 4357;
-			public static final int CHARGES_TOME_OF_FIRE = 4358;
-			public static final int CHARGES_TOME_OF_FIRE_SEARING = 4359;
-			public static final int CHARGES_TOME_OF_EARTH = 4360;
-			public static final int CHARGES_CRYSTAL_WEAK = 4361;
-			public static final int CHARGES_ALCHEMIST_AMULET = 4362;
-			public static final int CHARGES_GIANTSOUL_AMULET = 4363;
-			public static final int CHARGES_PENDANT_OF_ATES = 4364;
-			public static final int CHARGES_EYE_OF_AYAK_TEARS = 5187;
-			public static final int CHARGES_EYE_OF_AYAK_RUNES = 5188;
-			public static final int CHARGES_HORN_OF_PLENTY = 7039;
-			public static final int CHARGES_SAILORS_AMULET = 7040;
-			public static final int CHARGES_COWBELL_AMULET = 9644;
 		}
 	}
 
@@ -7946,6 +7572,66 @@ public final class DBTableID
 			public static final int SYNTH_WEAPONS = 4978;
 			public static final int SYNTH_WILDERNESSBOSSREWORK = 4979;
 			public static final int SYNTH_VETION = 4980;
+			public static final int SYNTH_VARLAMOREPART3 = 16326;
+			public static final int SYNTH_ARKANBLADE = 16327;
+			public static final int SYNTH_CUSTODIANSTALKERS = 16328;
+			public static final int SYNTH_DELVEBOSS = 16329;
+			public static final int SYNTH_REWARDS = 16330;
+			public static final int SYNTH_DUOCULTISTSCOMBAT = 16331;
+			public static final int SYNTH_EARTHNAGUA = 16332;
+			public static final int SYNTH_ENNIUSCOMBAT = 16333;
+			public static final int SYNTH_ENVIRONMENTS = 16334;
+			public static final int SYNTH_MOKHAIOTLDUNGEON = 16335;
+			public static final int SYNTH_FINALDAWN = 16336;
+			public static final int SYNTH_FLETCHINGACTIVITY = 16337;
+			public static final int SYNTH_GEMSTONECRAB = 16338;
+			public static final int SYNTH_GUARDCOMBAT = 16339;
+			public static final int SYNTH_METZLICOMBAT = 16340;
+			public static final int SYNTH_SCRAMBLEDQUEST = 16341;
+			public static final int SYNTH_ANIMALS_DUPE1 = 16342;
+			public static final int SYNTH_BRUTUSCOWBOSS = 16343;
+			public static final int SYNTH_YAMA = 16344;
+			public static final int SYNTH_DEADMAN2026 = 16345;
+			public static final int SYNTH_EASTER2025 = 16346;
+			public static final int SYNTH_HALLOWEEN2025 = 16347;
+			public static final int SYNTH_LEAGUES6 = 16348;
+			public static final int SYNTH_REDREEF = 16349;
+			public static final int SYNTH_TCS = 16350;
+			public static final int SYNTH_ANCHOR = 16351;
+			public static final int SYNTH_BARRACUDATRAILS = 16352;
+			public static final int SYNTH_CANNONS = 16353;
+			public static final int SYNTH_CREATURESMISC = 16354;
+			public static final int SYNTH_CUSTOMISING = 16355;
+			public static final int SYNTH_DEEPSEATRAWLING = 16356;
+			public static final int SYNTH_GRYPHON = 16357;
+			public static final int SYNTH_HORNOFPLENTY = 16358;
+			public static final int SYNTH_KANDARINRAFT = 16359;
+			public static final int SYNTH_LOOTNET = 16360;
+			public static final int SYNTH_MERMAID = 16361;
+			public static final int SYNTH_MOGRE_DUPE1 = 16362;
+			public static final int SYNTH_MONODON = 16363;
+			public static final int SYNTH_OCEANAMBIENCES = 16364;
+			public static final int SYNTH_ARDENTOCEAN = 16365;
+			public static final int SYNTH_HAZARDS = 16366;
+			public static final int SYNTH_HAZARDFETIDWATERS = 16367;
+			public static final int SYNTH_HAZARDFLECKEDWATERS = 16368;
+			public static final int SYNTH_HAZARDPROFANEWATERS = 16369;
+			public static final int SYNTH_HAZARDSTORMYSEAS = 16370;
+			public static final int SYNTH_HAZARDSUNBAKEDSEAS = 16371;
+			public static final int SYNTH_HAZARDTANGLEDKELP = 16372;
+			public static final int SYNTH_NORTHERNOCEAN = 16373;
+			public static final int SYNTH_SUNSETOCEAN = 16374;
+			public static final int SYNTH_UNQUIETOCEAN = 16375;
+			public static final int SYNTH_SAILINGCOMBATREBALANCE = 16376;
+			public static final int SYNTH_SAILMOVEMENT = 16377;
+			public static final int SYNTH_SHARK_DUPE1 = 16378;
+			public static final int SYNTH_SHIPWRECK = 16379;
+			public static final int SYNTH_SKILLCAPEEMOTE = 16380;
+			public static final int SYNTH_TORTUGAN = 16381;
+			public static final int SYNTH_TRAWLING = 16382;
+			public static final int SYNTH_WINDCATCHER = 16383;
+			public static final int SYNTH_AQUANITES = 16384;
+			public static final int SYNTH_STRYKEWYRMS = 16385;
 		}
 	}
 
@@ -8082,63 +7768,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class Didyouknow
-	{
-		public static final int ID = 90;
-
-		public static final class Row
-		{
-			public static final int DIDYOUKNOW_BANKHELP = 5108;
-			public static final int DIDYOUKNOW_CERTPRODUCE = 5109;
-			public static final int DIDYOUKNOW_FAIRYRING_DESKTOP = 5110;
-			public static final int DIDYOUKNOW_FAIRYRING_MOBILE = 5111;
-			public static final int DIDYOUKNOW_PHIALS_F2P = 5112;
-			public static final int DIDYOUKNOW_PHIALS = 5113;
-			public static final int DIDYOUKNOW_ROOFS = 5114;
-			public static final int DIDYOUKNOW_LOCKSLOT = 5115;
-			public static final int DIDYOUKNOW_TICKEAT = 5116;
-			public static final int DIDYOUKNOW_VIYELDI_CAVE_BARRELS = 5117;
-			public static final int DIDYOUKNOW_VIRTUAL_LEVELLING = 5118;
-			public static final int DIDYOUKNOW_PIZZAHALVES = 5119;
-			public static final int DIDYOUKNOW_KEBABCOMPOST = 5120;
-			public static final int DIDYOUKNOW_POISONCURE2_DESKTOP = 5123;
-			public static final int DIDYOUKNOW_POISONCURE2_MOBILE = 5124;
-			public static final int DIDYOUKNOW_COMBINE_JEWELLERY = 5125;
-			public static final int DIDYOUKNOW_COMBINE_POTIONS = 5126;
-			public static final int DIDYOUKNOW_HUMIDIFY = 5127;
-			public static final int DIDYOUKNOW_TEMPOROSS_LEAVE_DESKTOP = 5128;
-			public static final int DIDYOUKNOW_TEMPOROSS_LEAVE_MOBILE = 5129;
-			public static final int DIDYOUKNOW_GLORY_GEMS = 5131;
-			public static final int DIDYOUKNOW_SNOWFLAKE_BASALT = 5132;
-			public static final int DIDYOUKNOW_FARMINGGEAR = 5133;
-			public static final int DIDYOUKNOW_MINIMAP_HIDE = 5134;
-			public static final int DIDYOUKNOW_UNKAHFIRE = 5135;
-			public static final int DIDYOUKNOW_DORGESH_KALPHITE = 5136;
-			public static final int DIDYOUKNOW_SNELMS = 5137;
-			public static final int DIDYOUKNOW_STRANGE_FRUIT = 5138;
-			public static final int DIDYOUKNOW_TWINFLAME_STAFF = 5139;
-			public static final int DIDYOUKNOW_BOXTRAP = 5140;
-			public static final int DIDYOUKNOW_HUNTER_FAIL = 5141;
-			public static final int DIDYOUKNOW_BOLT_POUCH = 5142;
-			public static final int DIDYOUKNOW_SUPERCOMPOST = 5143;
-			public static final int DIDYOUKNOW_RUNSETTING = 5144;
-			public static final int DIDYOUKNOW_HOUSE_VIEWER = 5145;
-			public static final int DIDYOUKNOW_HITSPLAT_THRESHOLD = 5146;
-			public static final int DIDYOUKNOW_II_STRENGTH_XP = 5147;
-			public static final int DIDYOUKNOW_SMASH_VIALS = 5148;
-			public static final int DIDYOUKNOW_SMASH_POTS = 5149;
-			public static final int DIDYOUKNOW_ZAMMY_GRAPES = 5150;
-			public static final int DIDYOUKNOW_MAKEOVER = 5151;
-			public static final int DIDYOUKNOW_PEEK_DESKTOP = 5152;
-			public static final int DIDYOUKNOW_PEEK_MOBILE = 5153;
-			public static final int DIDYOUKNOW_SAILING_BOAT_BOTTLES = 7098;
-			public static final int DIDYOUKNOW_SAILING_BOAT_ESCAPING = 7099;
-			public static final int DIDYOUKNOW_SAILING_SHIPWRIGHTS = 7100;
-			public static final int DIDYOUKNOW_SAILING_WITH_FRIENDS = 7101;
-			public static final int DIDYOUKNOW_SAILING_REPAIR_KITS = 7102;
-		}
-	}
-
 	public static final class Multirunes
 	{
 		public static final int ID = 91;
@@ -8157,278 +7786,6 @@ public final class DBTableID
 		{
 			public static final int COSMIC_RUNE_ALTERNATIVES = 5155;
 			public static final int SOUL_RUNE_ALTERNATIVES = 5156;
-		}
-	}
-
-	public static final class ComboruneRecipe
-	{
-		public static final int ID = 92;
-
-		public static final class Row
-		{
-			public static final int LAVA_FROM_EARTHALTAR = 5157;
-			public static final int LAVA_FROM_FIREALTAR = 5158;
-			public static final int SMOKE_FROM_FIREALTAR = 5159;
-			public static final int SMOKE_FROM_AIRALTAR = 5160;
-			public static final int STEAM_FROM_FIREALTAR = 5161;
-			public static final int STEAM_FROM_WATERALTAR = 5162;
-			public static final int DUST_FROM_AIRALTAR = 5163;
-			public static final int DUST_FROM_EARTHALTAR = 5164;
-			public static final int MUD_FROM_EARTHALTAR = 5165;
-			public static final int MUD_FROM_WATERALTAR = 5166;
-			public static final int MIST_FROM_WATERALTAR = 5167;
-			public static final int MIST_FROM_AIRALTAR = 5168;
-			public static final int SUNFIRE_FROM_RALOSSHRINE = 5169;
-			public static final int COSMICSOUL_FROM_COSMICALTAR = 5170;
-		}
-	}
-
-	public static final class Vmq4MetzliBossSpecialTeleport
-	{
-		public static final int ID = 93;
-
-		public static final class Row
-		{
-			public static final int VMQ4_METZLI_BOSS_SUN_TELEPORT_1 = 5199;
-			public static final int VMQ4_METZLI_BOSS_SUN_TELEPORT_2 = 5200;
-			public static final int VMQ4_METZLI_BOSS_SUN_TELEPORT_3 = 5201;
-			public static final int VMQ4_METZLI_BOSS_SUN_TELEPORT_4 = 5202;
-			public static final int VMQ4_METZLI_BOSS_MOON_TELEPORT_NE_1 = 5203;
-			public static final int VMQ4_METZLI_BOSS_MOON_TELEPORT_SE_1 = 5204;
-			public static final int VMQ4_METZLI_BOSS_MOON_TELEPORT_SW_1 = 5205;
-			public static final int VMQ4_METZLI_BOSS_MOON_TELEPORT_NW_1 = 5206;
-			public static final int VMQ4_METZLI_BOSS_MOON_TELEPORT_NE_2 = 5207;
-			public static final int VMQ4_METZLI_BOSS_MOON_TELEPORT_SE_2 = 5208;
-			public static final int VMQ4_METZLI_BOSS_MOON_TELEPORT_SW_2 = 5209;
-			public static final int VMQ4_METZLI_BOSS_MOON_TELEPORT_NW_2 = 5210;
-		}
-	}
-
-	public static final class Vmq4Teleporters
-	{
-		public static final int ID = 94;
-
-		public static final class Row
-		{
-			public static final int VMQ4_TELEPORTER_MOON_PUZZLE = 5211;
-			public static final int VMQ4_TELEPORTER_SUN_PUZZLE = 5212;
-			public static final int CRYPT_OF_TONALI_TELEPORTER_1 = 5213;
-			public static final int CRYPT_OF_TONALI_TELEPORTER_2 = 5214;
-			public static final int CRYPT_OF_TONALI_TELEPORTER_3 = 5215;
-			public static final int CRYPT_OF_TONALI_TELEPORTER_4 = 5216;
-			public static final int CRYPT_OF_TONALI_TELEPORTER_5 = 5217;
-			public static final int CRYPT_OF_TONALI_TELEPORTER_6 = 5218;
-			public static final int CRYPT_OF_TONALI_TELEPORTER_7 = 5219;
-		}
-	}
-
-	public static final class Vmq4ZemaTahtTranslations
-	{
-		public static final int ID = 95;
-
-		public static final class Row
-		{
-			public static final int VMQ4_TRANSLATION_NORTH = 5220;
-			public static final int VMQ4_TRANSLATION_EAST = 5221;
-			public static final int VMQ4_TRANSLATION_SOUTH = 5222;
-			public static final int VMQ4_TRANSLATION_WEST = 5223;
-			public static final int VMQ4_TRANSLATION_0 = 5224;
-			public static final int VMQ4_TRANSLATION_1 = 5225;
-			public static final int VMQ4_TRANSLATION_2 = 5226;
-			public static final int VMQ4_TRANSLATION_3 = 5227;
-			public static final int VMQ4_TRANSLATION_4 = 5228;
-			public static final int VMQ4_TRANSLATION_5 = 5229;
-			public static final int VMQ4_TRANSLATION_6 = 5230;
-			public static final int VMQ4_TRANSLATION_7 = 5231;
-			public static final int VMQ4_TRANSLATION_8 = 5232;
-			public static final int VMQ4_TRANSLATION_9 = 5233;
-			public static final int VMQ4_TRANSLATION_10 = 5234;
-			public static final int VMQ4_TRANSLATION_20 = 5235;
-			public static final int VMQ4_TRANSLATION_20_ALT = 5236;
-			public static final int VMQ4_TRANSLATION_30 = 5237;
-			public static final int VMQ4_TRANSLATION_30_ALT = 5238;
-			public static final int VMQ4_TRANSLATION_40 = 5239;
-			public static final int VMQ4_TRANSLATION_40_ALT = 5240;
-			public static final int VMQ4_TRANSLATION_50 = 5241;
-			public static final int VMQ4_TRANSLATION_50_ALT = 5242;
-			public static final int VMQ4_TRANSLATION_60 = 5243;
-			public static final int VMQ4_TRANSLATION_60_ALT = 5244;
-			public static final int VMQ4_TRANSLATION_70 = 5245;
-			public static final int VMQ4_TRANSLATION_70_ALT = 5246;
-			public static final int VMQ4_TRANSLATION_80 = 5247;
-			public static final int VMQ4_TRANSLATION_80_ALT = 5248;
-			public static final int VMQ4_TRANSLATION_90 = 5249;
-			public static final int VMQ4_TRANSLATION_90_ALT = 5250;
-			public static final int VMQ4_TRANSLATION_FUN_1 = 5251;
-		}
-	}
-
-	public static final class Vmq4SunPuzzleAltars
-	{
-		public static final int ID = 96;
-
-		public static final class Row
-		{
-			public static final int VMQ4_SUN_ALTAR_NORTH = 5252;
-			public static final int VMQ4_SUN_ALTAR_NORTHEAST = 5253;
-			public static final int VMQ4_SUN_ALTAR_EAST = 5254;
-			public static final int VMQ4_SUN_ALTAR_SOUTHEAST = 5255;
-			public static final int VMQ4_SUN_ALTAR_SOUTH = 5256;
-			public static final int VMQ4_SUN_ALTAR_SOUTHWEST = 5257;
-			public static final int VMQ4_SUN_ALTAR_WEST = 5258;
-			public static final int VMQ4_SUN_ALTAR_NORTHWEST = 5259;
-		}
-	}
-
-	public static final class Vmq4MoonPuzzleRoots
-	{
-		public static final int ID = 97;
-
-		public static final class Row
-		{
-			public static final int VMQ4_MOON_ROOT_0 = 5260;
-			public static final int VMQ4_MOON_ROOT_1 = 5261;
-			public static final int VMQ4_MOON_ROOT_2 = 5262;
-			public static final int VMQ4_MOON_ROOT_3 = 5263;
-			public static final int VMQ4_MOON_ROOT_4 = 5264;
-			public static final int VMQ4_MOON_ROOT_5 = 5265;
-			public static final int VMQ4_MOON_ROOT_6 = 5266;
-		}
-	}
-
-	public static final class Vmq4MoonPuzzleBraziers
-	{
-		public static final int ID = 98;
-
-		public static final class Row
-		{
-			public static final int VMQ4_MOON_BRAZIER_0 = 5267;
-			public static final int VMQ4_MOON_BRAZIER_1 = 5268;
-			public static final int VMQ4_MOON_BRAZIER_2 = 5269;
-			public static final int VMQ4_MOON_BRAZIER_3 = 5270;
-			public static final int VMQ4_MOON_BRAZIER_4 = 5271;
-			public static final int VMQ4_MOON_BRAZIER_5 = 5272;
-			public static final int VMQ4_MOON_BRAZIER_6 = 5273;
-			public static final int VMQ4_MOON_BRAZIER_7 = 5274;
-		}
-	}
-
-	public static final class Vmq4CryptWaves
-	{
-		public static final int ID = 99;
-
-		public static final class Row
-		{
-			public static final int VMQ4_WAVE1 = 5275;
-			public static final int VMQ4_WAVE2 = 5276;
-			public static final int VMQ4_WAVE3 = 5277;
-			public static final int VMQ4_WAVE4 = 5278;
-			public static final int VMQ4_WAVE5 = 5279;
-		}
-	}
-
-	public static final class PohHeraldicDecorVariant
-	{
-		public static final int ID = 100;
-
-		public static final class Row
-		{
-			public static final int POH_HERALDIC_DECOR_TEAK_ARRAV = 5280;
-			public static final int POH_HERALDIC_DECOR_TEAK_ASGARNIA = 5281;
-			public static final int POH_HERALDIC_DECOR_TEAK_DORGESHUUN = 5282;
-			public static final int POH_HERALDIC_DECOR_TEAK_DRAGON = 5283;
-			public static final int POH_HERALDIC_DECOR_TEAK_FAIRY = 5284;
-			public static final int POH_HERALDIC_DECOR_TEAK_GUTHIX = 5285;
-			public static final int POH_HERALDIC_DECOR_TEAK_HAM = 5286;
-			public static final int POH_HERALDIC_DECOR_TEAK_HORSE = 5287;
-			public static final int POH_HERALDIC_DECOR_TEAK_JOGRE = 5288;
-			public static final int POH_HERALDIC_DECOR_TEAK_KANDARIN = 5289;
-			public static final int POH_HERALDIC_DECOR_TEAK_MISTHALIN = 5290;
-			public static final int POH_HERALDIC_DECOR_TEAK_MONEY = 5291;
-			public static final int POH_HERALDIC_DECOR_TEAK_SARADOMIN = 5292;
-			public static final int POH_HERALDIC_DECOR_TEAK_SKULL = 5293;
-			public static final int POH_HERALDIC_DECOR_TEAK_VARROCK = 5294;
-			public static final int POH_HERALDIC_DECOR_TEAK_ZAMORAK = 5295;
-			public static final int POH_HERALDIC_DECOR_OAK_ARRAV = 5296;
-			public static final int POH_HERALDIC_DECOR_OAK_ASGARNIA = 5297;
-			public static final int POH_HERALDIC_DECOR_OAK_DORGESHUUN = 5298;
-			public static final int POH_HERALDIC_DECOR_OAK_DRAGON = 5299;
-			public static final int POH_HERALDIC_DECOR_OAK_FAIRY = 5300;
-			public static final int POH_HERALDIC_DECOR_OAK_GUTHIX = 5301;
-			public static final int POH_HERALDIC_DECOR_OAK_HAM = 5302;
-			public static final int POH_HERALDIC_DECOR_OAK_HORSE = 5303;
-			public static final int POH_HERALDIC_DECOR_OAK_JOGRE = 5304;
-			public static final int POH_HERALDIC_DECOR_OAK_KANDARIN = 5305;
-			public static final int POH_HERALDIC_DECOR_OAK_MISTHALIN = 5306;
-			public static final int POH_HERALDIC_DECOR_OAK_MONEY = 5307;
-			public static final int POH_HERALDIC_DECOR_OAK_SARADOMIN = 5308;
-			public static final int POH_HERALDIC_DECOR_OAK_SKULL = 5309;
-			public static final int POH_HERALDIC_DECOR_OAK_VARROCK = 5310;
-			public static final int POH_HERALDIC_DECOR_OAK_ZAMORAK = 5311;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_ARRAV = 5312;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_ASGARNIA = 5313;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_DORGESHUUN = 5314;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_DRAGON = 5315;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_FAIRY = 5316;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_GUTHIX = 5317;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_HAM = 5318;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_HORSE = 5319;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_JOGRE = 5320;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_KANDARIN = 5321;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_MISTHALIN = 5322;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_MONEY = 5323;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_SARADOMIN = 5324;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_SKULL = 5325;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_VARROCK = 5326;
-			public static final int POH_HERALDIC_DECOR_MAHOGANY_ZAMORAK = 5327;
-			public static final int POH_HERALDIC_KITE_SHIELD_ARRAV = 5328;
-			public static final int POH_HERALDIC_KITE_SHIELD_ASGARNIA = 5329;
-			public static final int POH_HERALDIC_KITE_SHIELD_DORGESHUUN = 5330;
-			public static final int POH_HERALDIC_KITE_SHIELD_DRAGON = 5331;
-			public static final int POH_HERALDIC_KITE_SHIELD_FAIRY = 5332;
-			public static final int POH_HERALDIC_KITE_SHIELD_GUTHIX = 5333;
-			public static final int POH_HERALDIC_KITE_SHIELD_HAM = 5334;
-			public static final int POH_HERALDIC_KITE_SHIELD_HORSE = 5335;
-			public static final int POH_HERALDIC_KITE_SHIELD_JOGRE = 5336;
-			public static final int POH_HERALDIC_KITE_SHIELD_KANDARIN = 5337;
-			public static final int POH_HERALDIC_KITE_SHIELD_MISTHALIN = 5338;
-			public static final int POH_HERALDIC_KITE_SHIELD_MONEY = 5339;
-			public static final int POH_HERALDIC_KITE_SHIELD_SARADOMIN = 5340;
-			public static final int POH_HERALDIC_KITE_SHIELD_SKULL = 5341;
-			public static final int POH_HERALDIC_KITE_SHIELD_VARROCK = 5342;
-			public static final int POH_HERALDIC_KITE_SHIELD_ZAMORAK = 5343;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_ARRAV = 5344;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_ASGARNIA = 5345;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_DORGESHUUN = 5346;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_DRAGON = 5347;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_FAIRY = 5348;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_GUTHIX = 5349;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_HAM = 5350;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_HORSE = 5351;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_JOGRE = 5352;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_KANDARIN = 5353;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_MISTHALIN = 5354;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_MONEY = 5355;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_SARADOMIN = 5356;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_SKULL = 5357;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_VARROCK = 5358;
-			public static final int POH_HERALDIC_SQUARE_SHIELD_ZAMORAK = 5359;
-			public static final int POH_HERALDIC_ROUND_SHIELD_ARRAV = 5360;
-			public static final int POH_HERALDIC_ROUND_SHIELD_ASGARNIA = 5361;
-			public static final int POH_HERALDIC_ROUND_SHIELD_DORGESHUUN = 5362;
-			public static final int POH_HERALDIC_ROUND_SHIELD_DRAGON = 5363;
-			public static final int POH_HERALDIC_ROUND_SHIELD_FAIRY = 5364;
-			public static final int POH_HERALDIC_ROUND_SHIELD_GUTHIX = 5365;
-			public static final int POH_HERALDIC_ROUND_SHIELD_HAM = 5366;
-			public static final int POH_HERALDIC_ROUND_SHIELD_HORSE = 5367;
-			public static final int POH_HERALDIC_ROUND_SHIELD_JOGRE = 5368;
-			public static final int POH_HERALDIC_ROUND_SHIELD_KANDARIN = 5369;
-			public static final int POH_HERALDIC_ROUND_SHIELD_MISTHALIN = 5370;
-			public static final int POH_HERALDIC_ROUND_SHIELD_MONEY = 5371;
-			public static final int POH_HERALDIC_ROUND_SHIELD_SARADOMIN = 5372;
-			public static final int POH_HERALDIC_ROUND_SHIELD_SKULL = 5373;
-			public static final int POH_HERALDIC_ROUND_SHIELD_VARROCK = 5374;
-			public static final int POH_HERALDIC_ROUND_SHIELD_ZAMORAK = 5375;
 		}
 	}
 
@@ -8487,17 +7844,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class FletchGreenmanData
-	{
-		public static final int ID = 102;
-
-		public static final class Row
-		{
-			public static final int FLETCH_GREENMAN_STATUE = 5398;
-			public static final int FLETCH_GREENMAN_WALL_DECORATION = 5399;
-		}
-	}
-
 	public static final class GreenmanMask
 	{
 		public static final int ID = 103;
@@ -8531,126 +7877,6 @@ public final class DBTableID
 			public static final int GREENMAN_MASK_MAPLE = 5404;
 			public static final int GREENMAN_MASK_YEW = 5405;
 			public static final int GREENMAN_MASK_MAGIC = 5406;
-		}
-	}
-
-	public static final class EntTotemsBaseData
-	{
-		public static final int ID = 104;
-
-		public static final class Row
-		{
-			public static final int ENT_TOTEMS_BASE_OAK = 5407;
-			public static final int ENT_TOTEMS_BASE_WILLOW = 5408;
-			public static final int ENT_TOTEMS_BASE_MAPLE = 5409;
-			public static final int ENT_TOTEMS_BASE_YEW = 5410;
-			public static final int ENT_TOTEMS_BASE_MAGIC = 5411;
-			public static final int ENT_TOTEMS_BASE_REDWOOD = 5412;
-		}
-	}
-
-	public static final class EntTotemsAnimalData
-	{
-		public static final int ID = 105;
-
-		public static final class Row
-		{
-			public static final int ENT_TOTEMS_ANIMAL_A = 5413;
-			public static final int ENT_TOTEMS_ANIMAL_B = 5414;
-			public static final int ENT_TOTEMS_ANIMAL_C = 5415;
-			public static final int ENT_TOTEMS_ANIMAL_D = 5416;
-			public static final int ENT_TOTEMS_ANIMAL_E = 5417;
-		}
-	}
-
-	public static final class EntTotemsSiteData
-	{
-		public static final int ID = 106;
-
-		public static final class Row
-		{
-			public static final int ENT_TOTEMS_SITE_1 = 5418;
-			public static final int ENT_TOTEMS_SITE_2 = 5419;
-			public static final int ENT_TOTEMS_SITE_3 = 5420;
-			public static final int ENT_TOTEMS_SITE_4 = 5421;
-			public static final int ENT_TOTEMS_SITE_5 = 5422;
-			public static final int ENT_TOTEMS_SITE_6 = 5423;
-			public static final int ENT_TOTEMS_SITE_7 = 5424;
-			public static final int ENT_TOTEMS_SITE_8 = 5425;
-		}
-	}
-
-	public static final class EntTotemsDecorationData
-	{
-		public static final int ID = 107;
-
-		public static final class Row
-		{
-			public static final int ENT_TOTEMS_DECORATION_OAK_SHORTBOW = 5426;
-			public static final int ENT_TOTEMS_DECORATION_OAK_SHORTBOW_UNSTRUNG = 5427;
-			public static final int ENT_TOTEMS_DECORATION_OAK_LONGBOW = 5428;
-			public static final int ENT_TOTEMS_DECORATION_OAK_LONGBOW_UNSTRUNG = 5429;
-			public static final int ENT_TOTEMS_DECORATION_OAK_STOCK = 5430;
-			public static final int ENT_TOTEMS_DECORATION_OAK_SHIELD = 5431;
-			public static final int ENT_TOTEMS_DECORATION_WILLOW_SHORTBOW = 5432;
-			public static final int ENT_TOTEMS_DECORATION_WILLOW_SHORTBOW_UNSTRUNG = 5433;
-			public static final int ENT_TOTEMS_DECORATION_WILLOW_LONGBOW = 5434;
-			public static final int ENT_TOTEMS_DECORATION_WILLOW_LONGBOW_UNSTRUNG = 5435;
-			public static final int ENT_TOTEMS_DECORATION_WILLOW_STOCK = 5436;
-			public static final int ENT_TOTEMS_DECORATION_WILLOW_SHIELD = 5437;
-			public static final int ENT_TOTEMS_DECORATION_MAPLE_SHORTBOW = 5438;
-			public static final int ENT_TOTEMS_DECORATION_MAPLE_SHORTBOW_UNSTRUNG = 5439;
-			public static final int ENT_TOTEMS_DECORATION_MAPLE_LONGBOW = 5440;
-			public static final int ENT_TOTEMS_DECORATION_MAPLE_LONGBOW_UNSTRUNG = 5441;
-			public static final int ENT_TOTEMS_DECORATION_MAPLE_STOCK = 5442;
-			public static final int ENT_TOTEMS_DECORATION_MAPLE_SHIELD = 5443;
-			public static final int ENT_TOTEMS_DECORATION_YEW_SHORTBOW = 5444;
-			public static final int ENT_TOTEMS_DECORATION_YEW_SHORTBOW_UNSTRUNG = 5445;
-			public static final int ENT_TOTEMS_DECORATION_YEW_LONGBOW = 5446;
-			public static final int ENT_TOTEMS_DECORATION_YEW_LONGBOW_UNSTRUNG = 5447;
-			public static final int ENT_TOTEMS_DECORATION_YEW_STOCK = 5448;
-			public static final int ENT_TOTEMS_DECORATION_YEW_SHIELD = 5449;
-			public static final int ENT_TOTEMS_DECORATION_MAGIC_SHORTBOW = 5450;
-			public static final int ENT_TOTEMS_DECORATION_MAGIC_SHORTBOW_UNSTRUNG = 5451;
-			public static final int ENT_TOTEMS_DECORATION_MAGIC_LONGBOW = 5452;
-			public static final int ENT_TOTEMS_DECORATION_MAGIC_LONGBOW_UNSTRUNG = 5453;
-			public static final int ENT_TOTEMS_DECORATION_MAGIC_STOCK = 5454;
-			public static final int ENT_TOTEMS_DECORATION_MAGIC_SHIELD = 5455;
-			public static final int ENT_TOTEMS_DECORATION_REDWOOD_HIKING_STAFF = 5456;
-			public static final int ENT_TOTEMS_DECORATION_REDWOOD_SHIELD = 5457;
-		}
-	}
-
-	public static final class DomDroptable
-	{
-		public static final int ID = 108;
-
-		public static final class Row
-		{
-			public static final int DOM_BASIC_DROPTABLE = 5469;
-			public static final int DOM_UNIQUE_DROPTABLE_BASIC = 5470;
-			public static final int DOM_UNIQUE_DROPTABLE_ENHANCED = 5471;
-			public static final int DOM_UNIQUE_DROPTABLE_ULTIMATE = 5472;
-			public static final int DOM_UNIQUE_DROPTABLE_FINALE = 5473;
-			public static final int DOM_PET_DROPTABLE = 5474;
-		}
-	}
-
-	public static final class DomDelveLevel
-	{
-		public static final int ID = 109;
-
-		public static final class Row
-		{
-			public static final int DOM_DELVE_LEVEL_0 = 5475;
-			public static final int DOM_DELVE_LEVEL_1 = 5476;
-			public static final int DOM_DELVE_LEVEL_2 = 5477;
-			public static final int DOM_DELVE_LEVEL_3 = 5478;
-			public static final int DOM_DELVE_LEVEL_4 = 5479;
-			public static final int DOM_DELVE_LEVEL_5 = 5480;
-			public static final int DOM_DELVE_LEVEL_6 = 5481;
-			public static final int DOM_DELVE_LEVEL_7 = 5482;
-			public static final int DOM_DELVE_LEVEL_7_ = 5483;
 		}
 	}
 
@@ -9219,6 +8445,7 @@ public final class DBTableID
 			public static final int POH_TROPHY_BLUEFIN = 7126;
 			public static final int POH_TROPHY_MARLIN = 7127;
 			public static final int POH_GARDEN_CENTREPIECE_6 = 9654;
+			public static final int POH_THRONE_8 = 16324;
 		}
 	}
 
@@ -9518,14 +8745,19 @@ public final class DBTableID
 		public static final int COL_EXTENSION_ADDITIVE = 16;
 
 		/**
+		 * (dbrow, integer)
+		 */
+		public static final int COL_UNLOCK_WEIGHTING = 17;
+
+		/**
 		 * dbrow
 		 */
-		public static final int COL_BLOCK_UNLOCK = 17;
+		public static final int COL_BLOCK_UNLOCK = 18;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 18;
+		public static final int COL_RESTRICTED_CONTENT = 19;
 
 		public static final class Row
 		{
@@ -9687,10 +8919,12 @@ public final class DBTableID
 			public static final int SLAYER_TARGET_LESSER_NAGUA = 6338;
 			public static final int SLAYER_TARGET_ARAXYTES = 6339;
 			public static final int SLAYER_TARGET_CUSTODIANS = 6340;
+			public static final int SLAYER_TARGET_VENATORS = 7201;
 			public static final int SLAYER_TASK_GRYPHONBOSS = 9405;
 			public static final int SLAYER_TARGET_GRYPHONS = 9414;
 			public static final int SLAYER_TARGET_AQUANITES = 9415;
 			public static final int SLAYER_TARGET_FROST_DRAGONS = 9416;
+			public static final int SLAYER_TASK_MAGGOT_KING = 16939;
 		}
 	}
 
@@ -9732,6 +8966,16 @@ public final class DBTableID
 		 * dbrow
 		 */
 		public static final int COL_TASK_UNLOCK = 6;
+
+		/**
+		 * (integer, integer, integer)
+		 */
+		public static final int COL_MODIFIER = 7;
+
+		/**
+		 * obj
+		 */
+		public static final int COL_SKILL_GUIDE_ICON = 8;
 
 		public static final class Row
 		{
@@ -10057,6 +9301,35 @@ public final class DBTableID
 			public static final int SPRIA_SKELETONS = 6767;
 			public static final int SPRIA_CRAWLINGHANDS = 6768;
 			public static final int SPRIA_BANSHEES = 6769;
+			public static final int MORTIMER_CRAWLINGHANDS = 7172;
+			public static final int MORTIMER_CAVECRAWLERS = 7173;
+			public static final int MORTIMER_BANSHEES = 7174;
+			public static final int MORTIMER_ROCKSLUGS = 7175;
+			public static final int MORTIMER_COCKATRICE = 7176;
+			public static final int MORTIMER_PYREFIENDS = 7177;
+			public static final int MORTIMER_INFERNALMAGES = 7178;
+			public static final int MORTIMER_BLOODVELD = 7179;
+			public static final int MORTIMER_GRYPHONS = 7180;
+			public static final int MORTIMER_JELLIES = 7181;
+			public static final int MORTIMER_CUSTODIANS = 7182;
+			public static final int MORTIMER_TUROTH = 7183;
+			public static final int MORTIMER_WARPEDCREATURES = 7184;
+			public static final int MORTIMER_CAVEHORRORS = 7185;
+			public static final int MORTIMER_ABERRANTSPECTRES = 7186;
+			public static final int MORTIMER_BASILISKS = 7187;
+			public static final int MORTIMER_WYRMS = 7188;
+			public static final int MORTIMER_DUSTDEVILS = 7189;
+			public static final int MORTIMER_KURASK = 7190;
+			public static final int MORTIMER_VENATORS = 7191;
+			public static final int MORTIMER_GARGOYLES = 7192;
+			public static final int MORTIMER_AQUANITES = 7193;
+			public static final int MORTIMER_NECHRYAEL = 7194;
+			public static final int MORTIMER_DRAKES = 7195;
+			public static final int MORTIMER_ABYSSALDEMONS = 7196;
+			public static final int MORTIMER_DARKBEASTS = 7197;
+			public static final int MORTIMER_ARAXYTES = 7198;
+			public static final int MORTIMER_SMOKEDEVIL = 7199;
+			public static final int MORTIMER_HYDRAS = 7200;
 			public static final int CHAELDAR_GRYPHONS = 9406;
 			public static final int DURADEL_GRYPHONS = 9407;
 			public static final int DURADEL_AQUANITES = 9408;
@@ -10065,60 +9338,8 @@ public final class DBTableID
 			public static final int NIEVE_AQUANITES = 9411;
 			public static final int NIEVE_FROST_DRAGONS = 9412;
 			public static final int VANNAKA_GRYPHONS = 9413;
-			public static final int LEAGUES_BOSS = 16206;
-			public static final int LEAGUES_CRABS = 16207;
 			public static final int LEAGUES_COWS = 16208;
-			public static final int LEAGUES_GOBLINS = 16209;
 			public static final int LEAGUES_BIRDS = 16210;
-			public static final int LEAGUES_HILLGIANTS = 16211;
-			public static final int LEAGUES_MOSSGIANTS = 16212;
-			public static final int LEAGUES_FIREGIANTS = 16213;
-			public static final int LEAGUES_ANKOU = 16214;
-			public static final int LEAGUES_ABYSSALDEMONS = 16215;
-			public static final int LEAGUES_TZHAAR = 16216;
-			public static final int LEAGUES_LESSERDEMONS = 16217;
-			public static final int LEAGUES_GREATERDEMONS = 16218;
-			public static final int LEAGUES_BLACKDEMONS = 16219;
-			public static final int LEAGUES_TROLLS = 16220;
-			public static final int LEAGUES_GREENDRAGONS = 16221;
-			public static final int LEAGUES_BLUEDRAGONS = 16222;
-			public static final int LEAGUES_REDDRAGONS = 16223;
-			public static final int LEAGUES_BLACKDRAGONS = 16224;
-			public static final int LEAGUES_LAVADRAGONS = 16225;
-			public static final int LEAGUES_DRAKES = 16226;
-			public static final int LEAGUES_WYRMS = 16227;
-			public static final int LEAGUES_HYDRAS = 16228;
-			public static final int LEAGUES_HELLHOUNDS = 16229;
-			public static final int LEAGUES_SKELETALWYVERNS = 16230;
-			public static final int LEAGUES_OGRES = 16231;
-			public static final int LEAGUES_CHAOSDRUIDS = 16232;
-			public static final int LEAGUES_CAVEKRAKEN = 16233;
-			public static final int LEAGUES_SMOKEDEVIL = 16234;
-			public static final int LEAGUES_KALPHITE = 16235;
-			public static final int LEAGUES_DUSTDEVILS = 16236;
-			public static final int LEAGUES_PYREFIENDS = 16237;
-			public static final int LEAGUES_BANDITS = 16238;
-			public static final int LEAGUES_DAGANNOTH = 16239;
-			public static final int LEAGUES_COCKATRICE = 16240;
-			public static final int LEAGUES_JELLIES = 16241;
-			public static final int LEAGUES_BASILISKS = 16242;
-			public static final int LEAGUES_TUROTH = 16243;
-			public static final int LEAGUES_KURASK = 16244;
-			public static final int LEAGUES_BANSHEES = 16245;
-			public static final int LEAGUES_VAMPYRES = 16246;
-			public static final int LEAGUES_BLOODVELD = 16247;
-			public static final int LEAGUES_CAVEHORRORS = 16248;
-			public static final int LEAGUES_GARGOYLES = 16249;
-			public static final int LEAGUES_NECHRYAEL = 16250;
-			public static final int LEAGUES_ARAXYTES = 16251;
-			public static final int LEAGUES_ELVES = 16252;
-			public static final int LEAGUES_WATERFIENDS = 16253;
-			public static final int LEAGUES_DARKBEASTS = 16254;
-			public static final int LEAGUES_REVENANTS = 16255;
-			public static final int LEAGUES_BEARS = 16256;
-			public static final int LEAGUES_SKELETONS = 16257;
-			public static final int LEAGUES_LIZARDMEN = 16258;
-			public static final int LEAGUES_CUSTODIANS = 16259;
 		}
 	}
 
@@ -10149,7 +9370,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 8;
+		public static final int COL_RESTRICTED_CONTENT = 8;
 
 		public static final class Row
 		{
@@ -10205,8 +9426,10 @@ public final class DBTableID
 			public static final int SLAYERAREA_PERILOUSMOONSDUNGEON = 6389;
 			public static final int SLAYERAREA_TAPOYAUIK = 6390;
 			public static final int SLAYERAREA_ICEDUNGEON = 6391;
+			public static final int SLAYERAREA_WYRMSCRAIG = 7171;
 			public static final int SLAYERAREA_GREATCONCH = 9402;
 			public static final int SLAYERAREA_CHARRED_ISLAND_DUNGEON = 9403;
+			public static final int SLAYERAREA_VAMPYRIUM = 16937;
 		}
 	}
 
@@ -10263,6 +9486,7 @@ public final class DBTableID
 			public static final int SLAYER_BOSS_TASK_LEVIATHAN = 6210;
 			public static final int SLAYER_BOSS_TASK_ARAXXOR = 6212;
 			public static final int SLAYER_BOSS_TASK_GRYPHONBOSS = 9404;
+			public static final int SLAYER_BOSS_TASK_MAGGOT_KING = 16938;
 		}
 	}
 
@@ -10376,6 +9600,9 @@ public final class DBTableID
 			public static final int SLAYER_REWARDS_UNLOCK_GRYPHONS = 9420;
 			public static final int SLAYER_REWARDS_UNLOCK_HELM_HOODED = 9641;
 			public static final int SLAYER_REWARDS_LONGER_GRYPHONS = 9642;
+			public static final int SLAYER_REWARDS_UNLOCK_HELM_LEAGUE_6 = 16325;
+			public static final int SLAYER_REWARDS_WEIGHTED_FROST_DRAGONS = 16387;
+			public static final int SLAYER_REWARDS_LONGER_FROST_DRAGONS = 16388;
 		}
 	}
 
@@ -10560,6 +9787,9 @@ public final class DBTableID
 
 		public static final class Row
 		{
+			public static final int ACTION_COMPLETE_TOMBS_OF_AMASCUT_SOLO_MAX_INVO = 21;
+			public static final int ACTION_DEFEAT_THE_ALCHEMICAL_HYDRA = 1029;
+			public static final int ACTION_DEFEAT_ARAXXOR = 1327;
 			public static final int ACTION_KALPHITE_QUEEN_UNIQUE = 6770;
 			public static final int ACTION_YAMA_UNIQUE = 6771;
 			public static final int ACTION_HUEY_UNIQUE = 6772;
@@ -10653,6 +9883,12 @@ public final class DBTableID
 			public static final int ACTION_POH_SKILLCAPE_DEPOSIT = 6860;
 			public static final int ACTION_DRINK_STEAMFORGE_BREW_INSIDE_SYO_INN = 6861;
 			public static final int ACTION_EAT_CABBAGE_INFRONT_OF_BRASSICAN_MAGE = 6862;
+			public static final int LEAGUE_TASK_REACH_TOTAL_LEVEL_2376 = 7210;
+			public static final int ACTION_DEFEAT_THE_CORPOREAL_BEAST_150_TIMES = 9525;
+			public static final int ACTION_DEFEAT_THE_CORPOREAL_BEAST_250_TIMES = 9526;
+			public static final int ACTION_DEFEAT_NEX_300_TIMES = 9527;
+			public static final int ACTION_BOSS_KILL_DAGANNOTH_PRIME = 9528;
+			public static final int ACTION_BOSS_KILL_DAGANNOTH_REX = 9529;
 			public static final int LEAGUE_TASK_ALL_EASY_COMBAT_ACHIEVEMENTS = 13323;
 			public static final int LEAGUE_TASK_ALL_MEDIUM_COMBAT_ACHIEVEMENTS = 13324;
 			public static final int LEAGUE_TASK_SCURRIUS_COMBAT_ACHIEVEMENTS = 13325;
@@ -10970,8 +10206,6 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_KILL_A_SNAKE_IN_KARAMJA = 13637;
 			public static final int LEAGUE_TASK_300_ARAXXOR_KILLS = 13638;
 			public static final int LEAGUE_TASK_KILL_A_ROCK_LOBSTER = 13639;
-			public static final int LEAGUE_TASK_1_ALCHEMICAL_HYDRA_KILL = 13640;
-			public static final int LEAGUE_TASK_1_ARAXXOR_KILL = 13641;
 			public static final int LEAGUE_TASK_150_ARAXXOR_KILLS = 13642;
 			public static final int LEAGUE_TASK_1_MIMIC_KILL = 13643;
 			public static final int LEAGUE_TASK_50_ARAXXOR_KILLS = 13644;
@@ -11034,11 +10268,8 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_DEFEAT_A_MAMMOTH = 13701;
 			public static final int LEAGUE_TASK_DEFEAT_A_ZOMBIE_PIRATE = 13702;
 			public static final int LEAGUE_TASK_DEFEAT_CALLISTO_300_TIMES = 13703;
-			public static final int LEAGUE_TASK_DEFEAT_THE_CORPOREAL_BEAST_150_TIMES = 13704;
-			public static final int LEAGUE_TASK_DEFEAT_THE_CORPOREAL_BEAST_250_TIMES = 13705;
 			public static final int LEAGUE_TASK_DEFEAT_VENENATIS_300_TIMES = 13706;
 			public static final int LEAGUE_TASK_DEFEAT_VETION_300_TIMES = 13707;
-			public static final int LEAGUE_TASK_DEFEAT_NEX_300_TIMES = 13708;
 			public static final int LEAGUE_TASK_DEFEAT_THE_NIGHTMARE_150_TIMES = 13709;
 			public static final int LEAGUE_TASK_DEFEAT_AWAKENED_LEVIATHAN = 13710;
 			public static final int LEAGUE_TASK_DEFEAT_300_DEMONIC_GORILLAS = 13711;
@@ -11060,7 +10291,6 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_DEFEAT_THE_NIGHTMARE_50_TIMES = 13727;
 			public static final int LEAGUE_TASK_DEFEAT_A_FOSSIL_ISLAND_WYVERN = 13728;
 			public static final int LEAGUE_TASK_DEFEAT_A_GREATER_DEMON_ON_KARAMJA = 13729;
-			public static final int LEAGUE_TASK_DEFEAT_PHANTOM_MUSPAH_300_TIMES = 13730;
 			public static final int LEAGUE_TASK_DEFEAT_VORKATH_300_TIMES = 13731;
 			public static final int LEAGUE_TASK_DEFEAT_ZALCANO_100_TIMES = 13732;
 			public static final int LEAGUE_TASK_DEFEAT_VORKATH_5_TIMES_WITHOUT_SPECIAL_DAMAGE = 13733;
@@ -11068,7 +10298,6 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_DEFEAT_AWAKENED_WHISPERER = 13735;
 			public static final int LEAGUE_TASK_DEFEAT_A_STEEL_DRAGON_ON_KARAMJA = 13736;
 			public static final int LEAGUE_TASK_DEFEAT_A_TORMENTED_DEMON = 13737;
-			public static final int LEAGUE_TASK_DEFEAT_CERBERUS_300_TIMES = 13738;
 			public static final int LEAGUE_TASK_DEFEAT_A_TZHAAR = 13739;
 			public static final int LEAGUE_TASK_DEFEAT_A_WALL_BEAST = 13740;
 			public static final int LEAGUE_TASK_DEFEAT_ZULRAH_150_TIMES = 13741;
@@ -11076,8 +10305,6 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_DEFEAT_ZULRAH_300_TIMES = 13743;
 			public static final int LEAGUE_TASK_DEFEAT_WHISPERER_300_TIMES = 13744;
 			public static final int LEAGUE_TASK_DEFEAT_BRYOPHYTA = 13745;
-			public static final int LEAGUE_TASK_DEFEAT_CERBERUS_BEFORE_SHE_SUMMONS_SOULS = 13746;
-			public static final int LEAGUE_TASK_DEFEAT_NEX_200_TIMES = 13747;
 			public static final int LEAGUE_TASK_DEFEAT_OBOR = 13748;
 			public static final int LEAGUE_TASK_DEFEAT_ONE_OF_FENKENSTRAINS_EXPERIMENTS = 13749;
 			public static final int LEAGUE_TASK_DEFEAT_SCURRIUS = 13750;
@@ -11087,7 +10314,6 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_KILL_GALVEK = 13754;
 			public static final int LEAGUE_TASK_DEFEAT_THE_LESSER_DEMON_IN_THE_WIZARDS_TOWER = 13755;
 			public static final int LEAGUE_TASK_DEFEAT_THE_THEATRE_OF_BLOOD_HARDMODE = 13756;
-			public static final int LEAGUE_TASK_DEFEAT_PHOSANIS_NIGHTMARE = 13757;
 			public static final int LEAGUE_TASK_DEFEAT_A_URIUM_SHADE = 13758;
 			public static final int LEAGUE_TASK_DEFEAT_THE_THEATRE_OF_BLOOD_HARDMODE_50_TIMES = 13759;
 			public static final int LEAGUE_TASK_DEFEAT_CALLISTO = 13760;
@@ -11099,33 +10325,21 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_DEFEAT_EACH_DAGANNOTH_KING_50_TIMES = 13766;
 			public static final int LEAGUE_TASK_DEFEAT_ANY_GOD_WARS_DUNGEON_BOSS_100_TIMES = 13767;
 			public static final int LEAGUE_TASK_DEFEAT_ANY_GOD_WARS_DUNGEON_BOSS_250_TIMES = 13768;
-			public static final int LEAGUE_TASK_DEFEAT_CERBERUS = 13769;
-			public static final int LEAGUE_TASK_DEFEAT_CERBERUS_150_TIMES = 13770;
 			public static final int LEAGUE_TASK_DEFEAT_CALLISTO_150_TIMES = 13771;
 			public static final int LEAGUE_TASK_DEFEAT_CALLISTO_50_TIMES = 13772;
 			public static final int LEAGUE_TASK_DEFEAT_SCORPIA = 13773;
-			public static final int LEAGUE_TASK_DEFEAT_PHANTOM_MUSPAH = 13774;
 			public static final int LEAGUE_TASK_DEFEAT_THE_CHAOS_ELEMENTAL = 13775;
-			public static final int LEAGUE_TASK_DEFEAT_THE_CORPOREAL_BEAST = 13776;
-			public static final int LEAGUE_TASK_DEFEAT_PHANTOM_MUSPAH_150_TIMES = 13777;
-			public static final int LEAGUE_TASK_DEFEAT_PHANTOM_MUSPAH_50_TIMES = 13778;
 			public static final int LEAGUE_TASK_DEFEAT_SEREN = 13779;
 			public static final int LEAGUE_TASK_DEFEAT_THE_DAGANNOTH_KINGS_WITHOUT_LEAVING = 13780;
-			public static final int LEAGUE_TASK_DEFEAT_NEX_150_TIMES = 13781;
-			public static final int LEAGUE_TASK_DEFEAT_THE_CORPOREAL_BEAST_50_TIMES = 13782;
 			public static final int LEAGUE_TASK_DEFEAT_VORKATH = 13783;
-			public static final int LEAGUE_TASK_DEFEAT_CERBERUS_50_TIMES = 13784;
 			public static final int LEAGUE_TASK_DEFEAT_VORKATH_150_TIMES = 13785;
 			public static final int LEAGUE_TASK_DEFEAT_VORKATH_50_TIMES = 13786;
-			public static final int LEAGUE_TASK_DEFEAT_THE_KING_BLACK_DRAGON = 13787;
 			public static final int LEAGUE_TASK_DEFEAT_AWAKENED_VARDORVIS = 13788;
 			public static final int LEAGUE_TASK_DEFEAT_COMMANDER_ZILYANA = 13789;
 			public static final int LEAGUE_TASK_DEFEAT_GENERAL_GRAARDOR = 13790;
 			public static final int LEAGUE_TASK_DEFEAT_VENENATIS = 13791;
 			public static final int LEAGUE_TASK_DEFEAT_KREEARRA = 13792;
 			public static final int LEAGUE_TASK_DEFEAT_KRIL_TSUTSAROTH = 13793;
-			public static final int LEAGUE_TASK_DEFEAT_NEX = 13794;
-			public static final int LEAGUE_TASK_DEFEAT_NEX_50_TIMES = 13795;
 			public static final int LEAGUE_TASK_DEFEAT_THE_GIANT_MOLE_300_TIMES = 13796;
 			public static final int LEAGUE_TASK_DEFEAT_WHISPERER = 13797;
 			public static final int LEAGUE_TASK_DEFEAT_WHISPERER_150_TIMES = 13798;
@@ -11148,7 +10362,6 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_DEFEAT_VETION_150_TIMES = 13815;
 			public static final int LEAGUE_TASK_DEFEAT_VETION_50_TIMES = 13816;
 			public static final int LEAGUE_TASK_DEFEAT_A_DEMONIC_GORILLA = 13817;
-			public static final int LEAGUE_TASK_DEFEAT_NEX_100_TIMES = 13818;
 			public static final int LEAGUE_TASK_DEFEAT_A_MITHRIL_DRAGON = 13819;
 			public static final int LEAGUE_TASK_DEFEAT_A_SMOKE_DEVIL = 13820;
 			public static final int LEAGUE_TASK_DEFEAT_ROYAL_TITANS_SOLO = 13821;
@@ -11166,7 +10379,6 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_DEFEAT_VARDORVIS_150_TIMES = 13833;
 			public static final int LEAGUE_TASK_DEFEAT_A_KALPHITE_GUARDIAN = 13834;
 			public static final int LEAGUE_TASK_DEFEAT_A_SCARAB_MAGE = 13835;
-			public static final int LEAGUE_TASK_DEFEAT_NEX_SOLO = 13836;
 			public static final int LEAGUE_TASK_DEFEAT_30_BLACK_DRAGONS_IN_ASGARNIA = 13837;
 			public static final int LEAGUE_TASK_DEFEAT_A_DARK_BEAST_IN_TIRANNWN = 13838;
 			public static final int LEAGUE_TASK_DEFEAT_A_NECHRYAEL_IN_TIRANNWN = 13839;
@@ -11220,10 +10432,6 @@ public final class DBTableID
 			public static final int ACTION_KILL_A_CHICKEN = 13887;
 			public static final int ACTION_KILL_A_HILL_GIANT = 13888;
 			public static final int LEAGUE_TASK_DEFEAT_A_SUPERIOR_SLAYER_CREATURE = 13889;
-			public static final int LEAGUE_TASK_DEFEAT_THE_ABYSSAL_SIRE = 13890;
-			public static final int LEAGUE_TASK_DEFEAT_THE_ABYSSAL_SIRE_150_TIMES = 13891;
-			public static final int LEAGUE_TASK_DEFEAT_THE_ABYSSAL_SIRE_300_TIMES = 13892;
-			public static final int LEAGUE_TASK_DEFEAT_THE_ABYSSAL_SIRE_50_TIMES = 13893;
 			public static final int LEAGUE_TASK_1_WINTERTODT_KILL = 13894;
 			public static final int LEAGUE_TASK_KILL_1_UNIQUE_ECHO_BOSS = 13895;
 			public static final int LEAGUE_TASK_KILL_150_ECHO_BOSSES = 13896;
@@ -11987,7 +11195,7 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_FEED_A_GHAST_SOME_SWEETS = 14654;
 			public static final int LEAGUE_TASK_READ_A_PRAYER_BOOK_NEAR_A_LECTERN = 14655;
 			public static final int LEAGUE_TASK_WEAR_MULTIPLE_SNELMS = 14656;
-			public static final int LEAGUE_TASK_HIS_FAITHFUL_SERVANTS = 14657;
+			public static final int ACTION_BOSS_KILL_DAGANNOTH_SUPREME = 14657;
 			public static final int LEAGUE_TASK_FEED_A_DOG_SOME_BONES = 14658;
 			public static final int LEAGUE_TASK_GET_A_HAIRCUT = 14659;
 			public static final int LEAGUE_TASK_MAKE_SOME_FLOUR = 14660;
@@ -12018,31 +11226,27 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_COMPLETE_A_KINGDOM_DIVIDED = 14685;
 			public static final int LEAGUE_TASK_COMPLETE_A_SOULS_BANE = 14686;
 			public static final int LEAGUE_TASK_COMPLETE_A_TASTE_OF_HOPE = 14687;
-			public static final int LEAGUE_TASK_COMPLETE_BENEATH_CURSED_SANDS = 14688;
 			public static final int LEAGUE_TASK_COMPLETE_DEFENDER_OF_VARROCK = 14689;
 			public static final int LEAGUE_TASK_COMPLETE_DEMON_SLAYER = 14690;
 			public static final int LEAGUE_TASK_COMPLETE_ELEMENTAL_WORKSHOP_I = 14691;
 			public static final int LEAGUE_TASK_COMPLETE_ENAKHRAS_LAMENT = 14692;
 			public static final int LEAGUE_TASK_COMPLETE_GERTRUDES_CAT = 14693;
 			public static final int LEAGUE_TASK_COMPLETE_GHOSTS_AHOY = 14694;
-			public static final int LEAGUE_TASK_COMPLETE_HAUNTED_MINE = 14695;
+			public static final int ACTION_BOSS_KILL_CORRUPTED_HUNLLEF = 14695;
 			public static final int LEAGUE_TASK_COMPLETE_ROMEO_JULIET = 14696;
 			public static final int LEAGUE_TASK_COMPLETE_RUNE_MYSTERIES = 14697;
 			public static final int LEAGUE_TASK_COMPLETE_SHADOW_OF_THE_STORM = 14698;
 			public static final int LEAGUE_TASK_COMPLETE_SHEEP_SHEARER = 14699;
-			public static final int LEAGUE_TASK_COMPLETE_SINS_OF_THE_FATHER = 14700;
 			public static final int LEAGUE_TASK_COMPLETE_SLEEPING_GIANTS = 14701;
 			public static final int LEAGUE_TASK_COMPLETE_SPIRITS_OF_THE_ELID = 14702;
 			public static final int LEAGUE_TASK_COMPLETE_THE_GOLEM = 14703;
 			public static final int LEAGUE_TASK_COMPLETE_THE_RESTLESS_GHOST = 14704;
-			public static final int LEAGUE_TASK_COMPLETE_VAMPYRE_SLAYER = 14705;
-			public static final int LEAGUE_TASK_FINISH_CURSE_OF_ARRAV = 14706;
 			public static final int LEAGUE_TASK_COMPLETE_A_PORCINE_OF_INTEREST = 14707;
 			public static final int LEAGUE_TASK_COMPLETE_BELOW_ICE_MOUNTAIN = 14708;
 			public static final int LEAGUE_TASK_COMPLETE_DEATH_TO_THE_DORGESHUUN = 14709;
 			public static final int LEAGUE_TASK_COMPLETE_THE_LOST_TRIBE = 14710;
 			public static final int LEAGUE_TASK_COMPLETE_DEPTHS_OF_DESPAIR = 14711;
-			public static final int LEAGUE_TASK_COMPLETE_A_RIBBITING_TALE = 14712;
+			public static final int ACTION_BOSS_KILL_DUKE_SUCELLUS = 14712;
 			public static final int LEAGUE_TASK_COMPLETE_MEAT_AND_GREET = 14713;
 			public static final int ACTION_COMPLETE_AT_FIRST_LIGHT_QUEST = 14714;
 			public static final int LEAGUE_TASK_COMPLETE_GETTING_AHEAD = 14715;
@@ -12511,65 +11715,42 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_CATCH_50_KARAMBWAN = 15178;
 			public static final int LEAGUE_TASK_STEAL_15_HOUSE_KEYS = 15179;
 			public static final int LEAGUE_TASK_OBTAIN_A_MARK_OF_GRACE = 15180;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_AGILITY = 15181;
 			public static final int LEAGUE_TASK_PICKPOCKET_A_GUARD = 15182;
 			public static final int LEAGUE_TASK_COMPLETE_50_LAPS_OF_THE_PRIFDDINAS_AGILITY_COURSE = 15183;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_ATTACK = 15184;
 			public static final int LEAGUE_TASK_PICKPOCKET_A_RANARR_SEED = 15185;
 			public static final int LEAGUE_TASK_CATCH_A_HERBIBOAR_150_TIMES = 15186;
 			public static final int LEAGUE_TASK_CATCH_A_HERBIBOAR_50_TIMES = 15187;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_CONSTRUCTION = 15188;
 			public static final int LEAGUE_TASK_STEAL_25_VALUABLES = 15189;
 			public static final int LEAGUE_TASK_CATCH_A_KARAMBWANJI = 15190;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_COOKING = 15191;
 			public static final int LEAGUE_TASK_STEAL_A_HOUSE_KEY = 15192;
 			public static final int LEAGUE_TASK_CATCH_A_SALMON = 15193;
 			public static final int LEAGUE_TASK_CATCH_A_SALMON_ON_KARAMJA = 15194;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_CRAFTING = 15195;
 			public static final int LEAGUE_TASK_CATCH_A_SWAMP_LIZARD_IN_MORYTANIA = 15196;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_DEFENCE = 15197;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_FARMING = 15198;
 			public static final int LEAGUE_TASK_CHECK_A_GROWN_CACTUS = 15199;
 			public static final int LEAGUE_TASK_CHECK_A_GROWN_CALQUAT_TREE = 15200;
 			public static final int LEAGUE_TASK_COMPLETE_THE_PRIFDDINAS_AGILITY_COURSE = 15201;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_FIREMAKING = 15202;
 			public static final int LEAGUE_TASK_CHECK_A_GROWN_MAGIC_TREE_IN_LUMBRIDGE = 15203;
 			public static final int LEAGUE_TASK_CHECK_A_GROWN_MAHOGANY_TREE = 15204;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_FISHING = 15205;
 			public static final int LEAGUE_TASK_COMPLETE_THE_PRIFDDINAS_AGILITY_COURSE_IN_110 = 15206;
 			public static final int LEAGUE_TASK_CHECK_A_GROWN_POTATO_CACTUS = 15207;
 			public static final int LEAGUE_TASK_PLANT_100_GOLOVANOVA_SEEDS = 15208;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_FLETCHING = 15209;
 			public static final int LEAGUE_TASK_CRAFT_50_DEATH_RUNES = 15210;
 			public static final int LEAGUE_TASK_STEAL_FROM_THE_FORTIS_SPICE_STALL = 15211;
 			public static final int LEAGUE_TASK_CHOP_100_BLISTERWOOD_LOGS = 15212;
 			public static final int LEAGUE_TASK_CRAFT_A_PIECE_OF_CRYSTAL_ARMOUR = 15213;
 			public static final int LEAGUE_TASK_CREATE_25_DIVINE_SUPER_ATTACK_POTIONS = 15214;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_HERBLORE = 15215;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_HITPOINTS = 15216;
 			public static final int LEAGUE_TASK_RESTORE_14_PRAYER_POINTS_IN_HOSIDIUS = 15217;
 			public static final int LEAGUE_TASK_STORE_SOME_BOWSTRINGS_INSIDE_A_BOWSTRING_SPOOL = 15218;
 			public static final int LEAGUE_TASK_SMELT_A_MITHRIL_BAR_IN_A_VOLCANIC_FISSURE = 15219;
 			public static final int LEAGUE_TASK_SMITH_SHAYZIEN_1 = 15220;
 			public static final int LEAGUE_TASK_CREATE_25_DIVINE_SUPER_STRENGTH_POTIONS = 15221;
 			public static final int LEAGUE_TASK_SMITH_STEEL_IN_KOUREND_CASTLE = 15222;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_HUNTER = 15223;
 			public static final int LEAGUE_TASK_CHOP_A_LOG_FROM_A_POTATO_TREE = 15224;
 			public static final int LEAGUE_TASK_SERVE_20_STEWS_IN_THE_MESS_HALL = 15225;
 			public static final int LEAGUE_TASK_CHOP_A_SULLIUSCEP_CAP = 15226;
 			public static final int LEAGUE_TASK_TELEPORT_TO_CAM_TORUM_USING_A_CALCIFIED_MOTH = 15227;
 			public static final int LEAGUE_TASK_STEAL_A_CHISEL = 15228;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_MAGIC = 15229;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_MINING = 15230;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_PRAYER = 15231;
 			public static final int LEAGUE_TASK_SMITH_A_STEEL_PLATEBODY = 15232;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_RANGED = 15233;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_RUNECRAFT = 15234;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_SLAYER = 15235;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_SMITHING = 15236;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_STRENGTH = 15237;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_THIEVING = 15238;
-			public static final int LEAGUE_TASK_REACH_LEVEL_99_WOODCUTTING = 15239;
 			public static final int LEAGUE_TASK_REACH_TOTAL_LEVEL_100 = 15240;
 			public static final int LEAGUE_TASK_STEAL_1_ARTEFACT = 15241;
 			public static final int LEAGUE_TASK_STEAL_15_ARTEFACTS = 15242;
@@ -12734,6 +11915,121 @@ public final class DBTableID
 			public static final int LEAGUE_TASK_CROSS_PILLAR_SHORTCUT_REVENANT_CAVES = 15401;
 			public static final int LEAGUE_TASK_MINE_RUNITE_DRAGON_PICKAXE_IN_WILDERNESS = 15402;
 			public static final int LEAGUE_TASK_CRAFT_100_AETHER_RUNES = 15403;
+			public static final int ACTION_BOSS_KILL_KRAKEN = 17182;
+			public static final int ACTION_REACH_EASY_COMBAT_TIER = 17198;
+			public static final int ACTION_REACH_MEDIUM_COMBAT_TIER = 17199;
+			public static final int ACTION_REACH_HARD_COMBAT_TIER = 17200;
+			public static final int ACTION_REACH_ELITE_COMBAT_TIER = 17201;
+			public static final int ACTION_REACH_MASTER_COMBAT_TIER = 17202;
+			public static final int ACTION_REACH_GRANDMASTER_COMBAT_TIER = 17203;
+			public static final int ACTION_BOSS_KILL_ZUK = 17204;
+			public static final int ACTION_BOSS_KILL_BRUTUS = 17205;
+			public static final int ACTION_OBTAIN_DIARY_CAPE = 17206;
+			public static final int ACTION_OBTAIN_QUEST_CAPE = 17207;
+			public static final int ACTION_OBTAIN_MAX_CAPE = 17208;
+			public static final int ACTION_BEGINNER_CLUE_SCROLL = 17209;
+			public static final int ACTION_EASY_CLUE_SCROLL = 17210;
+			public static final int ACTION_MEDIUM_CLUE_SCROLL = 17211;
+			public static final int ACTION_HARD_CLUE_SCROLL = 17212;
+			public static final int ACTION_ELITE_CLUE_SCROLL = 17213;
+			public static final int ACTION_MASTER_CLUE_SCROLL = 17214;
+			public static final int ACTION_HARDCORE_MAIN_DEATH = 17215;
+			public static final int ACTION_OBTAIN_ARDOUGNE_CLOAK_1 = 17216;
+			public static final int ACTION_OBTAIN_ANY_REV_WEAPON = 17217;
+			public static final int ACTION_COMPLETE_COOKS_ASSISTANT = 17218;
+			public static final int ACTION_COMPLETE_UNDERGROUND_PASS = 17219;
+			public static final int ACTION_COMPLETE_WATERFALL = 17220;
+			public static final int ACTION_COMPLETE_DRAGON_SLAYER = 17221;
+			public static final int ACTION_COMPLETE_MONKEY_MADNESS = 17222;
+			public static final int ACTION_COMPLETE_HAUNTED_MINE = 17223;
+			public static final int ACTION_COMPLETE_RIBBITING_TALE = 17224;
+			public static final int ACTION_COMPLETE_SCRAMBLED = 17225;
+			public static final int ACTION_COMPLETE_FAITHFUL_SERVANTS = 17226;
+			public static final int ACTION_COMPLETE_GRIMHANDS_BARCRAWL = 17227;
+			public static final int ACTION_REACH_LEVEL_99_ANY = 17228;
+			public static final int ACTION_BOSS_KILL_LEVIATHAN = 17232;
+			public static final int ACTION_BOSS_KILL_VARDORVIS = 17233;
+			public static final int ACTION_BOSS_KILL_WHISPERER = 17234;
+			public static final int ACTION_BOSS_KILL_YAMA = 17235;
+			public static final int ACTION_BOSS_KILL_YAMA_OATHPLATE = 17236;
+			public static final int ACTION_BOSS_KILL_ZULRAH = 17237;
+			public static final int ACTION_DEFEAT_PHANTOM_MUSPAH_300_TIMES = 17238;
+			public static final int ACTION_DEFEAT_CERBERUS_300_TIMES = 17239;
+			public static final int ACTION_DEFEAT_CERBERUS_BEFORE_SHE_SUMMONS_SOULS = 17240;
+			public static final int ACTION_DEFEAT_NEX_200_TIMES = 17241;
+			public static final int ACTION_DEFEAT_PHOSANIS_NIGHTMARE = 17242;
+			public static final int ACTION_DEFEAT_CERBERUS = 17243;
+			public static final int ACTION_DEFEAT_CERBERUS_150_TIMES = 17244;
+			public static final int ACTION_DEFEAT_PHANTOM_MUSPAH = 17245;
+			public static final int ACTION_DEFEAT_THE_CORPOREAL_BEAST = 17246;
+			public static final int ACTION_DEFEAT_PHANTOM_MUSPAH_150_TIMES = 17247;
+			public static final int ACTION_DEFEAT_PHANTOM_MUSPAH_50_TIMES = 17248;
+			public static final int ACTION_DEFEAT_NEX_150_TIMES = 17249;
+			public static final int ACTION_DEFEAT_THE_CORPOREAL_BEAST_50_TIMES = 17250;
+			public static final int ACTION_DEFEAT_CERBERUS_50_TIMES = 17251;
+			public static final int ACTION_DEFEAT_THE_KING_BLACK_DRAGON = 17252;
+			public static final int ACTION_DEFEAT_NEX = 17253;
+			public static final int ACTION_DEFEAT_NEX_50_TIMES = 17254;
+			public static final int ACTION_DEFEAT_NEX_100_TIMES = 17255;
+			public static final int ACTION_DEFEAT_NEX_SOLO = 17256;
+			public static final int ACTION_DEFEAT_THE_ABYSSAL_SIRE = 17257;
+			public static final int ACTION_DEFEAT_THE_ABYSSAL_SIRE_150_TIMES = 17258;
+			public static final int ACTION_DEFEAT_THE_ABYSSAL_SIRE_300_TIMES = 17259;
+			public static final int ACTION_DEFEAT_THE_ABYSSAL_SIRE_50_TIMES = 17260;
+			public static final int ACTION_EQUIP_STAFF_OF_COLLECTION_MITHRIL = 17261;
+			public static final int ACTION_EQUIP_STAFF_OF_COLLECTION_ADAMANT = 17262;
+			public static final int ACTION_EQUIP_STAFF_OF_COLLECTION_RUNE = 17263;
+			public static final int ACTION_EQUIP_STAFF_OF_COLLECTION_DRAGON = 17264;
+			public static final int ACTION_EQUIP_STAFF_OF_COLLECTION_GILDED = 17265;
+			public static final int ACTION_OBTAIN_TBOW = 17266;
+			public static final int ACTION_OBTAIN_TUMKENS_SHADOW = 17267;
+			public static final int ACTION_OBTAIN_SCYTHE_OF_VITUR = 17268;
+			public static final int ACTION_OBTAIN_OBLIGATOR = 17269;
+			public static final int ACTION_OBTAIN_SRA = 17270;
+			public static final int ACTION_OBTAIN_3RD_AGE = 17271;
+			public static final int ACTION_COMPLETE_BENEATH_CURSED_SANDS = 17272;
+			public static final int ACTION_COMPLETE_CURSE_OF_ARRAV = 17273;
+			public static final int ACTION_COMPLETE_DESERT_TREASURE = 17274;
+			public static final int ACTION_COMPLETE_DESERT_TREASURE_2 = 17275;
+			public static final int ACTION_COMPLETE_DREAM_MENTOR = 17276;
+			public static final int ACTION_COMPLETE_FREMENNIK_EXILES = 17277;
+			public static final int ACTION_COMPLETE_GRIM_TALES = 17278;
+			public static final int ACTION_COMPLETE_LEGENDS_QUEST = 17279;
+			public static final int ACTION_COMPLETE_FRIENDS_WITH_MY_ARM = 17280;
+			public static final int ACTION_COMPLETE_MOURNINGS_END_1 = 17281;
+			public static final int ACTION_COMPLETE_MOURNINGS_END_2 = 17282;
+			public static final int ACTION_COMPLETE_NIGHT_AT_THE_THEATRE = 17283;
+			public static final int ACTION_COMPLETE_SINS_OF_THE_FATHER = 17284;
+			public static final int ACTION_COMPLETE_SWAN_SONG = 17285;
+			public static final int ACTION_COMPLETE_THE_BLOOD_MOON_RISES = 17286;
+			public static final int ACTION_COMPLETE_DRAGON_SLAYER_2 = 17287;
+			public static final int ACTION_COMPLETE_MONKEY_MADNESS_2 = 17288;
+			public static final int ACTION_COMPLETE_SONG_OF_THE_ELVES = 17289;
+			public static final int ACTION_COMPLETE_WHILE_GUTHIX_SLEEPS = 17290;
+			public static final int ACTION_REACH_LEVEL_99_AGILITY = 17291;
+			public static final int ACTION_REACH_LEVEL_99_ATTACK = 17292;
+			public static final int ACTION_REACH_LEVEL_99_CONSTRUCTION = 17293;
+			public static final int ACTION_REACH_LEVEL_99_COOKING = 17294;
+			public static final int ACTION_REACH_LEVEL_99_CRAFTING = 17295;
+			public static final int ACTION_REACH_LEVEL_99_DEFENCE = 17296;
+			public static final int ACTION_REACH_LEVEL_99_FARMING = 17297;
+			public static final int ACTION_REACH_LEVEL_99_FIREMAKING = 17298;
+			public static final int ACTION_REACH_LEVEL_99_FISHING = 17299;
+			public static final int ACTION_REACH_LEVEL_99_FLETCHING = 17300;
+			public static final int ACTION_REACH_LEVEL_99_HERBLORE = 17301;
+			public static final int ACTION_REACH_LEVEL_99_HITPOINTS = 17302;
+			public static final int ACTION_REACH_LEVEL_99_HUNTER = 17303;
+			public static final int ACTION_REACH_LEVEL_99_MAGIC = 17304;
+			public static final int ACTION_REACH_LEVEL_99_MINING = 17305;
+			public static final int ACTION_REACH_LEVEL_99_PRAYER = 17306;
+			public static final int ACTION_REACH_LEVEL_99_RANGED = 17307;
+			public static final int ACTION_REACH_LEVEL_99_RUNECRAFT = 17308;
+			public static final int ACTION_REACH_LEVEL_99_SLAYER = 17309;
+			public static final int ACTION_REACH_LEVEL_99_SMITHING = 17310;
+			public static final int ACTION_REACH_LEVEL_99_STRENGTH = 17311;
+			public static final int ACTION_REACH_LEVEL_99_THIEVING = 17312;
+			public static final int ACTION_REACH_LEVEL_99_WOODCUTTING = 17313;
+			public static final int ACTION_REACH_LEVEL_99_SAILING = 17314;
 		}
 	}
 
@@ -13087,6 +12383,7 @@ public final class DBTableID
 			public static final int BARBARIAN_TELEPORT = 9651;
 			public static final int KHAZARD_TELEPORT = 9652;
 			public static final int ICEPLATEAU_TELEPORT = 9653;
+			public static final int BANK_ARDOUGNE_DOCK_TELEPORT = 13320;
 			public static final int LEPRECHAUN_AL_KHARID_TELEPORT = 15611;
 			public static final int LEPRECHAUN_ARDOUGNE_MONASTERY_TELEPORT = 15612;
 			public static final int LEPRECHAUN_BRIMHAVEN_TELEPORT = 15613;
@@ -13590,6 +12887,17 @@ public final class DBTableID
 			public static final int AGILITY_SHORTCUT_TELEPORT_WILDERNESS_GWD_CREVICE = 16111;
 			public static final int AGILITY_SHORTCUT_TELEPORT_WILDERNESS_SLAYER_CAVE_JELLIES = 16112;
 			public static final int AGILITY_SHORTCUT_TELEPORT_WILDERNESS_SLAYER_CAVE_LESSER_DEMONS = 16113;
+			public static final int BANK_CATHERBY_DOCK_TELEPORT = 16206;
+			public static final int BANK_PORT_SARIM_DOCK_SOUTH_TELEPORT = 16207;
+			public static final int BANK_VOID_KNIGHTS_OUTPOST_DOCK_TELEPORT = 16209;
+			public static final int BANK_LUNAR_ISLE_DOCK_TELEPORT = 16211;
+			public static final int BANK_ETCETERIA_DOCK_TELEPORT = 16212;
+			public static final int BANK_JATIZSO_DOCK_TELEPORT = 16213;
+			public static final int BANK_NEITIZNOT_DOCK_TELEPORT = 16214;
+			public static final int BANK_LANDS_END_DOCK_TELEPORT = 16215;
+			public static final int BANK_PORT_PISCARILIUS_DOCK_TELEPORT = 16216;
+			public static final int BANK_ALDARIN_DOCK_TELEPORT = 16217;
+			public static final int BANK_PRIFFDINAS_DOCK_TELEPORT = 16218;
 			public static final int LEAGUE_VARROCK_GE_TELEPORT = 16266;
 			public static final int ICE_PLATEAU_TELEPORT = 16267;
 			public static final int BARBARIAN_OUTPOST_TELEPORT = 16268;
@@ -13657,6 +12965,11 @@ public final class DBTableID
 		 */
 		public static final int COL_STEP_DURATION = 1;
 
+		/**
+		 * boolean
+		 */
+		public static final int COL_USE_GLOBAL_TIME = 2;
+
 		public static final class Row
 		{
 			public static final int UI_HIGHLIGHTING_FX_PULSE_TUTORIAL_CTA = 7035;
@@ -13692,16 +13005,7 @@ public final class DBTableID
 		{
 			public static final int UI_HIGHLIGHTING_STYLE_TUTORIAL_CTA = 7034;
 			public static final int UI_HIGHLIGHTING_STYLE_TUTORIAL_ALERT = 7036;
-		}
-	}
-
-	public static final class RestrictContentObj
-	{
-		public static final int ID = 127;
-
-		public static final class Row
-		{
-			public static final int RESTRICT_CONTENT_SAILING_OBJ_CATEGORIES = 7072;
+			public static final int UI_HIGHLIGHTING_STYLE_PING_TFA = 17176;
 		}
 	}
 
@@ -13746,580 +13050,280 @@ public final class DBTableID
 			public static final int AMENITY_ROWBOAT = 7116;
 			public static final int AMENITY_FURNACE = 7117;
 			public static final int AMENITY_BANKCHEST = 7118;
+			public static final int AMENITY_BANKCHEST_WYRMSCRAIG = 7145;
 		}
 	}
 
-	public static final class FletchingBowCrafting
+	public static final class NpcContact
 	{
 		public static final int ID = 130;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
+		public static final int COL_ID = 0;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_XP_GIVEN_UNSTRUNG = 1;
+		public static final int COL_CONTACT_ID = 1;
+
+		/**
+		 * string
+		 */
+		public static final int COL_NAME = 2;
+
+		/**
+		 * model
+		 */
+		public static final int COL_HEAD_MODEL = 3;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_XP_GIVEN_STRING = 2;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_END_PRODUCT = 3;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_UNSTRUNG_PRODUCT = 4;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_PRIMARY_RESOURCE = 5;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_BOW_STRING = 6;
+		public static final int COL_ZOOM = 4;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_QUANTITY = 7;
+		public static final int COL_Y_ANGLE = 5;
+
+		/**
+		 * string
+		 */
+		public static final int COL_ALT_NAME = 6;
+
+		/**
+		 * model
+		 */
+		public static final int COL_ALT_HEAD_MODEL = 7;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_ALT_ZOOM = 8;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_ALT_Y_ANGLE = 9;
 
 		public static final class Row
 		{
-			public static final int FLETCHING_BOW_LONGBOW = 7231;
-			public static final int FLETCHING_BOW_SHORTBOW = 7232;
-			public static final int FLETCHING_BOW_LONGBOW_OAK = 7233;
-			public static final int FLETCHING_BOW_SHORTBOW_OAK = 7234;
-			public static final int FLETCHING_BOW_LONGBOW_WILLOW = 7235;
-			public static final int FLETCHING_BOW_SHORTBOW_WILLOW = 7236;
-			public static final int FLETCHING_BOW_LONGBOW_MAPLE = 7237;
-			public static final int FLETCHING_BOW_SHORTBOW_MAPLE = 7238;
-			public static final int FLETCHING_BOW_LONGBOW_YEW = 7239;
-			public static final int FLETCHING_BOW_SHORTBOW_YEW = 7240;
-			public static final int FLETCHING_BOW_LONGBOW_MAGIC = 7241;
-			public static final int FLETCHING_BOW_SHORTBOW_MAGIC = 7242;
+			public static final int NPC_CONTACT_HONEST_JIMMY = 7146;
+			public static final int NPC_CONTACT_BERT = 7147;
+			public static final int NPC_CONTACT_ADVISOR_GHRIM = 7148;
+			public static final int NPC_CONTACT_DARK_MAGE = 7149;
+			public static final int NPC_CONTACT_LANTHUS = 7150;
+			public static final int NPC_CONTACT_SLAYER_MASTER_DRAYNOR = 7151;
+			public static final int NPC_CONTACT_SLAYER_MASTER_BURTHORPE = 7152;
+			public static final int NPC_CONTACT_SLAYER_MASTER_CANIFIS = 7153;
+			public static final int NPC_CONTACT_SLAYER_MASTER_EDGEVILLE = 7154;
+			public static final int NPC_CONTACT_SLAYER_MASTER_ZANARIS = 7155;
+			public static final int NPC_CONTACT_SLAYER_MASTER_GNOME_STRONGHOLD = 7156;
+			public static final int NPC_CONTACT_SLAYER_MASTER_SHILO_VILLAGE = 7157;
+			public static final int NPC_CONTACT_SLAYER_MASTER_WILDERNESS = 7158;
+			public static final int NPC_CONTACT_SLAYER_MASTER_MOUNT_KARUULM = 7159;
+			public static final int NPC_CONTACT_SLAYER_MASTER_WYRMSCRAIG = 7160;
+			public static final int NPC_CONTACT_MURPHY = 7161;
+			public static final int NPC_CONTACT_CYRISUS = 7162;
+			public static final int NPC_CONTACT_SMOGGY = 7163;
+			public static final int NPC_CONTACT_CAPTAIN_GINEA = 7164;
+			public static final int NPC_CONTACT_WATSON = 7165;
+			public static final int NPC_CONTACT_BARBARIAN_GUARD = 7166;
+			public static final int NPC_CONTACT_AMY = 7167;
+			public static final int NPC_CONTACT_RANDOM = 7168;
 		}
 	}
 
-	public static final class FletchingCrossbowCrafting
+	public static final class SlayerModifiers
 	{
 		public static final int ID = 131;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
+		public static final int COL_ID = 0;
+
+		/**
+		 * string
+		 */
+		public static final int COL_NAME = 1;
+
+		/**
+		 * string
+		 */
+		public static final int COL_DESCRIPTION = 2;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_XP_GIVEN_STOCK = 1;
+		public static final int COL_REQUIREMENT = 3;
 
 		/**
-		 * integer
+		 * graphic
 		 */
-		public static final int COL_XP_GIVEN_UNSTRUNG = 2;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_STRING = 3;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_END_PRODUCT = 4;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_UNSTRUNG_PRODUCT = 5;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_STOCK_PRODUCT = 6;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_STOCK_RESOURCE = 7;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_LIMBS_PRODUCT = 8;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_CROSSBOW_STRING = 9;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_QUANTITY = 10;
+		public static final int COL_SPRITE = 4;
 
 		public static final class Row
 		{
-			public static final int FLETCHING_CROSSBOW_BRONZE = 7223;
-			public static final int FLETCHING_CROSSBOW_BLURITE = 7224;
-			public static final int FLETCHING_CROSSBOW_IRON = 7225;
-			public static final int FLETCHING_CROSSBOW_STEEL = 7226;
-			public static final int FLETCHING_CROSSBOW_MITHRIL = 7227;
-			public static final int FLETCHING_CROSSBOW_ADAMANT = 7228;
-			public static final int FLETCHING_CROSSBOW_RUNE = 7229;
-			public static final int FLETCHING_CROSSBOW_DRAGON = 7230;
+			public static final int SLAYER_MODIFIER_NONE = 7202;
+			public static final int SLAYER_MODIFIER_POINTS = 7203;
+			public static final int SLAYER_MODIFIER_QUANTITY = 7204;
+			public static final int SLAYER_MODIFIER_CLUES = 7205;
+			public static final int SLAYER_MODIFIER_SUPERIOR_CHANCE = 7206;
+			public static final int SLAYER_MODIFIER_XP_BOOST = 7207;
 		}
 	}
 
-	public static final class FletchingArrowCrafting
+	public static final class PuppyColours
 	{
 		public static final int ID = 132;
 
 		/**
-		 * integer
+		 * string
 		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
+		public static final int COL_NAME = 0;
+
+		/**
+		 * model
+		 */
+		public static final int COL_PUPPY_SELECTION = 1;
+
+		/**
+		 * string
+		 */
+		public static final int COL_COLOUR_NAMES = 3;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_XP_GIVEN_PER_ARROW = 1;
+		public static final int COL_COLOUR_OPTION = 4;
 
 		/**
-		 * namedobj
+		 * model
 		 */
-		public static final int COL_HEADLESS_RESOURCE = 2;
+		public static final int COL_DOG_MODEL = 5;
 
 		/**
-		 * namedobj
+		 * boolean
 		 */
-		public static final int COL_ARROW_PRODUCT = 3;
+		public static final int COL_LARGE = 6;
 
 		/**
-		 * namedobj
+		 * boolean
 		 */
-		public static final int COL_ARROW_HEAD = 4;
+		public static final int COL_FREE_UNLOCK = 7;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_UNLOCK_BIT = 8;
+
+		/**
+		 * string
+		 */
+		public static final int COL_LOCATION_HINT = 9;
 
 		public static final class Row
 		{
-			public static final int FLETCHING_ARROW_SHAFT = 7212;
-			public static final int FLETCHING_ARROW_HEADLESS = 7213;
-			public static final int FLETCHING_ARROW_BRONZE = 7214;
-			public static final int FLETCHING_ARROW_IRON = 7215;
-			public static final int FLETCHING_ARROW_STEEL = 7216;
-			public static final int FLETCHING_ARROW_MITHRIL = 7217;
-			public static final int FLETCHING_ARROW_BROAD = 7218;
-			public static final int FLETCHING_ARROW_ADAMANT = 7219;
-			public static final int FLETCHING_ARROW_RUNE = 7220;
-			public static final int FLETCHING_ARROW_AMETHYST = 7221;
-			public static final int FLETCHING_ARROW_DRAGON = 7222;
+			public static final int LABRADOR = 16959;
+			public static final int SPANIEL = 16960;
+			public static final int PUG = 16961;
+			public static final int COLLIE = 16962;
+			public static final int CORGI = 16963;
+			public static final int GREYHOUND = 16964;
+			public static final int CHIHUAHUA = 16965;
+			public static final int SAMOYED = 16966;
+			public static final int SHEPARD = 16967;
+			public static final int SHIBA = 16968;
+			public static final int HUSKY = 16969;
+			public static final int YORKIE = 16970;
 		}
 	}
 
-	public static final class FletchingBoltCrafting
+	public static final class PvpTutorial
 	{
 		public static final int ID = 133;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
+		public static final int COL_TYPE = 0;
 
 		/**
-		 * integer
+		 * string
 		 */
-		public static final int COL_XP_GIVEN_PER_BOLT = 1;
+		public static final int COL_TITLE = 1;
 
 		/**
-		 * namedobj
+		 * string
 		 */
-		public static final int COL_BOLT_PRODUCT = 2;
+		public static final int COL_SHORT_DESCRIPTION = 2;
 
 		/**
-		 * namedobj
+		 * (stat, integer, integer)
 		 */
-		public static final int COL_BOLT_UNFEATHERED = 3;
+		public static final int COL_MODIFIED_STATS = 3;
 
 		/**
-		 * integer
+		 * (inv, integer, namedobj, integer)
 		 */
-		public static final int COL_XP_GIVEN_PER_TIP = 4;
+		public static final int COL_MODIFIED_ITEMS = 4;
 
 		/**
-		 * namedobj
+		 * boolean
 		 */
-		public static final int COL_BOLT_TIPPED_PRODUCT = 5;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_BOLT_TIP = 6;
+		public static final int COL_WIPEITEM_ONEXIT = 5;
 
 		public static final class Row
 		{
-			public static final int FLETCHING_BOLT_BRONZE = 7170;
-			public static final int FLETCHING_BOLT_BRONZE_OPAL = 7171;
-			public static final int FLETCHING_BOLT_BLURITE = 7172;
-			public static final int FLETCHING_BOLT_BLURITE_JADE = 7173;
-			public static final int FLETCHING_BOLT_IRON = 7174;
-			public static final int FLETCHING_BOLT_IRON_PEARL = 7175;
-			public static final int FLETCHING_BOLT_STEEL = 7176;
-			public static final int FLETCHING_BOLT_STEEL_TOPAZ = 7177;
-			public static final int FLETCHING_BOLT_MITHRIL = 7178;
-			public static final int FLETCHING_BOLT_MITHRIL_SAPPHIRE = 7179;
-			public static final int FLETCHING_BOLT_MITHRIL_EMERALD = 7180;
-			public static final int FLETCHING_BOLT_ADAMANTITE = 7181;
-			public static final int FLETCHING_BOLT_ADAMANTITE_RUBY = 7182;
-			public static final int FLETCHING_BOLT_ADAMANTITE_DIAMOND = 7183;
-			public static final int FLETCHING_BOLT_RUNITE = 7184;
-			public static final int FLETCHING_BOLT_RUNITE_DRAGONSTONE = 7185;
-			public static final int FLETCHING_BOLT_RUNITE_ONYX = 7186;
-			public static final int FLETCHING_BOLT_BROAD = 7187;
-			public static final int FLETCHING_BOLT_BROAD_AMETHYST = 7188;
-			public static final int FLETCHING_BOLT_SILVER = 7189;
-			public static final int FLETCHING_BOLT_BARBED = 7190;
-			public static final int FLETCHING_BOLT_DRAGON = 7191;
-			public static final int FLETCHING_BOLT_DRAGON_OPAL = 7192;
-			public static final int FLETCHING_BOLT_DRAGON_JADE = 7193;
-			public static final int FLETCHING_BOLT_DRAGON_PEARL = 7194;
-			public static final int FLETCHING_BOLT_DRAGON_TOPAZ = 7195;
-			public static final int FLETCHING_BOLT_DRAGON_SAPPHIRE = 7196;
-			public static final int FLETCHING_BOLT_DRAGON_EMERALD = 7197;
-			public static final int FLETCHING_BOLT_DRAGON_RUBY = 7198;
-			public static final int FLETCHING_BOLT_DRAGON_DIAMOND = 7199;
-			public static final int FLETCHING_BOLT_DRAGON_DRAGONSTONE = 7200;
-			public static final int FLETCHING_BOLT_DRAGON_ONYX = 7201;
+			public static final int PVPTUT_PRAYER = 16979;
+			public static final int PVPTUT_COMBO_EATING = 16980;
+			public static final int PVPTUT_FREEZE = 16981;
+			public static final int PVPTUT_SPECIAL_ATTACK = 16982;
+			public static final int PVPTUT_GEAR_SWITCH = 16983;
+			public static final int PVPTUT_TESTBED = 16984;
+			public static final int PVPTUT_BOSS_MEDIUM = 16985;
+			public static final int PVPTUT_BOSS_EXPERT = 16986;
+			public static final int PVPTUT_VENGEANCE = 17363;
 		}
 	}
 
-	public static final class FletchingBoltTipCrafting
+	public static final class DynamicTableTheme
 	{
 		public static final int ID = 134;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
+		public static final int COL_DIVIDER_COLOUR = 0;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_XP_GIVEN = 1;
+		public static final int COL_DIVIDER_WIDTH = 1;
 
 		/**
-		 * namedobj
+		 * (integer, integer)
 		 */
-		public static final int COL_GEM = 2;
+		public static final int COL_ROW_BG_TRANSPARENCY = 2;
 
 		/**
-		 * integer
+		 * (graphic, graphic, graphic, graphic, graphic, graphic)
 		 */
-		public static final int COL_TIPS_GIVEN = 3;
+		public static final int COL_SCROLLBAR_VERTICAL_SPRITES = 3;
+
+		/**
+		 * (graphic, graphic, graphic, graphic, graphic, graphic)
+		 */
+		public static final int COL_SCROLLBAR_HORIZONTAL_SPRITES = 4;
 
 		public static final class Row
 		{
-			public static final int FLETCHING_BOLT_TIP_OPAL = 7202;
-			public static final int FLETCHING_BOLT_TIP_JADE = 7203;
-			public static final int FLETCHING_BOLT_TIP_PEARL = 7204;
-			public static final int FLETCHING_BOLT_TIP_TOPAZ = 7205;
-			public static final int FLETCHING_BOLT_TIP_SAPPHIRE = 7206;
-			public static final int FLETCHING_BOLT_TIP_EMERALD = 7207;
-			public static final int FLETCHING_BOLT_TIP_RUBY = 7208;
-			public static final int FLETCHING_BOLT_TIP_DIAMOND = 7209;
-			public static final int FLETCHING_BOLT_TIP_DRAGONSTONE = 7210;
-			public static final int FLETCHING_BOLT_TIP_ONYX = 7211;
-		}
-	}
-
-	public static final class FletchingDartsCrafting
-	{
-		public static final int ID = 135;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_PER_DART = 1;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_DART_UNFINISHED = 2;
-
-		public static final class Row
-		{
-			public static final int FLETCHING_DART_BRONZE = 7162;
-			public static final int FLETCHING_DART_IRON = 7163;
-			public static final int FLETCHING_DART_STEEL = 7164;
-			public static final int FLETCHING_DART_MITHRIL = 7165;
-			public static final int FLETCHING_DART_ADAMANT = 7166;
-			public static final int FLETCHING_DART_RUNE = 7167;
-			public static final int FLETCHING_DART_AMETHYST = 7168;
-			public static final int FLETCHING_DART_DRAGON = 7169;
-		}
-	}
-
-	public static final class FletchingJavelinCrafting
-	{
-		public static final int ID = 136;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_PER_JAVELIN = 1;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_JAVELIN_HEAD = 2;
-
-		public static final class Row
-		{
-			public static final int FLETCHING_JAVELIN_SHAFT = 7153;
-			public static final int FLETCHING_JAVELIN_BRONZE = 7154;
-			public static final int FLETCHING_JAVELIN_IRON = 7155;
-			public static final int FLETCHING_JAVELIN_STEEL = 7156;
-			public static final int FLETCHING_JAVELIN_MITHRIL = 7157;
-			public static final int FLETCHING_JAVELIN_ADAMANT = 7158;
-			public static final int FLETCHING_JAVELIN_RUNE = 7159;
-			public static final int FLETCHING_JAVELIN_AMETHYST = 7160;
-			public static final int FLETCHING_JAVELIN_DRAGON = 7161;
-		}
-	}
-
-	public static final class FletchingShieldCrafting
-	{
-		public static final int ID = 137;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN = 1;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_LOG_RESOURCE = 2;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_LOG_AMOUNT = 3;
-
-		public static final class Row
-		{
-			public static final int FLETCHING_SHIELD_OAK = 7147;
-			public static final int FLETCHING_SHIELD_WILLOW = 7148;
-			public static final int FLETCHING_SHIELD_MAPLE = 7149;
-			public static final int FLETCHING_SHIELD_YEW = 7150;
-			public static final int FLETCHING_SHIELD_MAGIC = 7151;
-			public static final int FLETCHING_SHIELD_REDWOOD = 7152;
-		}
-	}
-
-	public static final class FletchingOgreArrowCrafting
-	{
-		public static final int ID = 138;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_PER_ARROW = 1;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_RESOURCE = 2;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_TIP_MIN = 3;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_TIP_MAX = 4;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_ARROW_HEAD = 5;
-
-		public static final class Row
-		{
-			public static final int FLETCHING_OGRE_ARROW_SHAFT = 7136;
-			public static final int FLETCHING_OGRE_ARROW_FLIGHTED = 7137;
-			public static final int FLETCHING_OGRE_ARROW_TIPS = 7138;
-			public static final int FLETCHING_OGRE_ARROW = 7139;
-			public static final int FLETCHING_OGRE_ARROW_BRONZE = 7140;
-			public static final int FLETCHING_OGRE_ARROW_IRON = 7141;
-			public static final int FLETCHING_OGRE_ARROW_STEEL = 7142;
-			public static final int FLETCHING_OGRE_ARROW_BLACK = 7143;
-			public static final int FLETCHING_OGRE_ARROW_MITHRIL = 7144;
-			public static final int FLETCHING_OGRE_ARROW_ADAMANT = 7145;
-			public static final int FLETCHING_OGRE_ARROW_RUNE = 7146;
-		}
-	}
-
-	public static final class FletchingBallistaCrafting
-	{
-		public static final int ID = 139;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_LIMBS = 1;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_SPRINGS = 2;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_FRAME = 3;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_STRING = 4;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_INCOMPLETE = 5;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_INCOMPLETE = 6;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_UNSTRUNG = 7;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_UNSTRUNG = 8;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_COMPLETE = 9;
-
-		public static final class Row
-		{
-			public static final int FLETCHING_BALLISTA_LIGHT = 7134;
-			public static final int FLETCHING_BALLISTA_HEAVY = 7135;
-		}
-	}
-
-	public static final class FletchingGrappleCrafting
-	{
-		public static final int ID = 140;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_UNFINISHED = 1;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_BOLT = 2;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_GRAPPLE_TIP = 3;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_ROPE = 4;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_GRAPPLE_UNFINISHED = 5;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN_FINISHED = 6;
-
-		public static final class Row
-		{
-			public static final int FLETCHING_GRAPPLE_MITHRIL = 7133;
-		}
-	}
-
-	public static final class FletchingBattlestaffCrafting
-	{
-		public static final int ID = 141;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_LEVEL_REQUIRED = 0;
-
-		/**
-		 * integer
-		 */
-		public static final int COL_XP_GIVEN = 1;
-
-		/**
-		 * namedobj
-		 */
-		public static final int COL_LOG_RESOURCE = 2;
-
-		public static final class Row
-		{
-			public static final int FLETCHING_BATTLESTAFF_CELASTRUS = 7132;
+			public static final int DYNAMIC_TABLE_THEME_DEFAULT = 17011;
+			public static final int TFA_STATS_TABLE_THEME = 17012;
+			public static final int TFA_STATS_TABLE_THEME_DARK = 17013;
 		}
 	}
 
@@ -14430,75 +13434,6 @@ public final class DBTableID
 			public static final int SAILING_BT_TEMPOR_TANTRUM = 7243;
 			public static final int SAILING_BT_JUBBLY_JIVE = 7244;
 			public static final int SAILING_BT_GWENITH_GLIDE = 7245;
-		}
-	}
-
-	public static final class SailingBtGwenithGlideCrystalData
-	{
-		public static final int ID = 144;
-
-		public static final class Row
-		{
-			public static final int SAILING_BT_GWENITH_GLIDE_DATA_ITHELL = 7246;
-			public static final int SAILING_BT_GWENITH_GLIDE_DATA_AMLODD = 7250;
-			public static final int SAILING_BT_GWENITH_GLIDE_DATA_CADARN = 7254;
-			public static final int SAILING_BT_GWENITH_GLIDE_DATA_CRWYS = 7260;
-			public static final int SAILING_BT_GWENITH_GLIDE_DATA_HEFIN = 7264;
-			public static final int SAILING_BT_GWENITH_GLIDE_DATA_IORWERTH = 7268;
-			public static final int SAILING_BT_GWENITH_GLIDE_DATA_MEILYR = 7272;
-			public static final int SAILING_BT_GWENITH_GLIDE_DATA_TRAHAEARN = 7276;
-		}
-	}
-
-	public static final class SailingBtGwenithGlidePortals
-	{
-		public static final int ID = 145;
-
-		public static final class Row
-		{
-			public static final int SAILING_BT_GWENITH_GLIDE_ITHELL_PORTALS_A = 7247;
-			public static final int SAILING_BT_GWENITH_GLIDE_ITHELL_PORTALS_B = 7248;
-			public static final int SAILING_BT_GWENITH_GLIDE_ITHELL_PORTALS_C = 7249;
-			public static final int SAILING_BT_GWENITH_GLIDE_AMLODD_PORTALS_A = 7251;
-			public static final int SAILING_BT_GWENITH_GLIDE_AMLODD_PORTALS_B = 7252;
-			public static final int SAILING_BT_GWENITH_GLIDE_AMLODD_PORTALS_C = 7253;
-			public static final int SAILING_BT_GWENITH_GLIDE_CADARN_PORTALS_A = 7255;
-			public static final int SAILING_BT_GWENITH_GLIDE_CADARN_PORTALS_B = 7256;
-			public static final int SAILING_BT_GWENITH_GLIDE_CADARN_PORTALS_C = 7257;
-			public static final int SAILING_BT_GWENITH_GLIDE_CADARN_PORTALS_D = 7258;
-			public static final int SAILING_BT_GWENITH_GLIDE_CADARN_PORTALS_E = 7259;
-			public static final int SAILING_BT_GWENITH_GLIDE_CRWYS_PORTALS_A = 7261;
-			public static final int SAILING_BT_GWENITH_GLIDE_CRWYS_PORTALS_B = 7262;
-			public static final int SAILING_BT_GWENITH_GLIDE_CRWYS_PORTALS_C = 7263;
-			public static final int SAILING_BT_GWENITH_GLIDE_HEFIN_PORTALS_A = 7265;
-			public static final int SAILING_BT_GWENITH_GLIDE_HEFIN_PORTALS_B = 7266;
-			public static final int SAILING_BT_GWENITH_GLIDE_HEFIN_PORTALS_C = 7267;
-			public static final int SAILING_BT_GWENITH_GLIDE_IORWERTH_PORTALS_A = 7269;
-			public static final int SAILING_BT_GWENITH_GLIDE_IORWERTH_PORTALS_B = 7270;
-			public static final int SAILING_BT_GWENITH_GLIDE_IORWERTH_PORTALS_C = 7271;
-			public static final int SAILING_BT_GWENITH_GLIDE_MEILYR_PORTALS_A = 7273;
-			public static final int SAILING_BT_GWENITH_GLIDE_MEILYR_PORTALS_B = 7274;
-			public static final int SAILING_BT_GWENITH_GLIDE_MEILYR_PORTALS_C = 7275;
-			public static final int SAILING_BT_GWENITH_GLIDE_TRAHAEARN_PORTALS_A = 7277;
-			public static final int SAILING_BT_GWENITH_GLIDE_TRAHAEARN_PORTALS_B = 7278;
-			public static final int SAILING_BT_GWENITH_GLIDE_TRAHAEARN_PORTALS_C = 7279;
-		}
-	}
-
-	public static final class SailingBtJubblyJivePillars
-	{
-		public static final int ID = 146;
-
-		public static final class Row
-		{
-			public static final int SAILING_JUBBLY_JIVE_PILLAR_0 = 7280;
-			public static final int SAILING_JUBBLY_JIVE_PILLAR_1 = 7281;
-			public static final int SAILING_JUBBLY_JIVE_PILLAR_2 = 7282;
-			public static final int SAILING_JUBBLY_JIVE_PILLAR_3 = 7283;
-			public static final int SAILING_JUBBLY_JIVE_PILLAR_4 = 7284;
-			public static final int SAILING_JUBBLY_JIVE_PILLAR_5 = 7285;
-			public static final int SAILING_JUBBLY_JIVE_PILLAR_6 = 7286;
-			public static final int SAILING_JUBBLY_JIVE_PILLAR_7 = 7287;
 		}
 	}
 
@@ -14664,76 +13599,6 @@ public final class DBTableID
 			public static final int BOAT_SELECTION_TYPE_RENAME = 7318;
 			public static final int BOAT_SELECTION_TYPE_BANKRUN = 7319;
 			public static final int BOAT_SELECTION_TYPE_BOTTLE = 7320;
-		}
-	}
-
-	public static final class SailingChanceEncounters
-	{
-		public static final int ID = 150;
-
-		public static final class Row
-		{
-			public static final int SAILING_CHANCE_ENCOUNTER_RESCUE = 7321;
-			public static final int SAILING_CHANCE_ENCOUNTER_WIND = 7322;
-			public static final int SAILING_CHANCE_ENCOUNTER_OCEAN_MAN = 7323;
-			public static final int SAILING_CHANCE_ENCOUNTER_GLOW = 7324;
-			public static final int SAILING_CHANCE_ENCOUNTER_CLUE_TURTLE = 7325;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS = 7326;
-			public static final int SAILING_CHANCE_ENCOUNTER_CLAM = 7327;
-		}
-	}
-
-	public static final class SailingChanceEncounterRescueNpcs
-	{
-		public static final int ID = 151;
-
-		public static final class Row
-		{
-			public static final int SAILING_CHANCE_ENCOUNTERS_RESCUE_MAN1 = 7348;
-			public static final int SAILING_CHANCE_ENCOUNTERS_RESCUE_MAN2 = 7349;
-			public static final int SAILING_CHANCE_ENCOUNTERS_RESCUE_WOMAN1 = 7350;
-			public static final int SAILING_CHANCE_ENCOUNTERS_RESCUE_WOMAN2 = 7351;
-			public static final int SAILING_CHANCE_ENCOUNTERS_RESCUE_WOMAN3 = 7352;
-			public static final int SAILING_CHANCE_ENCOUNTERS_RESCUE_WILSON = 7353;
-			public static final int SAILING_CHANCE_ENCOUNTERS_RESCUE_DOG1 = 7354;
-		}
-	}
-
-	public static final class SailingChanceEncountersLostGoods
-	{
-		public static final int ID = 152;
-
-		public static final class Row
-		{
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_WOOD = 7328;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_OAK = 7329;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_TEAK = 7330;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_MAHOGANY = 7331;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_CAMPHOR = 7332;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_IRONWOOD = 7333;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_CASKET_BEGINNER = 7334;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_CASKET_EASY = 7335;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_CASKET_MEDIUM = 7336;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_CASKET_HARD = 7337;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_CASKET_ELITE = 7338;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_CASKET_MASTER = 7339;
-		}
-	}
-
-	public static final class SailingChanceEncountersLostGoodsResource
-	{
-		public static final int ID = 153;
-
-		public static final class Row
-		{
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_RESOURCE_HIDES = 7340;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_RESOURCE_WEAPONS = 7341;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_RESOURCE_RUNES = 7342;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_RESOURCE_BARS = 7343;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_RESOURCE_ARROWS = 7344;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_RESOURCE_POTIONS = 7345;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_RESOURCE_FARMING = 7346;
-			public static final int SAILING_CHANCE_ENCOUNTER_LOST_GOODS_RESOURCE_CONSTRUCTION = 7347;
 		}
 	}
 
@@ -15666,21 +14531,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class SailingCombatSupportFacility
-	{
-		public static final int ID = 163;
-
-		public static final class Row
-		{
-			public static final int SAILING_COMBAT_SUPPORT_FACILITY_RUNIC_SHIELD_LOW = 8104;
-			public static final int SAILING_COMBAT_SUPPORT_FACILITY_RUNIC_SHIELD_MEDIUM = 8105;
-			public static final int SAILING_COMBAT_SUPPORT_FACILITY_RUNIC_SHIELD_HIGH = 8106;
-			public static final int SAILING_COMBAT_SUPPORT_FACILITY_HEAT_SHIELD_LOW = 8107;
-			public static final int SAILING_COMBAT_SUPPORT_FACILITY_HEAT_SHIELD_MEDIUM = 8108;
-			public static final int SAILING_COMBAT_SUPPORT_FACILITY_HEAT_SHIELD_HIGH = 8109;
-		}
-	}
-
 	public static final class SailingBoatFacilityStats
 	{
 		public static final int ID = 164;
@@ -15769,6 +14619,11 @@ public final class DBTableID
 		 * integer
 		 */
 		public static final int COL_BOAT_AMMO_SAVE_PERCENTAGE = 35;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_BOAT_AUTO_REPAIR_RATE = 36;
 
 		public static final class Row
 		{
@@ -15889,6 +14744,8 @@ public final class DBTableID
 			public static final int SAILING_BOAT_WIND_CATCHER_STATS = 8262;
 			public static final int SAILING_BOAT_GALE_CATCHER_STATS = 8263;
 			public static final int SAILING_BOAT_BALLISTIC_ATTRACTOR_STATS = 13305;
+			public static final int SAILING_BOAT_BOSUNS_WORKBENCH_STATS = 16256;
+			public static final int SAILING_BOAT_STATS_VOLFS_SAILS_REGULAR = 17349;
 		}
 	}
 
@@ -15906,6 +14763,11 @@ public final class DBTableID
 		 */
 		public static final int COL_AMMUNITION_OBJ = 1;
 
+		/**
+		 * integer
+		 */
+		public static final int COL_AMMUNITION_TYPE = 7;
+
 		public static final class Row
 		{
 			public static final int SAILING_COMBAT_AMMUNITION_BRONZE_CANNONBALL = 8083;
@@ -15916,6 +14778,20 @@ public final class DBTableID
 			public static final int SAILING_COMBAT_AMMUNITION_ADAMANT_CANNONBALL = 8088;
 			public static final int SAILING_COMBAT_AMMUNITION_RUNE_CANNONBALL = 8089;
 			public static final int SAILING_COMBAT_AMMUNITION_DRAGON_CANNONBALL = 8090;
+			public static final int SAILING_COMBAT_AMMUNITION_BRONZE_CANNONBALL_INCENDIARY = 16231;
+			public static final int SAILING_COMBAT_AMMUNITION_BRONZE_CANNONBALL_CHAINSHOT = 16232;
+			public static final int SAILING_COMBAT_AMMUNITION_IRON_CANNONBALL_INCENDIARY = 16233;
+			public static final int SAILING_COMBAT_AMMUNITION_IRON_CANNONBALL_CHAINSHOT = 16234;
+			public static final int SAILING_COMBAT_AMMUNITION_STEEL_CANNONBALL_INCENDIARY = 16235;
+			public static final int SAILING_COMBAT_AMMUNITION_STEEL_CANNONBALL_CHAINSHOT = 16236;
+			public static final int SAILING_COMBAT_AMMUNITION_MITHRIL_CANNONBALL_INCENDIARY = 16237;
+			public static final int SAILING_COMBAT_AMMUNITION_MITHRIL_CANNONBALL_CHAINSHOT = 16238;
+			public static final int SAILING_COMBAT_AMMUNITION_ADAMANT_CANNONBALL_INCENDIARY = 16239;
+			public static final int SAILING_COMBAT_AMMUNITION_ADAMANT_CANNONBALL_CHAINSHOT = 16240;
+			public static final int SAILING_COMBAT_AMMUNITION_RUNE_CANNONBALL_INCENDIARY = 16241;
+			public static final int SAILING_COMBAT_AMMUNITION_RUNE_CANNONBALL_CHAINSHOT = 16242;
+			public static final int SAILING_COMBAT_AMMUNITION_DRAGON_CANNONBALL_INCENDIARY = 16243;
+			public static final int SAILING_COMBAT_AMMUNITION_DRAGON_CANNONBALL_CHAINSHOT = 16244;
 		}
 	}
 
@@ -15991,57 +14867,62 @@ public final class DBTableID
 		/**
 		 * dbrow
 		 */
-		public static final int COL_STEERING_OPTION = 27;
+		public static final int COL_SAIL_PATTERN_OPTION = 27;
 
 		/**
 		 * dbrow
 		 */
-		public static final int COL_FLAG_OPTION = 28;
+		public static final int COL_STEERING_OPTION = 28;
 
 		/**
 		 * dbrow
 		 */
-		public static final int COL_TRIM_OPTION = 29;
+		public static final int COL_FLAG_OPTION = 29;
 
 		/**
 		 * dbrow
 		 */
-		public static final int COL_BRAZIER_OPTION = 30;
+		public static final int COL_TRIM_OPTION = 30;
+
+		/**
+		 * dbrow
+		 */
+		public static final int COL_BRAZIER_OPTION = 31;
 
 		/**
 		 * (coordgrid, integer, integer, dbrow)
 		 */
-		public static final int COL_HOTSPOT = 31;
+		public static final int COL_HOTSPOT = 32;
 
 		/**
 		 * (coordgrid, loc, integer, locshape)
 		 */
-		public static final int COL_STATIC_FACILITY = 32;
+		public static final int COL_STATIC_FACILITY = 33;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_FACILITY_AMOUNT = 33;
+		public static final int COL_FACILITY_AMOUNT = 34;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_SAME_FACILITIES_PORT_AND_STARBOARD = 34;
+		public static final int COL_SAME_FACILITIES_PORT_AND_STARBOARD = 35;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_CREW_CAPACITY = 35;
+		public static final int COL_CREW_CAPACITY = 36;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_TEMPORARY_BOAT = 39;
+		public static final int COL_TEMPORARY_BOAT = 40;
 
 		/**
 		 * graphic
 		 */
-		public static final int COL_BOAT_SPRITE = 40;
+		public static final int COL_BOAT_SPRITE = 41;
 
 		public static final class Row
 		{
@@ -16049,6 +14930,7 @@ public final class DBTableID
 			public static final int SAILING_BOAT_SKIFF = 8111;
 			public static final int SAILING_BOAT_SLOOP = 8112;
 			public static final int SAILING_BOAT_WILL_ANNE = 8113;
+			public static final int SAILING_BOAT_VOLF_GRAVEYARD = 17348;
 		}
 	}
 
@@ -16099,6 +14981,7 @@ public final class DBTableID
 			public static final int SAILING_SIDEPANEL_FACILITY_TRAWLING_DEPTH_1 = 8143;
 			public static final int SAILING_SIDEPANEL_FACILITY_TRAWLING_DEPTH_2 = 8144;
 			public static final int SAILING_SIDEPANEL_FACILITY_TRAWLING_DEPTH_3 = 8145;
+			public static final int SAILING_SIDEPANEL_FACILITY_BOSUNS_WORKBENCH = 16252;
 		}
 	}
 
@@ -16194,6 +15077,7 @@ public final class DBTableID
 			public static final int SAILING_SIDEPANEL_FACILITY_GRAPHIC_SALVAGING_HOOK = 8140;
 			public static final int SAILING_SIDEPANEL_FACILITY_GRAPHIC_CHUM_STATION = 8142;
 			public static final int SAILING_SIDEPANEL_FACILITY_GRAPHIC_TRAWLING = 8146;
+			public static final int SAILING_SIDEPANEL_FACILITY_GRAPHIC_BOSUNS_WORKBENCH = 16253;
 		}
 	}
 
@@ -16230,6 +15114,7 @@ public final class DBTableID
 		{
 			public static final int SAILING_SIDEPANEL_FACILITY_HELM_TEXT = 8126;
 			public static final int SAILING_SIDEPANEL_FACILITY_HULL_TEXT = 8129;
+			public static final int SAILING_SIDEPANEL_FACILITY_TEXT_BOSUNS_WORKBENCH = 16254;
 		}
 	}
 
@@ -16284,16 +15169,6 @@ public final class DBTableID
 			public static final int SAILING_CREW_SPIRIT_ANGLER = 8158;
 			public static final int SAILING_CREW_CAPTAIN_SIAD = 8159;
 			public static final int SAILING_CREW_GHOST_JENKINS = 8160;
-		}
-	}
-
-	public static final class SailingShipyard
-	{
-		public static final int ID = 174;
-
-		public static final class Row
-		{
-			public static final int SAILING_SHIPYARD = 8552;
 		}
 	}
 
@@ -16570,6 +15445,8 @@ public final class DBTableID
 			public static final int SAILING_BOAT_FACILITY_TELEPORT_FOCUS = 8521;
 			public static final int SAILING_BOAT_FACILITY_TELEPORT_FOCUS_GREATER = 8522;
 			public static final int SAILING_BOAT_FACILITY_BALLISTIC_ATTRACTOR = 13307;
+			public static final int SAILING_BOAT_SKILLGUIDE_SAIL_RECOLOUR = 16310;
+			public static final int SAILING_BOAT_FACILITY_BOSUNS_WORKBENCH = 16313;
 		}
 	}
 
@@ -16664,6 +15541,7 @@ public final class DBTableID
 			public static final int SAILING_BOAT_RUNE_KEEL_LARGE = 8297;
 			public static final int SAILING_BOAT_DRAGON_KEEL_LARGE = 8298;
 			public static final int SAILING_BOAT_KEEL_INTRO = 8344;
+			public static final int SAILING_BOAT_KEEL_GRAVEYARD = 17360;
 		}
 	}
 
@@ -16770,6 +15648,8 @@ public final class DBTableID
 			public static final int SAILING_BOAT_IRONWOOD_HULL_LARGE = 8283;
 			public static final int SAILING_BOAT_ROSEWOOD_HULL_LARGE = 8284;
 			public static final int SAILING_BOAT_HULL_INTRO = 8341;
+			public static final int SAILING_BOAT_PIRATE_HULL_LARGE = 16316;
+			public static final int SAILING_BOAT_HULL_GRAVEYARD = 17356;
 		}
 	}
 
@@ -16840,22 +15720,22 @@ public final class DBTableID
 		/**
 		 * (loc, coordgrid, integer, locshape, dbrow)
 		 */
-		public static final int COL_LOC = 15;
+		public static final int COL_LOC = 12;
 
 		/**
 		 * dbrow
 		 */
-		public static final int COL_FACILITY_STATS = 16;
+		public static final int COL_FACILITY_STATS = 13;
 
 		/**
 		 * dbrow
 		 */
-		public static final int COL_SIDEPANEL_LAYOUT_DATA = 17;
+		public static final int COL_SIDEPANEL_LAYOUT_DATA = 14;
 
 		/**
 		 * integer
 		 */
-		public static final int COL_FACILITY_CUSTOMISATION_ORDER = 18;
+		public static final int COL_FACILITY_CUSTOMISATION_ORDER = 15;
 
 		public static final class Row
 		{
@@ -16881,18 +15761,7 @@ public final class DBTableID
 			public static final int SAILING_BOAT_IRONWOOD_MAST_LARGE = 8318;
 			public static final int SAILING_BOAT_ROSEWOOD_MAST_LARGE = 8319;
 			public static final int SAILING_BOAT_MAST_INTRO = 8342;
-		}
-	}
-
-	public static final class SailingBoatSailFx
-	{
-		public static final int ID = 180;
-
-		public static final class Row
-		{
-			public static final int SAILING_BOAT_RAFT_SAILS_FX = 8114;
-			public static final int SAILING_BOAT_KANDARIN_2X5_SAILS_FX = 8115;
-			public static final int SAILING_BOAT_SLOOP_SAILS_FX = 8116;
+			public static final int SAILING_BOAT_MAST_GRAVEYARD = 17357;
 		}
 	}
 
@@ -17009,18 +15878,7 @@ public final class DBTableID
 			public static final int SAILING_BOAT_RUNE_STEERING_LARGE = 8339;
 			public static final int SAILING_BOAT_DRAGON_STEERING_LARGE = 8340;
 			public static final int SAILING_BOAT_STEERING_INTRO = 8343;
-		}
-	}
-
-	public static final class SailingBoatSteeringFx
-	{
-		public static final int ID = 182;
-
-		public static final class Row
-		{
-			public static final int SAILING_BOAT_RAFT_STEERING_FX = 8117;
-			public static final int SAILING_BOAT_KANDARIN_2X5_STEERING_FX = 8118;
-			public static final int SAILING_BOAT_SLOOP_STEERING_FX = 8119;
+			public static final int SAILING_BOAT_STEERING_GRAVEYARD = 17359;
 		}
 	}
 
@@ -17322,6 +16180,7 @@ public final class DBTableID
 			public static final int SAILING_BOAT_SLOOP_TRIM_SARADOMINIST = 8388;
 			public static final int SAILING_BOAT_SLOOP_TRIM_MERCHANTS = 8389;
 			public static final int SAILING_BOAT_SLOOP_TRIM_SANDY = 8390;
+			public static final int SAILING_BOAT_TRIM_GRAVEYARD = 17361;
 		}
 	}
 
@@ -17385,6 +16244,7 @@ public final class DBTableID
 			public static final int SAILING_CUSTOMISATION_ANCHOR_LOC_ANGLES = 8410;
 			public static final int SAILING_CUSTOMISATION_KEG_LOC_ANGLES = 8411;
 			public static final int SAILING_CUSTOMISATION_BALLISTIC_ATTRACTOR_LOC_ANGLES = 13306;
+			public static final int SAILING_CUSTOMISATION_BOSUNS_WORKBENCH_LOC_ANGLES = 16311;
 		}
 	}
 
@@ -17427,6 +16287,11 @@ public final class DBTableID
 		 */
 		public static final int COL_FACILITY_DESC = 6;
 
+		/**
+		 * integer
+		 */
+		public static final int COL_OFFSET = 7;
+
 		public static final class Row
 		{
 			public static final int SAILING_CUSTOMISATION_TAB_HULL = 8412;
@@ -17444,76 +16309,7 @@ public final class DBTableID
 			public static final int SAILING_CUSTOMISATION_TAB_STATIONS = 8424;
 			public static final int SAILING_CUSTOMISATION_TAB_WIND = 8425;
 			public static final int SAILING_CUSTOMISATION_TAB_MISC = 8426;
-		}
-	}
-
-	public static final class SailingShoal
-	{
-		public static final int ID = 190;
-
-		public static final class Row
-		{
-			public static final int SAILING_SHOAL_GIANT_KRILL = 8553;
-			public static final int SAILING_SHOAL_HADDOCK = 8558;
-			public static final int SAILING_SHOAL_YELLOWFIN = 8562;
-			public static final int SAILING_SHOAL_HALIBUT = 8566;
-			public static final int SAILING_SHOAL_BLUEFIN = 8569;
-			public static final int SAILING_SHOAL_MARLIN = 8572;
-		}
-	}
-
-	public static final class SailingShoalSpecific
-	{
-		public static final int ID = 191;
-
-		public static final class Row
-		{
-			public static final int SAILING_SHOAL_GIANT_KRILL_SIMIAN_SEA = 8554;
-			public static final int SAILING_SHOAL_GIANT_KRILL_RED_REEF = 8555;
-			public static final int SAILING_SHOAL_GIANT_KRILL_SUNSET_BAY = 8556;
-			public static final int SAILING_SHOAL_GIANT_KRILL_GREAT_SOUND = 8557;
-			public static final int SAILING_SHOAL_HADDOCK_ANGLERFISH_LIGHT = 8559;
-			public static final int SAILING_SHOAL_HADDOCK_SEA_OF_SHELLS = 8560;
-			public static final int SAILING_SHOAL_HADDOCK_MISTY_SEA = 8561;
-			public static final int SAILING_SHOAL_YELLOWFIN_THE_EVERDEEP = 8563;
-			public static final int SAILING_SHOAL_YELLOWFIN_SEA_OF_SOULS = 8564;
-			public static final int SAILING_SHOAL_YELLOWFIN_SAPPHIRE_SEA = 8565;
-			public static final int SAILING_SHOAL_HALIBUT_SOUTHERN_EXPANSE = 8567;
-			public static final int SAILING_SHOAL_HALIBUT_PILGRIMS_PASSAGE = 8568;
-			public static final int SAILING_SHOAL_BLUEFIN_PISCATORIS_SEA = 8570;
-			public static final int SAILING_SHOAL_BLUEFIN_RAINBOW_REEF = 8571;
-			public static final int SAILING_SHOAL_MARLIN_LUNAR_SEA = 8573;
-			public static final int SAILING_SHOAL_MARLIN_SHIVERWAKE_EXPANSE = 8574;
-		}
-	}
-
-	public static final class SailingShoalDroptable
-	{
-		public static final int ID = 192;
-
-		public static final class Row
-		{
-			public static final int SAILING_SHOAL_LOOT_GIANT_KRILL = 8575;
-			public static final int SAILING_SHOAL_LOOT_HADDOCK = 8576;
-			public static final int SAILING_SHOAL_LOOT_YELLOWFIN = 8577;
-			public static final int SAILING_SHOAL_LOOT_HALIBUT = 8578;
-			public static final int SAILING_SHOAL_LOOT_BLUEFIN = 8579;
-			public static final int SAILING_SHOAL_LOOT_MARLIN = 8580;
-			public static final int SAILING_SHOAL_LOOT_SHIMMERING = 8581;
-			public static final int SAILING_SHOAL_LOOT_GLISTENING = 8582;
-			public static final int SAILING_SHOAL_LOOT_VIBRANT = 8583;
-		}
-	}
-
-	public static final class SailingTrawlingAnimations
-	{
-		public static final int ID = 193;
-
-		public static final class Row
-		{
-			public static final int SAILING_TRAWLING_ANIMATIONS_2X5 = 8584;
-			public static final int SAILING_TRAWLING_ANIMATIONS_3X8_STARBOARD = 8585;
-			public static final int SAILING_TRAWLING_ANIMATIONS_3X8_PORT = 8586;
+			public static final int SAILING_CUSTOMISATION_TAB_SAIL_PATTERN = 16312;
 		}
 	}
 
@@ -17553,6 +16349,8 @@ public final class DBTableID
 
 		public static final class Row
 		{
+			public static final int SAILING_DOCK_WYRMSCRAIG = 7169;
+			public static final int SAILING_DOCK_WYRMSCRAIG_CAVE = 7170;
 			public static final int SAILING_DOCK_PORT_SARIM = 8587;
 			public static final int SAILING_DOCK_THE_PANDEMONIUM = 8588;
 			public static final int SAILING_DOCK_LANDS_END = 8589;
@@ -17612,30 +16410,7 @@ public final class DBTableID
 			public static final int SAILING_DOCK_DRUMSTICK_ISLE = 8643;
 			public static final int SAILING_DOCK_BRITTLE_ISLE = 8644;
 			public static final int SAILING_DOCK_GRIMSTONE = 8645;
-		}
-	}
-
-	public static final class SailingNpcBoat
-	{
-		public static final int ID = 195;
-
-		public static final class Row
-		{
-			public static final int SAILING_NPC_BOAT_PIRATE = 8646;
-			public static final int SAILING_NPC_BOAT_CHARTER = 8647;
-			public static final int SAILING_NPC_BOAT_CHARTER_PHASMATYS_KOUREND = 8648;
-			public static final int SAILING_NPC_BOAT_INTREPID_URCHIN = 8649;
-			public static final int SAILING_NPC_BOAT_TULLUS_TRUST = 8650;
-			public static final int SAILING_NPC_BOAT_GENERIC_COMBAT_PIRATE = 8651;
-			public static final int SAILING_NPC_BOAT_SKALGAR = 8652;
-			public static final int SAILING_NPC_BOAT_BANK_BOAT = 8653;
-			public static final int SAILING_NPC_BOAT_BT_TRIAL_MASTER_1_BOAT = 8654;
-			public static final int SAILING_NPC_BOAT_BT_TRIAL_1_RUM_BOAT = 8655;
-			public static final int SAILING_NPC_BOAT_BT_TRIAL_MASTER_2_BOAT = 8656;
-			public static final int SAILING_NPC_BOAT_BT_TRIAL_2_TOAD_BOAT = 8657;
-			public static final int SAILING_NPC_BOAT_BT_TRIAL_MASTER_3_BOAT = 8658;
-			public static final int SAILING_NPC_BOAT_TROUBLED_TORTUGANS_RED_REEF = 8659;
-			public static final int SAILING_NPC_BOAT_RED_REEF_ZENITH = 8660;
+			public static final int SAILING_DOCK_THE_GRAVEYARD = 17362;
 		}
 	}
 
@@ -17684,29 +16459,24 @@ public final class DBTableID
 		public static final int COL_LEVEL_REQUIRED = 3;
 
 		/**
-		 * integer
+		 * dbrow
 		 */
-		public static final int COL_REWARD_TIER = 4;
+		public static final int COL_STARTING_PORT = 4;
 
 		/**
 		 * dbrow
 		 */
-		public static final int COL_STARTING_PORT = 5;
+		public static final int COL_CARGO_PORT = 5;
 
 		/**
 		 * dbrow
 		 */
-		public static final int COL_CARGO_PORT = 6;
-
-		/**
-		 * dbrow
-		 */
-		public static final int COL_ENDING_PORT = 7;
+		public static final int COL_ENDING_PORT = 6;
 
 		/**
 		 * boolean
 		 */
-		public static final int COL_CANCELLABLE = 8;
+		public static final int COL_CANCELLABLE = 7;
 
 		/**
 		 * (loc, string)
@@ -18425,17 +17195,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class SailingAnchorAnims
-	{
-		public static final int ID = 199;
-
-		public static final class Row
-		{
-			public static final int SAILING_ANCHOR_ANIMS_2X5 = 9268;
-			public static final int SAILING_ANCHOR_ANIMS_3X8 = 9269;
-		}
-	}
-
 	public static final class SailingSeaHazard
 	{
 		public static final int ID = 200;
@@ -18596,85 +17355,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class SailingShipwreckCluster
-	{
-		public static final int ID = 202;
-
-		public static final class Row
-		{
-			public static final int SAILING_SHIPWRECKS_SMALL_KHARIDIAN_SEA = 9373;
-			public static final int SAILING_SHIPWRECKS_SMALL_GREAT_SOUND = 9374;
-			public static final int SAILING_SHIPWRECKS_FISHERMAN_GUTANOTH_BAY = 9375;
-			public static final int SAILING_SHIPWRECKS_FISHERMAN_CATHERBY_BAY = 9376;
-			public static final int SAILING_SHIPWRECKS_FISHERMAN_GULF_OF_KOUREND = 9377;
-			public static final int SAILING_SHIPWRECKS_BARRACUDA_THE_STORM_TEMPOR_01 = 9378;
-			public static final int SAILING_SHIPWRECKS_BARRACUDA_THE_STORM_TEMPOR_02 = 9379;
-			public static final int SAILING_SHIPWRECKS_BARRACUDA_BACKWATER = 9380;
-			public static final int SAILING_SHIPWRECKS_BARRACUDA_MYTHIC_SEA = 9381;
-			public static final int SAILING_SHIPWRECKS_BARRACUDA_TIRANNWN_BIGHT = 9382;
-			public static final int SAILING_SHIPWRECKS_BARRACUDA_PORT_GWENITH = 9383;
-			public static final int SAILING_SHIPWRECKS_LARGE_SAPPHIRE_SEA = 9384;
-			public static final int SAILING_SHIPWRECKS_LARGE_MISTY_SEA = 9385;
-			public static final int SAILING_SHIPWRECKS_LARGE_THE_LONELY_SEA = 9386;
-			public static final int SAILING_SHIPWRECKS_LARGE_SHIVERWAKE_EXPANSE = 9387;
-			public static final int SAILING_SHIPWRECKS_LARGE_PEARL_BANK = 9388;
-			public static final int SAILING_SHIPWRECKS_PIRATE_AUREUM_COAST = 9389;
-			public static final int SAILING_SHIPWRECKS_PIRATE_VAGABONDS_REST = 9390;
-			public static final int SAILING_SHIPWRECKS_PIRATE_LUNAR_BAY = 9391;
-			public static final int SAILING_SHIPWRECKS_PIRATE_THE_SIMIAN_SEA = 9392;
-			public static final int SAILING_SHIPWRECKS_MERCENARY_SOUTHERN_EXPANSE_01 = 9393;
-			public static final int SAILING_SHIPWRECKS_MERCENARY_SOUTHERN_EXPANSE_02 = 9394;
-			public static final int SAILING_SHIPWRECKS_MERCENARY_SOUTHERN_EXPANSE_03 = 9395;
-			public static final int SAILING_SHIPWRECKS_FREMENNIK_EVERWINTER_SEA = 9396;
-			public static final int SAILING_SHIPWRECKS_FREMENNIK_LUNAR_SEA = 9397;
-			public static final int SAILING_SHIPWRECKS_FREMENNIK_STONEHEART_SEA = 9398;
-			public static final int SAILING_SHIPWRECKS_MERCHANT_EVERWINTER_SEA = 9399;
-			public static final int SAILING_SHIPWRECKS_MERCHANT_DUSKS_MAW = 9400;
-			public static final int SAILING_SHIPWRECKS_MERCHANT_SOUTHERN_EXPANSE = 9401;
-		}
-	}
-
-	public static final class SailingShipwreck
-	{
-		public static final int ID = 203;
-
-		public static final class Row
-		{
-			public static final int SAILING_SHIPWRECK_SMALL = 9365;
-			public static final int SAILING_SHIPWRECK_FISHERMAN = 9366;
-			public static final int SAILING_SHIPWRECK_BARRACUDA = 9367;
-			public static final int SAILING_SHIPWRECK_LARGE = 9368;
-			public static final int SAILING_SHIPWRECK_PIRATE = 9369;
-			public static final int SAILING_SHIPWRECK_MERCENARY = 9370;
-			public static final int SAILING_SHIPWRECK_FREMENNIK = 9371;
-			public static final int SAILING_SHIPWRECK_MERCHANT = 9372;
-		}
-	}
-
-	public static final class SailingSalvagingHookAnimations
-	{
-		public static final int ID = 204;
-
-		public static final class Row
-		{
-			public static final int SAILING_SALVAGING_HOOK_ANIMATIONS_RAFT = 9362;
-			public static final int SAILING_SALVAGING_HOOK_ANIMATIONS_KANDARIN_STANDARD = 9363;
-			public static final int SAILING_SALVAGING_HOOK_ANIMATIONS_LARGE_B = 9364;
-		}
-	}
-
-	public static final class ThievingChest
-	{
-		public static final int ID = 205;
-
-		public static final class Row
-		{
-			public static final int RUSTY_PIRATE_THIEVING_CHEST = 9421;
-			public static final int TARNISHED_PIRATE_THIEVING_CHEST = 9422;
-			public static final int REINFORCED_PIRATE_THIEVING_CHEST = 9423;
-		}
-	}
-
 	public static final class CharteringDestinations
 	{
 		public static final int ID = 206;
@@ -18717,7 +17397,7 @@ public final class DBTableID
 		/**
 		 * integer
 		 */
-		public static final int COL_RELATED_CONTENT = 8;
+		public static final int COL_RESTRICTED_CONTENT = 8;
 
 		public static final class Row
 		{
@@ -18745,16 +17425,6 @@ public final class DBTableID
 			public static final int CHARTERING_DESTINATION_BARRACUDA_HQ = 9451;
 			public static final int CHARTERING_DESTINATION_DEEPFIN_POINT = 9452;
 			public static final int CHARTERING_DESTINATION_PORT_ROBERTS = 9453;
-		}
-	}
-
-	public static final class CharteringCosts
-	{
-		public static final int ID = 207;
-
-		public static final class Row
-		{
-			public static final int CHARTERING_COSTS = 9454;
 		}
 	}
 
@@ -18888,11 +17558,6 @@ public final class DBTableID
 			public static final int SKILL_GUIDE_V2_ICON_MAP_STAFF_SHOP = 9522;
 			public static final int SKILL_GUIDE_V2_ICON_MAP_TANNERY = 9523;
 			public static final int SKILL_GUIDE_V2_ICON_MAP_WATER_SOURCE = 9524;
-			public static final int SKILL_GUIDE_V2_ICON_MAP_ICON_TUTOR_MINING = 9525;
-			public static final int SKILL_GUIDE_V2_ICON_MAP_ICON_TUTOR_FISHING = 9526;
-			public static final int SKILL_GUIDE_V2_ICON_MAP_ICON_TUTOR_WOODCUTTING = 9527;
-			public static final int SKILL_GUIDE_V2_ICON_MAP_ICON_TUTOR_HUNTER = 9528;
-			public static final int SKILL_GUIDE_V2_ICON_MAP_ICON_TUTOR_COMBAT = 9529;
 			public static final int SKILL_GUIDE_V2_ICON_MAP_ICON_GARDEN_SUPPLIER = 9530;
 			public static final int SKILL_GUIDE_V2_ICON_MAP_FORESTRY_SHOP = 9531;
 			public static final int SKILL_GUIDE_V2_ICON_MAP_AGILITY_TRAINING = 9532;
@@ -18975,16 +17640,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class CowbossScenerynpcs
-	{
-		public static final int ID = 211;
-
-		public static final class Row
-		{
-			public static final int COWBOSS_SCENERYNPCS = 8661;
-		}
-	}
-
 	public static final class SkillGuideSubsections
 	{
 		public static final int ID = 212;
@@ -19008,6 +17663,11 @@ public final class DBTableID
 		 * boolean
 		 */
 		public static final int COL_MEMBERSONLY = 3;
+
+		/**
+		 * (boolean, integer)
+		 */
+		public static final int COL_CUSTOM_ORDER = 4;
 
 		public static final class Row
 		{
@@ -19207,6 +17867,7 @@ public final class DBTableID
 			public static final int SKILL_GUIDE_SUBSECTION_WOODCUTTING_AXES = 13208;
 			public static final int SKILL_GUIDE_SUBSECTION_WOODCUTTING_FORESTRY = 13209;
 			public static final int SKILL_GUIDE_SUBSECTION_WOODCUTTING_OTHER = 13210;
+			public static final int SKILL_GUIDE_SUBSECTION_STRENGTH_PRAYERS = 17179;
 		}
 	}
 
@@ -19264,8 +17925,38 @@ public final class DBTableID
 		 */
 		public static final int COL_OTHERDATA_CONSTRUCTION = 9;
 
+		/**
+		 * integer
+		 */
+		public static final int COL_CUSTOM_ORDERING = 10;
+
 		public static final class Row
 		{
+			public static final int SKILL_FEATURE_AGILITY_WYRMSCRAIG_STEPPING_STONE_EAST = 7134;
+			public static final int SKILL_FEATURE_AGILIT_WYRMSCRAIG_CLIFFSIDE_SCRAMBLE = 7135;
+			public static final int SKILL_FEATURE_AGILITY_WYRMSCRAIG_STEPPING_STONE_NORTH = 7136;
+			public static final int SKILL_FEATURE_AGILITY_WYRMSCRAIG_STEPPING_STONE_SOUTH = 7137;
+			public static final int SKILL_FEATURE_ATTACK_HALLOWFELL = 7138;
+			public static final int SKILL_FEATURE_CRAFTING_OTHER_SUNSTONE_GOLEM = 7139;
+			public static final int SKILL_FEATURE_HUNTER_GOAT_PIT = 7140;
+			public static final int SKILL_FEATURE_MINING_SUNSTONE = 7141;
+			public static final int SKILL_FEATURE_SAILING_PORTS_WYRMSCRAIG = 7143;
+			public static final int SKILL_FEATURE_SLAYER_MASTER_WYRMSCRAIG = 7144;
+			public static final int SKILL_FEATURE_AGILITY_PIPEWITHINEDGEVILLEDUNGEON = 7211;
+			public static final int SKILL_FEATURE_AGILITY_DRAYNOR_MANOR_FENCE = 7212;
+			public static final int SKILL_FEATURE_AGILITY_GIANTS_PLATEAU = 7213;
+			public static final int SKILL_FEATURE_AGILITY_MOS_LEHARMLESS_STEPPING_STONES = 7214;
+			public static final int SKILL_FEATURE_AGILITY_NORTH_SOPHANEM_STEPPING_STONES = 7215;
+			public static final int SKILL_FEATURE_AGILITY_ARCEUUS_LIBRARY_RAILING = 7216;
+			public static final int SKILL_FEATURE_AGILITY_ARCEUUS_LIBRARY_RAILING2 = 7217;
+			public static final int SKILL_FEATURE_AGILITY_CHAMPIONS_GUILD_STEPPING_STONES = 7218;
+			public static final int SKILL_FEATURE_AGILITY_CLIMBCATHERBYCLIFF = 7219;
+			public static final int SKILL_FEATURE_AGILITY_ESCAPEFROMTHEWATEROBELISKISLAND_OVERLEVELLED = 7220;
+			public static final int SKILL_FEATURE_AGILITY_KARAMJACROSSINGSOUTHOFVOLCANO_OVERLEVELLED = 7221;
+			public static final int SKILL_FEATURE_AGILITY_POLLNIVNEACH_SCRAMBLE = 7222;
+			public static final int SKILL_FEATURE_AGILITY_YANILLEWALLCLIMB_OVERLEVELLED = 7223;
+			public static final int SKILL_FEATURE_AGILITY_FALADORWALLCLIMB_OVERLEVELLED = 7224;
+			public static final int SKILL_FEATURE_AGILITY_JUMPACROSSTHERIVERLUMTOALKHARID = 7225;
 			public static final int SKILL_FEATURE_AGILITY_OVERVIEW_0 = 9662;
 			public static final int SKILL_FEATURE_AGILITY_OVERVIEW_1 = 9663;
 			public static final int SKILL_FEATURE_AGILITY_OVERVIEW_2 = 9664;
@@ -20764,17 +19455,17 @@ public final class DBTableID
 			public static final int SKILL_FEATURE_FISHING_RAW_CAVE_EEL = 11236;
 			public static final int SKILL_FEATURE_FISHING_RAW_LAVA_EEL = 11237;
 			public static final int SKILL_FEATURE_FISHING_SHIMMERINGSHOAL = 11238;
-			public static final int SKILL_FEATURE_FISHING_RAW_GIANT_KRILL = 11239;
-			public static final int SKILL_FEATURE_FISHING_RAW_HADDOCK = 11240;
+			public static final int SKILL_FEATURE_MAGIC_ELEMENTAL_AMULETS = 11239;
+			public static final int SKILL_FEATURE_RUNECRAFT_AMULET_OF_AIR = 11240;
 			public static final int SKILL_FEATURE_FISHING_GLISTENINGSHOAL = 11241;
-			public static final int SKILL_FEATURE_FISHING_RAW_YELLOWFIN = 11242;
+			public static final int SKILL_FEATURE_RUNECRAFT_AMULET_OF_WATER = 11242;
 			public static final int SKILL_FEATURE_FISHING_INFERNAL_EEL = 11243;
 			public static final int SKILL_FEATURE_FISHING_RAW_ANGLERFISH = 11244;
-			public static final int SKILL_FEATURE_FISHING_RAW_HALIBUT = 11245;
+			public static final int SKILL_FEATURE_RUNECRAFT_AMULET_OF_EARTH = 11245;
 			public static final int SKILL_FEATURE_FISHING_VIBRANTSHOAL = 11246;
-			public static final int SKILL_FEATURE_FISHING_RAW_BLUEFIN = 11247;
+			public static final int SKILL_FEATURE_RUNECRAFT_AMULET_OF_FIRE = 11247;
 			public static final int SKILL_FEATURE_FISHING_SNAKEBOSS_EEL = 11248;
-			public static final int SKILL_FEATURE_FISHING_RAW_MARLIN = 11249;
+			public static final int SKILL_FEATURE_RUNECRAFT_ELEMENTAL_AMULET = 11249;
 			public static final int SKILL_FEATURE_FISHING_RAW_TUNA = 11250;
 			public static final int SKILL_FEATURE_FISHING_RAW_SWORDFISH = 11251;
 			public static final int SKILL_FEATURE_FISHING_RAW_SWORDTIP_SQUID = 11252;
@@ -21104,7 +19795,7 @@ public final class DBTableID
 			public static final int SKILL_FEATURE_HERBLORE_MM_POTION_LLM_UNFINISHED = 11592;
 			public static final int SKILL_FEATURE_HERBLORE_MM_POTION_LLA_UNFINISHED = 11593;
 			public static final int SKILL_FEATURE_HERBLORE_MM_POTION_MAL_UNFINISHED = 11594;
-			public static final int SKILL_FEATURE_HERBLORE_MM_SECONDARY_POUCH = 11595;
+			public static final int SKILL_FEATURE_FISHING_GIANTKRILLSHOAL = 11595;
 			public static final int SKILL_FEATURE_HERBLORE_SKILLCAPE = 11596;
 			public static final int SKILL_FEATURE_HITPOINTS_OVERVIEW_0 = 11602;
 			public static final int SKILL_FEATURE_HITPOINTS_OVERVIEW_1 = 11603;
@@ -21303,7 +19994,7 @@ public final class DBTableID
 			public static final int SKILL_FEATURE_HUNTER_BIRDHOUSE_YEW = 11810;
 			public static final int SKILL_FEATURE_HUNTER_BIRDHOUSE_MAGIC = 11811;
 			public static final int SKILL_FEATURE_HUNTER_BIRDHOUSE_REDWOOD = 11812;
-			public static final int SKILL_FEATURE_HUNTER_1TRAP = 11813;
+			public static final int SKILL_FEATURE_FISHING_HADDOCKSHOAL = 11813;
 			public static final int SKILL_FEATURE_HUNTER_OJIBWAY_BIRD_SNARE = 11814;
 			public static final int SKILL_FEATURE_HUNTER_NOOSE_WAND = 11815;
 			public static final int SKILL_FEATURE_HUNTER_BUTTERFLY_NET = 11816;
@@ -21422,7 +20113,6 @@ public final class DBTableID
 			public static final int SKILL_FEATURE_MAGIC_82_TELEOTHER_FALADOR = 11938;
 			public static final int SKILL_FEATURE_MAGIC_85_WATER_SURGE = 11939;
 			public static final int SKILL_FEATURE_MAGIC_85_TELEPORT_BLOCK = 11940;
-			public static final int SKILL_FEATURE_MAGIC_BOUNTY_TELEPORT_SPELL_1 = 11941;
 			public static final int SKILL_FEATURE_MAGIC_87_ENCHANT_AMULET_LVL6 = 11942;
 			public static final int SKILL_FEATURE_MAGIC_90_EARTH_SURGE = 11943;
 			public static final int SKILL_FEATURE_MAGIC_90_TELEOTHER_CAMELOT = 11944;
@@ -21449,7 +20139,6 @@ public final class DBTableID
 			public static final int SKILL_FEATURE_MAGIC_ANCIENT_80_BLOOD_BLITZ = 11965;
 			public static final int SKILL_FEATURE_MAGIC_ANCIENT_82_ICE_BLITZ = 11966;
 			public static final int SKILL_FEATURE_MAGIC_ANCIENT_84_CARRALLAGAR_TELEPORT = 11967;
-			public static final int SKILL_FEATURE_MAGIC_BOUNTY_TELEPORT_SPELL_2 = 11968;
 			public static final int SKILL_FEATURE_MAGIC_ANCIENT_86_SMOKE_BARRAGE = 11969;
 			public static final int SKILL_FEATURE_MAGIC_ANCIENT_88_SHADOW_BARRAGE = 11970;
 			public static final int SKILL_FEATURE_MAGIC_ANCIENT_90_ANNAKARL_TELEPORT = 11971;
@@ -21489,7 +20178,6 @@ public final class DBTableID
 			public static final int SKILL_FEATURE_MAGIC_LUNAR_83_TREAT_SOIL = 12005;
 			public static final int SKILL_FEATURE_MAGIC_LUNAR_84_STATBOOST_POT_SHARE = 12006;
 			public static final int SKILL_FEATURE_MAGIC_LUNAR_85_TELE_FISH_GUILD = 12007;
-			public static final int SKILL_FEATURE_MAGIC_BOUNTY_TELEPORT_SPELL_3 = 12008;
 			public static final int SKILL_FEATURE_MAGIC_LUNAR_86_TELE_FISH_GUILD_GROUP = 12009;
 			public static final int SKILL_FEATURE_MAGIC_LUNAR_86_PLANK_MAKE = 12010;
 			public static final int SKILL_FEATURE_MAGIC_LUNAR_87_TELE_CATHERBY = 12011;
@@ -21546,7 +20234,6 @@ public final class DBTableID
 			public static final int SKILL_FEATURE_MAGIC_ARCEUUS_83_TELEPORT_BARROWS = 12062;
 			public static final int SKILL_FEATURE_MAGIC_ARCEUUS_84_DEMONIC_OFFERING = 12063;
 			public static final int SKILL_FEATURE_MAGIC_ARCEUUS_85_GREATER_CORRUPTION = 12064;
-			public static final int SKILL_FEATURE_MAGIC_BOUNTY_TELEPORT_SPELL_4 = 12065;
 			public static final int SKILL_FEATURE_MAGIC_ARCEUUS_90_TELEPORT_APE = 12066;
 			public static final int SKILL_FEATURE_MAGIC_ARCEUUS_16_REANIMATE_MASTER = 12067;
 			public static final int SKILL_FEATURE_MAGIC_ARCEUUS_92_SINISTER_OFFERING = 12068;
@@ -22691,11 +21378,62 @@ public final class DBTableID
 			public static final int SKILL_FEATURE_MAGIC_LUNAR_MINIGAME_TELEPORT = 13295;
 			public static final int SKILL_FEATURE_MAGIC_ARCEUUS_MINIGAME_TELEPORT = 13296;
 			public static final int SKILL_FEATURE_SAILING_FACILITY_BALLISTIC_ATTRACTOR = 13297;
+			public static final int SKILL_FEATURE_CRAFTING_OTHER_GEM_POUCH = 16219;
+			public static final int SKILL_FEATURE_CRAFTING_OTHER_GEM_SATCHEL = 16220;
+			public static final int SKILL_FEATURE_CRAFTING_OTHER_GEM_TOTE = 16221;
+			public static final int SKILL_FEATURE_CRAFTING_OTHER_GEM_SACK = 16222;
+			public static final int SKILL_FEATURE_MINING_RUBIUM_SPLINTERS = 16227;
+			public static final int SKILL_FEATURE_MINING_RUBIUM_GEODE = 16228;
+			public static final int SKILL_FEATURE_SAILING_FACILITY_BOSUNS_WORKBENCH = 16229;
+			public static final int SKILL_FEATURE_SAILING_RECOLOUR_SAIL = 16230;
 			public static final int SKILL_FEATURE_AGILITY_LEAGUES_6_YAMA_STONE = 16260;
 			public static final int SKILL_FEATURE_MAGIC_STANDARD_LEAGUES_6_HOME_TELEPORT = 16261;
 			public static final int SKILL_FEATURE_MAGIC_ANCIENT_LEAGUES_6_HOME_TELEPORT = 16262;
 			public static final int SKILL_FEATURE_MAGIC_LUNAR_LEAGUES_6_HOME_TELEPORT = 16263;
 			public static final int SKILL_FEATURE_MAGIC_ARCEUUS_LEAGUES_6_HOME_TELEPORT = 16264;
+			public static final int SKILL_FEATURE_FARMING_SULPHUROUS_FERTILISER = 16323;
+			public static final int SKILL_FEATURE_MAGIC_BOUNTY_TELEPORT_SPELL = 16386;
+			public static final int SKILL_FEATURE_AGILITY_VAMPYRIUM_CLIMBING = 16894;
+			public static final int SKILL_FEATURE_AGILITY_VAMPYRIUM_CRAWL = 16895;
+			public static final int SKILL_FEATURE_AGILITY_VAMPYRIUM_PILLAR_JUMPS = 16896;
+			public static final int SKILL_FEATURE_AGILITY_VAMPYRIUM_SLIDES = 16897;
+			public static final int SKILL_FEATURE_FISHING_LEECHFIN = 16899;
+			public static final int SKILL_FEATURE_HITPOINTS_NECKLACEOFRUPTURE = 16900;
+			public static final int SKILL_FEATURE_HUNTER_STYMPHIKE = 16901;
+			public static final int SKILL_FEATURE_HUNTER_LETVEK = 16902;
+			public static final int SKILL_FEATURE_SLAYER_VENATOR = 16903;
+			public static final int SKILL_FEATURE_STRENGTH_CRIMSON_KISTEN = 16904;
+			public static final int SKILL_FEATURE_WOODCUTTING_BLOODWOOD_LOGS = 16905;
+			public static final int SKILL_FEATURE_CONSTRUCTION_COS_ROOM_TREASURE_CHEST_MAHOGANY = 16950;
+			public static final int SKILL_FEATURE_FISHING_YELLOWFINSHOAL = 16955;
+			public static final int SKILL_FEATURE_FISHING_HALIBUTSHOAL = 16956;
+			public static final int SKILL_FEATURE_FISHING_BLUEFINSHOAL = 16957;
+			public static final int SKILL_FEATURE_FISHING_MARLINSHOAL = 16958;
+			public static final int SKILL_FEATURE_HITPOINTS_GIANT_KRILL_COOKED = 16973;
+			public static final int SKILL_FEATURE_HITPOINTS_HADDOCK_COOKED = 16974;
+			public static final int SKILL_FEATURE_HITPOINTS_YELLOWFIN_COOKED = 16975;
+			public static final int SKILL_FEATURE_HITPOINTS_HALIBUT_COOKED = 16976;
+			public static final int SKILL_FEATURE_HITPOINTS_BLUEFIN_COOKED = 16977;
+			public static final int SKILL_FEATURE_HITPOINTS_MARLIN_COOKED = 16978;
+			public static final int SKILL_FEATURE_RUNECRAFT_POUCH_COLOSSAL_LEVEL_50 = 16987;
+			public static final int SKILL_FEATURE_RUNECRAFT_POUCH_COLOSSAL_LEVEL_75 = 16988;
+			public static final int SKILL_FEATURE_RUNECRAFT_POUCH_COLOSSAL_LEVEL_85 = 16989;
+			public static final int SKILL_FEATURE_ATTACK_OBLIGATOR = 17163;
+			public static final int SKILL_FEATURE_DEFENCE_RONDACHE = 17164;
+			public static final int SKILL_FEATURE_FLETCHING_ASCENSION_BOLTS = 17165;
+			public static final int SKILL_FEATURE_MAGIC_ZORYAS_TOME = 17166;
+			public static final int SKILL_FEATURE_MINING_ASCENSION_SHARDS = 17167;
+			public static final int SKILL_FEATURE_PRAYER_ZEAL = 17168;
+			public static final int SKILL_FEATURE_RANGED_XBOWS_ASCENSION_CROSSBOWS = 17169;
+			public static final int SKILL_FEATURE_FLETCHING_BAW_WASP_DART = 17322;
+			public static final int SKILL_FEATURE_FLETCHING_BAW_KILLER_WASP_DART = 17323;
+			public static final int SKILL_FEATURE_HUNTER_BAW_HONEY_BUZZARD = 17324;
+			public static final int SKILL_FEATURE_HUNTER_BAW_BLACK_HONEY_BUZZARD = 17325;
+			public static final int SKILL_FEATURE_HUNTER_BAW_WASPS = 17326;
+			public static final int SKILL_FEATURE_HUNTER_BAW_KILLER_WASPS = 17327;
+			public static final int SKILL_FEATURE_AGILITY_PRISONOFRAEUNCOURSE = 17329;
+			public static final int SKILL_FEATURE_SAILING_MOORING_GRAVEYARD = 17330;
+			public static final int SKILL_FEATURE_THIEVING_POR_CHEST = 17331;
 		}
 	}
 
@@ -22746,22 +21484,6 @@ public final class DBTableID
 			public static final int MINIGAME_TITHE_FARM = 13290;
 			public static final int MINIGAME_TROUBLE_BREWING = 13291;
 			public static final int MINIGAME_TZHAAR_FIGHT_PIT = 13292;
-		}
-	}
-
-	public static final class SailingGunPorts
-	{
-		public static final int ID = 215;
-
-		public static final class Row
-		{
-			public static final int SAILING_GUN_PORT_WOODEN = 13298;
-			public static final int SAILING_GUN_PORT_OAK = 13299;
-			public static final int SAILING_GUN_PORT_TEAK = 13300;
-			public static final int SAILING_GUN_PORT_MAHOGANY = 13301;
-			public static final int SAILING_GUN_PORT_CAMPHOR = 13302;
-			public static final int SAILING_GUN_PORT_IRONWOOD = 13303;
-			public static final int SAILING_GUN_PORT_ROSEWOOD = 13304;
 		}
 	}
 
@@ -22946,76 +21668,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class TalentDebug
-	{
-		public static final int ID = 217;
-
-		public static final class Row
-		{
-			public static final int TALENT_BUILD_FIRE_10 = 15536;
-			public static final int TALENT_BUILD_FIRE_20 = 15537;
-			public static final int TALENT_BUILD_FIRE_30 = 15538;
-			public static final int TALENT_BUILD_AIR_10 = 15539;
-			public static final int TALENT_BUILD_AIR_20 = 15540;
-			public static final int TALENT_BUILD_AIR_30 = 15541;
-			public static final int TALENT_BUILD_EARTH_10 = 15542;
-			public static final int TALENT_BUILD_EARTH_20 = 15543;
-			public static final int TALENT_BUILD_EARTH_30 = 15544;
-			public static final int TALENT_BUILD_WATER_10 = 15545;
-			public static final int TALENT_BUILD_WATER_20 = 15546;
-			public static final int TALENT_BUILD_WATER_30 = 15547;
-			public static final int TALENT_BUILD_STEAM_20 = 15548;
-			public static final int TALENT_BUILD_STEAM_30 = 15549;
-			public static final int TALENT_BUILD_STEAM_35 = 15550;
-			public static final int TALENT_BUILD_SMOKE_20 = 15551;
-			public static final int TALENT_BUILD_SMOKE_30 = 15552;
-			public static final int TALENT_BUILD_SMOKE_35 = 15553;
-			public static final int TALENT_BUILD_TRIDENTS_10 = 15554;
-			public static final int TALENT_BUILD_TRIDENTS_20 = 15555;
-			public static final int TALENT_BUILD_TRIDENTS_30 = 15556;
-			public static final int TALENT_BUILD_TRIDENTS_35 = 15557;
-			public static final int TALENT_BUILD_HALBERD_10 = 15558;
-			public static final int TALENT_BUILD_HALBERD_20 = 15559;
-			public static final int TALENT_BUILD_HALBERD_ECHOES_30 = 15560;
-			public static final int TALENT_BUILD_HALBERD_ECHOES_35 = 15561;
-			public static final int TALENT_BUILD_HALBERD_ECHOES_40 = 15562;
-			public static final int TALENT_BUILD_MELEE_RANGE_10 = 15563;
-			public static final int TALENT_BUILD_MELEE_RANGE_20 = 15564;
-			public static final int TALENT_BUILD_MELEE_RANGE_30 = 15565;
-			public static final int TALENT_BUILD_MELEE_RANGE_35 = 15566;
-			public static final int TALENT_BUILD_MELEE_RANGE_40 = 15567;
-			public static final int TALENT_BUILD_LIGHT_10 = 15568;
-			public static final int TALENT_BUILD_LIGHT_20 = 15569;
-			public static final int TALENT_BUILD_LIGHT_30 = 15570;
-			public static final int TALENT_BUILD_LIGHT_35 = 15571;
-			public static final int TALENT_BUILD_RECOIL_10 = 15572;
-			public static final int TALENT_BUILD_RECOIL_20 = 15573;
-			public static final int TALENT_BUILD_RECOIL_30 = 15574;
-			public static final int TALENT_BUILD_RECOIL_35 = 15575;
-			public static final int TALENT_BUILD_RECOIL_40 = 15576;
-			public static final int LEAGUE_BUILD_KINGS_BARRAGE_HEALING_40 = 15577;
-			public static final int LEAGUE_BUILD_TBOW_SHADOW_A_40 = 15578;
-			public static final int LEAGUE_BUILD_TBOW_SHADOW_B_40 = 15579;
-			public static final int LEAGUE_BUILD_TBOW_SCYTHE_40 = 15580;
-			public static final int LEAGUE_BUILD_SHADOW_SCYTHE_40 = 15581;
-			public static final int TALENT_BUILD_BOWS_10 = 15582;
-			public static final int TALENT_BUILD_BOWS_20 = 15583;
-			public static final int TALENT_BUILD_BOWS_30 = 15584;
-			public static final int TALENT_BUILD_BOWS_35 = 15585;
-			public static final int TALENT_BUILD_CROSSBOWS_10 = 15586;
-			public static final int TALENT_BUILD_CROSSBOWS_20 = 15587;
-			public static final int TALENT_BUILD_CROSSBOWS_30 = 15588;
-			public static final int TALENT_BUILD_CROSSBOWS_35 = 15589;
-			public static final int TALENT_BUILD_BLOWPIPES_CAPSTONE_10 = 15590;
-			public static final int TALENT_BUILD_BLOWPIPES_10 = 15591;
-			public static final int TALENT_BUILD_BLOWPIPES_20 = 15592;
-			public static final int TALENT_BUILD_BLOWPIPES_30 = 15593;
-			public static final int TALENT_BUILD_BLOWPIPES_SPEC_35 = 15594;
-			public static final int TALENT_BUILD_BLOWPIPES_35 = 15595;
-			public static final int TALENT_BUILD_THROWN_SPEC_35 = 15596;
-		}
-	}
-
 	public static final class LeagueRelicTeleportItem
 	{
 		public static final int ID = 218;
@@ -23184,55 +21836,6 @@ public final class DBTableID
 		}
 	}
 
-	public static final class LeagueGuardianData
-	{
-		public static final int ID = 222;
-
-		public static final class Row
-		{
-			public static final int LEAGUE_MINION = 16157;
-			public static final int LEAGUE_TRAILBLAZER_GUARDIAN = 16162;
-			public static final int LEAGUE_ECHO_GUARDIAN = 16168;
-			public static final int LEAGUE_BINGO_GUARDIAN = 16174;
-		}
-	}
-
-	public static final class LeagueGuardianBodyData
-	{
-		public static final int ID = 223;
-
-		public static final class Row
-		{
-			public static final int LEAGUE_MINION_BODY_DATA = 16158;
-			public static final int LEAGUE_TRAILBLAZER_BODY_DATA = 16163;
-			public static final int LEAGUE_ECHO_BODY_DATA = 16169;
-			public static final int LEAGUE_BINGO_BODY_DATA = 16175;
-		}
-	}
-
-	public static final class LeagueGuardianAnimData
-	{
-		public static final int ID = 224;
-
-		public static final class Row
-		{
-			public static final int LEAGUE_MINION_MAGIC_ANIM_DATA = 16159;
-			public static final int LEAGUE_MINION_RANGED_ANIM_DATA = 16160;
-			public static final int LEAGUE_MINION_MELEE_ANIM_DATA = 16161;
-			public static final int LEAGUE_TRAILBLAZER_MAGIC_ANIM_DATA = 16164;
-			public static final int LEAGUE_TRAILBLAZER_RANGED_ANIM_DATA = 16165;
-			public static final int LEAGUE_TRAILBLAZER_MELEE_ANIM_DATA = 16166;
-			public static final int LEAGUE_TRAILBLAZER_STAB_ANIM_DATA = 16167;
-			public static final int LEAGUE_ECHO_MAGIC_ANIM_DATA = 16170;
-			public static final int LEAGUE_ECHO_RANGED_ANIM_DATA = 16171;
-			public static final int LEAGUE_ECHO_MELEE_ANIM_DATA = 16172;
-			public static final int LEAGUE_ECHO_STAB_ANIM_DATA = 16173;
-			public static final int LEAGUE_BINGO_MAGIC_ANIM_DATA = 16176;
-			public static final int LEAGUE_BINGO_RANGED_ANIM_DATA = 16177;
-			public static final int LEAGUE_BINGO_MELEE_ANIM_DATA = 16178;
-		}
-	}
-
 	public static final class Transmutation
 	{
 		public static final int ID = 225;
@@ -23359,6 +21962,515 @@ public final class DBTableID
 			public static final int LEAGUE_6_HOME_TELEPORT_OVERRIDE_ARCEUUS = 16279;
 			public static final int LEAGUE_6_OVERRIDE_LOW_ALCH = 16280;
 			public static final int LEAGUE_6_OVERRIDE_HIGH_ALCH = 16281;
+		}
+	}
+
+	public static final class SailingSidepanelWidgetObjbutton
+	{
+		public static final int ID = 229;
+
+		/**
+		 * string
+		 */
+		public static final int COL_DEFAULT_OPTEXT = 0;
+
+		/**
+		 * boolean
+		 */
+		public static final int COL_TOGGLE_ENABLED = 1;
+
+		/**
+		 * string
+		 */
+		public static final int COL_TOGGLE_OPTEXT = 2;
+
+		/**
+		 * namedobj
+		 */
+		public static final int COL_OBJECT = 3;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_AMOUNT = 4;
+
+		/**
+		 * (boolean, string)
+		 */
+		public static final int COL_OP2 = 5;
+
+		/**
+		 * (boolean, string)
+		 */
+		public static final int COL_OP3 = 6;
+
+		/**
+		 * (boolean, string)
+		 */
+		public static final int COL_OP4 = 7;
+
+		public static final class Row
+		{
+			public static final int SAILING_SIDEPANEL_FACILITY_OBJBUTTON_CANNONBALL = 16251;
+		}
+	}
+
+	public static final class SailingBoatSailPattern
+	{
+		public static final int ID = 230;
+
+		/**
+		 * string
+		 */
+		public static final int COL_NAME = 0;
+
+		/**
+		 * string
+		 */
+		public static final int COL_DESCRIPTION = 1;
+
+		/**
+		 * boolean
+		 */
+		public static final int COL_CUSTOMISATION_HIDE_DESC = 2;
+
+		/**
+		 * dbrow
+		 */
+		public static final int COL_CUSTOMISATION_LOC_VALUES = 3;
+
+		/**
+		 * loc
+		 */
+		public static final int COL_CUSTOMISATION_LOC_OVERRIDE = 4;
+
+		/**
+		 * model
+		 */
+		public static final int COL_HIDDEN_MODEL = 5;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_SAILING_REQUIREMENT = 6;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_CONSTRUCTION_REQUIREMENT = 7;
+
+		/**
+		 * boolean
+		 */
+		public static final int COL_CONSTRUCTION_COINS_ALTERNATIVE = 8;
+
+		/**
+		 * (stat, integer)
+		 */
+		public static final int COL_OTHER_STAT_REQUIREMENT = 9;
+
+		/**
+		 * dbrow
+		 */
+		public static final int COL_QUEST_REQUIREMENT = 10;
+
+		/**
+		 * (namedobj, integer)
+		 */
+		public static final int COL_MATERIAL = 11;
+
+		/**
+		 * (loc, coordgrid, integer, locshape, dbrow)
+		 */
+		public static final int COL_LOC = 12;
+
+		/**
+		 * dbrow
+		 */
+		public static final int COL_FACILITY_STATS = 13;
+
+		/**
+		 * dbrow
+		 */
+		public static final int COL_SIDEPANEL_LAYOUT_DATA = 14;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_FACILITY_CUSTOMISATION_ORDER = 15;
+
+		public static final class Row
+		{
+			public static final int SAILING_BOAT_LINEN_SAIL_RAFT = 16257;
+			public static final int SAILING_BOAT_CANVAS_SAIL_RAFT = 16258;
+			public static final int SAILING_BOAT_COTTON_SAIL_RAFT = 16259;
+			public static final int SAILING_BOAT_BLACK_SAIL_RAFT = 16282;
+			public static final int SAILING_BOAT_YELLOW_SAIL_RAFT = 16283;
+			public static final int SAILING_BOAT_PURPLE_SAIL_RAFT = 16284;
+			public static final int SAILING_BOAT_GREEN_SAIL_RAFT = 16285;
+			public static final int SAILING_BOAT_BLUE_SAIL_RAFT = 16286;
+			public static final int SAILING_BOAT_PINK_SAIL_RAFT = 16287;
+			public static final int SAILING_BOAT_RED_SAIL_RAFT = 16288;
+			public static final int SAILING_BOAT_LINEN_SAIL_2X5 = 16289;
+			public static final int SAILING_BOAT_CANVAS_SAIL_2X5 = 16290;
+			public static final int SAILING_BOAT_COTTON_SAIL_2X5 = 16291;
+			public static final int SAILING_BOAT_BLACK_SAIL_2X5 = 16292;
+			public static final int SAILING_BOAT_YELLOW_SAIL_2X5 = 16293;
+			public static final int SAILING_BOAT_PURPLE_SAIL_2X5 = 16294;
+			public static final int SAILING_BOAT_GREEN_SAIL_2X5 = 16295;
+			public static final int SAILING_BOAT_BLUE_SAIL_2X5 = 16296;
+			public static final int SAILING_BOAT_PINK_SAIL_2X5 = 16297;
+			public static final int SAILING_BOAT_RED_SAIL_2X5 = 16298;
+			public static final int SAILING_BOAT_LINEN_SAIL_LARGE = 16299;
+			public static final int SAILING_BOAT_CANVAS_SAIL_LARGE = 16300;
+			public static final int SAILING_BOAT_COTTON_SAIL_LARGE = 16301;
+			public static final int SAILING_BOAT_BLACK_SAIL_LARGE = 16302;
+			public static final int SAILING_BOAT_YELLOW_SAIL_LARGE = 16303;
+			public static final int SAILING_BOAT_PURPLE_SAIL_LARGE = 16304;
+			public static final int SAILING_BOAT_GREEN_SAIL_LARGE = 16305;
+			public static final int SAILING_BOAT_BLUE_SAIL_LARGE = 16306;
+			public static final int SAILING_BOAT_PINK_SAIL_LARGE = 16307;
+			public static final int SAILING_BOAT_RED_SAIL_LARGE = 16308;
+			public static final int SAILING_BOAT_SAIL_INTRO = 16309;
+			public static final int SAILING_BOAT_FREMENNIK_SAIL_RAFT = 17350;
+			public static final int SAILING_BOAT_GHOSTLY_SAIL_RAFT = 17351;
+			public static final int SAILING_BOAT_FREMENNIK_SAIL_2X5 = 17352;
+			public static final int SAILING_BOAT_GHOSTLY_SAIL_2X5 = 17353;
+			public static final int SAILING_BOAT_FREMENNIK_SAIL_LARGE = 17354;
+			public static final int SAILING_BOAT_GHOSTLY_SAIL_LARGE = 17355;
+			public static final int SAILING_BOAT_SAIL_GRAVEYARD = 17358;
+		}
+	}
+
+	public static final class CastleDrakanRoom
+	{
+		public static final int ID = 246;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_ID = 0;
+
+		/**
+		 * (integer, graphic, integer, integer)
+		 */
+		public static final int COL_MAP_DETAILS = 5;
+
+		public static final class Row
+		{
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL = 16694;
+			public static final int CASTLE_DRAKAN_DINING_ROOM = 16695;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM = 16696;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_STUDY = 16697;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_HALLWAY = 16698;
+			public static final int CASTLE_DRAKAN_TOWER_STOREROOM = 16699;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_PARLOUR = 16700;
+			public static final int CASTLE_DRAKAN_DINING_ROOM_HALLWAY = 16701;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_STOREROOM = 16702;
+			public static final int CASTLE_DRAKAN_LARDER = 16703;
+			public static final int CASTLE_DRAKAN_KITCHEN = 16704;
+			public static final int CASTLE_DRAKAN_GALLERY_HALLWAY = 16705;
+			public static final int CASTLE_DRAKAN_GALLERY = 16706;
+			public static final int CASTLE_DRAKAN_CHAPEL_LIBRARY = 16707;
+			public static final int CASTLE_DRAKAN_WEST_CHAPEL_HALLWAY = 16708;
+			public static final int CASTLE_DRAKAN_CHAPEL = 16709;
+			public static final int CASTLE_DRAKAN_NORTH_CHAPEL_HALLWAY = 16710;
+			public static final int CASTLE_DRAKAN_SOUTH_GUEST_CHAMBER_HALLWAY = 16711;
+			public static final int CASTLE_DRAKAN_LARGE_GUEST_CHAMBER = 16712;
+			public static final int CASTLE_DRAKAN_SMALL_GUEST_CHAMBER_1 = 16713;
+			public static final int CASTLE_DRAKAN_GUEST_CHAMBER_STOREROOM = 16714;
+			public static final int CASTLE_DRAKAN_EAST_GUEST_CHAMBER_HALLWAY = 16715;
+			public static final int CASTLE_DRAKAN_VANESCULAS_STUDY = 16716;
+			public static final int CASTLE_DRAKAN_VANESCULAS_CHAMBER = 16717;
+			public static final int CASTLE_DRAKAN_SERVANTS_STOREROOM = 16718;
+			public static final int CASTLE_DRAKAN_RANIS_PARLOUR = 16719;
+			public static final int CASTLE_DRAKAN_SMALL_GUEST_CHAMBER_2 = 16720;
+			public static final int CASTLE_DRAKAN_SERVANTS_HALLWAY = 16721;
+			public static final int CASTLE_DRAKAN_LIBRARY = 16722;
+			public static final int CASTLE_DRAKAN_SERVANTS_QUARTERS = 16723;
+			public static final int CASTLE_DRAKAN_UPPER_DINING_ROOM_HALLWAY = 16724;
+			public static final int CASTLE_DRAKAN_DRAYNORS_CHAMBER = 16725;
+			public static final int CASTLE_DRAKAN_INNER_LIBRARY_HALLWAY = 16726;
+			public static final int CASTLE_DRAKAN_OUTER_LIBRARY_HALLWAY = 16727;
+			public static final int CASTLE_DRAKAN_VANESCULAS_HALLWAY = 16728;
+			public static final int CASTLE_DRAKAN_RANIS_HALLWAY = 16729;
+			public static final int CASTLE_DRAKAN_RANIS_CHAMBER = 16730;
+			public static final int CASTLE_DRAKAN_UPPER_GALLERY = 16731;
+			public static final int CASTLE_DRAKAN_LOWERNIELS_STUDY = 16732;
+			public static final int CASTLE_DRAKAN_LOWERNIELS_CHAMBER = 16733;
+			public static final int CASTLE_DRAKAN_LAB_STOREROOM = 16734;
+			public static final int CASTLE_DRAKAN_LOWERNIELS_LAB = 16735;
+			public static final int CASTLE_DRAKAN_LAB_SAMPLE_ROOM = 16736;
+			public static final int CASTLE_DRAKAN_LOWERNIELS_LIBRARY = 16737;
+			public static final int CASTLE_DRAKAN_LAB_HALLWAY = 16738;
+			public static final int CASTLE_DRAKAN_UPPER_STOREROOM = 16739;
+			public static final int CASTLE_DRAKAN_ROOF_ACCESS = 16740;
+			public static final int CASTLE_DRAKAN_DUNGEON_HALLWAY = 16741;
+			public static final int CASTLE_DRAKAN_ARMOURY = 16742;
+			public static final int CASTLE_DRAKAN_DUNGEON_STOREROOM = 16743;
+			public static final int CASTLE_DRAKAN_PRISON = 16744;
+		}
+	}
+
+	public static final class CastleDrakanDoor
+	{
+		public static final int ID = 247;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_ID = 0;
+
+		/**
+		 * (integer, integer, integer, integer, integer)
+		 */
+		public static final int COL_MAP_DETAILS = 9;
+
+		/**
+		 * dbrow
+		 */
+		public static final int COL_UNLOCK_SIDE = 10;
+
+		/**
+		 * namedobj
+		 */
+		public static final int COL_KEY = 11;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_EMBLEM = 12;
+
+		public static final class Row
+		{
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL_TO_DINING_ROOM = 16745;
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL_TO_DINING_ROOM_HALLWAY = 16746;
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL_TO_GALLERY_HALLWAY_1 = 16747;
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL_TO_GALLERY_HALLWAY_2 = 16748;
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL_TO_DINING_ROOM_2 = 16749;
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL_TO_UPPER_DINING_ROOM_HALLWAY = 16750;
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL_TO_OUTER_LIBRARY_HALLWAY_1 = 16751;
+			public static final int CASTLE_DRAKAN_ENTRANCE_HALL_TO_OUTER_LIBRARY_HALLWAY_2 = 16752;
+			public static final int CASTLE_DRAKAN_DINING_ROOM_TO_THRONE_ROOM_1 = 16753;
+			public static final int CASTLE_DRAKAN_DINING_ROOM_TO_THRONE_ROOM_2 = 16754;
+			public static final int CASTLE_DRAKAN_DINING_ROOM_TO_DINING_ROOM_HALLWAY = 16755;
+			public static final int CASTLE_DRAKAN_DINING_ROOM_TO_UPPER_DINING_ROOM_HALLWAY = 16756;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_TO_THRONE_ROOM_PARLOUR = 16757;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_TO_THRONE_ROOM_STUDY = 16758;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_TO_LARGE_GUEST_CHAMBER = 16759;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_TO_SOUTH_GUEST_CHAMBER_HALLWAY = 16760;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_STUDY_TO_THRONE_ROOM_STOREROOM = 16761;
+			public static final int CASTLE_DRAKAN_THRONE_ROOM_STOREROOM_TO_THRONE_ROOM_HALLWAY = 16762;
+			public static final int CASTLE_DRAKAN_DINING_ROOM_HALLWAY_TO_TOWER_STOREROOM = 16763;
+			public static final int CASTLE_DRAKAN_DINING_ROOM_HALLWAY_TO_KITCHEN = 16764;
+			public static final int CASTLE_DRAKAN_KITCHEN_TO_LARDER = 16765;
+			public static final int CASTLE_DRAKAN_KITCHEN_TO_GALLERY_HALLWAY = 16766;
+			public static final int CASTLE_DRAKAN_GALLERY_HALLWAY_TO_GALLERY = 16767;
+			public static final int CASTLE_DRAKAN_GALLERY_TO_WEST_CHAPEL_HALLWAY = 16768;
+			public static final int CASTLE_DRAKAN_WEST_CHAPEL_HALLWAY_TO_NORTH_CHAPEL_HALLWAY = 16769;
+			public static final int CASTLE_DRAKAN_WEST_CHAPEL_HALLWAY_TO_CHAPEL = 16770;
+			public static final int CASTLE_DRAKAN_CHAPEL_TO_CHAPEL_LIBRARY = 16771;
+			public static final int CASTLE_DRAKAN_SOUTH_GUEST_CHAMBER_HALLWAY_TO_SMALL_GUEST_CHAMBER_1 = 16772;
+			public static final int CASTLE_DRAKAN_SOUTH_GUEST_CHAMBER_HALLWAY_TO_GUEST_CHAMBER_STOREROOM = 16773;
+			public static final int CASTLE_DRAKAN_SOUTH_GUEST_CHAMBER_HALLWAY_TO_EAST_GUEST_CHAMBER_HALLWAY = 16774;
+			public static final int CASTLE_DRAKAN_UPPER_DINING_ROOM_HALLWAY_TO_SERVANTS_HALLWAY = 16775;
+			public static final int CASTLE_DRAKAN_SERVANTS_HALLWAY_TO_SERVANTS_STOREROOM = 16776;
+			public static final int CASTLE_DRAKAN_SERVANTS_HALLWAY_TO_SERVANTS_QUARTERS = 16777;
+			public static final int CASTLE_DRAKAN_OUTER_LIBRARY_HALLWAY_TO_INNER_LIBRARY_HALLWAY = 16778;
+			public static final int CASTLE_DRAKAN_OUTER_LIBRARY_HALLWAY_TO_SMALL_GUEST_CHAMBER_2 = 16779;
+			public static final int CASTLE_DRAKAN_OUTER_LIBRARY_HALLWAY_TO_VANESCULAS_HALLWAY = 16780;
+			public static final int CASTLE_DRAKAN_INNER_LIBRARY_HALLWAY_TO_LIBRARY = 16781;
+			public static final int CASTLE_DRAKAN_INNER_LIBRARY_HALLWAY_TO_DRAYNORS_CHAMBER = 16782;
+			public static final int CASTLE_DRAKAN_VANESCULAS_HALLWAY_TO_VANESCULAS_STUDY = 16783;
+			public static final int CASTLE_DRAKAN_VANESCULAS_HALLWAY_TO_RANIS_HALLWAY = 16784;
+			public static final int CASTLE_DRAKAN_VANESCULAS_STUDY_TO_VANESCULAS_CHAMBER = 16785;
+			public static final int CASTLE_DRAKAN_RANIS_HALLWAY_TO_RANIS_PARLOUR = 16786;
+			public static final int CASTLE_DRAKAN_RANIS_HALLWAY_TO_RANIS_CHAMBER = 16787;
+			public static final int CASTLE_DRAKAN_UPPER_GALLERY_TO_UPPER_STOREROOM = 16788;
+			public static final int CASTLE_DRAKAN_UPPER_GALLERY_TO_ROOF_ACCESS = 16789;
+			public static final int CASTLE_DRAKAN_UPPER_GALLERY_TO_LOWERNIELS_STUDY = 16790;
+			public static final int CASTLE_DRAKAN_UPPER_GALLERY_TO_LAB_HALLWAY = 16791;
+			public static final int CASTLE_DRAKAN_LOWERNIELS_STUDY_TO_LOWERNIELS_LIBRARY = 16792;
+			public static final int CASTLE_DRAKAN_LOWERNIELS_STUDY_TO_LOWERNIELS_CHAMBER = 16793;
+			public static final int CASTLE_DRAKAN_LAB_HALLWAY_TO_LAB_STOREROOM = 16794;
+			public static final int CASTLE_DRAKAN_LAB_HALLWAY_TO_LOWERNIELS_LAB = 16795;
+			public static final int CASTLE_DRAKAN_LOWERNIELS_LAB_TO_LAB_SAMPLE_ROOM = 16796;
+			public static final int CASTLE_DRAKAN_DUNGEON_HALLWAY_TO_ARMOURY_1 = 16797;
+			public static final int CASTLE_DRAKAN_DUNGEON_HALLWAY_TO_ARMOURY_2 = 16798;
+			public static final int CASTLE_DRAKAN_DUNGEON_HALLWAY_TO_PRISON_1 = 16799;
+			public static final int CASTLE_DRAKAN_DUNGEON_HALLWAY_TO_PRISON_2 = 16800;
+			public static final int CASTLE_DRAKAN_DUNGEON_HALLWAY_TO_DUNGEON_STOREROOM = 16801;
+			public static final int CASTLE_DRAKAN_VANESCULAS_CHAMBER_TO_RANIS_CHAMBER = 16802;
+			public static final int CASTLE_DRAKAN_LIBRARY_TO_DRAYNORS_CHAMBER = 16803;
+		}
+	}
+
+	public static final class SotfaForestEncounter
+	{
+		public static final int ID = 252;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_ID = 0;
+
+		public static final class Row
+		{
+			public static final int SOTFA_FOREST_INITIAL = 16862;
+			public static final int SOTFA_FOREST_FERAL_VYRES = 16863;
+			public static final int SOTFA_FOREST_DENSE_FOREST = 16864;
+			public static final int SOTFA_FOREST_MAXILLA_BEASTS = 16865;
+			public static final int SOTFA_FOREST_CAVE_INTERLUDE = 16866;
+			public static final int SOTFA_FOREST_NYLOCAS = 16867;
+			public static final int SOTFA_FOREST_ROPE_SWING = 16868;
+			public static final int SOTFA_FOREST_RESPAWN = 16869;
+			public static final int SOTFA_FOREST_ESCAPE = 16870;
+		}
+	}
+
+	public static final class TfaStatsCategory
+	{
+		public static final int ID = 264;
+
+		/**
+		 * string
+		 */
+		public static final int COL_TITLE = 0;
+
+		/**
+		 * string
+		 */
+		public static final int COL_SHORT_TITLE = 1;
+
+		/**
+		 * graphic
+		 */
+		public static final int COL_SPRITE_25X25 = 2;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_ASSOCIATED_ROOM = 3;
+
+		/**
+		 * dbrow
+		 */
+		public static final int COL_ROWS = 4;
+
+		public static final class Row
+		{
+			public static final int TFA_STATS_CATEGORY_OVERALL = 17133;
+			public static final int TFA_STATS_CATEGORY_GUARDIAN = 17134;
+			public static final int TFA_STATS_CATEGORY_BORK = 17135;
+			public static final int TFA_STATS_CATEGORY_DAGONHAI = 17136;
+			public static final int TFA_STATS_CATEGORY_EZEKIEL = 17137;
+			public static final int TFA_STATS_CATEGORY_MOIA = 17138;
+			public static final int TFA_STATS_CATEGORY_OCELLUS = 17139;
+			public static final int TFA_STATS_CATEGORY_JELLY = 17140;
+			public static final int TFA_STATS_CATEGORY_XARTH = 17141;
+		}
+	}
+
+	public static final class TfaStatsRow
+	{
+		public static final int ID = 265;
+
+		/**
+		 * string
+		 */
+		public static final int COL_TITLE = 0;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_GLOBAL_MAX = 1;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_PERSONAL_MAX = 2;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_CURRENT_MAX = 3;
+
+		/**
+		 * boolean
+		 */
+		public static final int COL_IS_TIME = 4;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_UNRECORDED_THRESHOLD = 5;
+
+		/**
+		 * boolean
+		 */
+		public static final int COL_ROW_PER_PARTY_SIZE = 7;
+
+		public static final class Row
+		{
+			public static final int TFA_STATS_ROW_ATTEMPTS = 17142;
+			public static final int TFA_STATS_ROW_COMPLETIONS = 17143;
+			public static final int TFA_STATS_ROW_COMPLETIONS_PRACTICE = 17144;
+			public static final int TFA_STATS_ROW_DEATHS = 17145;
+			public static final int TFA_STATS_ROW_WIPES = 17146;
+			public static final int TFA_STATS_ROW_FAILURES = 17147;
+			public static final int TFA_STATS_ROW_TIME = 17148;
+		}
+	}
+
+	public static final class AlternatePrayers
+	{
+		public static final int ID = 270;
+
+		/**
+		 * obj
+		 */
+		public static final int COL_DEFAULT = 0;
+
+		/**
+		 * obj
+		 */
+		public static final int COL_PRAYER = 1;
+
+		public static final class Row
+		{
+			public static final int ALTERNATE_PRAYER_PIETY = 17172;
+			public static final int ALTERNATE_PRAYER_EAGLEEYE = 17173;
+			public static final int ALTERNATE_PRAYER_MYSTICMIGHT = 17174;
+		}
+	}
+
+	public static final class UiHighlightingFxSinglePulse
+	{
+		public static final int ID = 271;
+
+		/**
+		 * (integer, integer)
+		 */
+		public static final int COL_TRANSPARENCY_RANGE = 0;
+
+		/**
+		 * boolean
+		 */
+		public static final int COL_USE_GLOBAL_TIME = 1;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_START_DURATION = 2;
+
+		/**
+		 * integer
+		 */
+		public static final int COL_END_DURATION = 3;
+
+		public static final class Row
+		{
+			public static final int UI_HIGHLIGHTING_FX_PULSE_PING_TFA = 17177;
 		}
 	}
 /* This file is automatically generated. Do not edit. */

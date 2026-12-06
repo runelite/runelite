@@ -79,8 +79,6 @@ import org.mockito.junit.MockitoJUnitRunner;
 @RunWith(MockitoJUnitRunner.class)
 public class SlayerPluginTest
 {
-	private static final String SUPERIOR_MESSAGE = "A superior foe has appeared...";
-
 	@Mock
 	@Bind
 	Client client;
@@ -179,24 +177,24 @@ public class SlayerPluginTest
 	@Test
 	public void testSuperiorNotification()
 	{
-		ChatMessage chatMessageEvent = new ChatMessage(null, GAMEMESSAGE, "Superior", SUPERIOR_MESSAGE, null, 0);
+		ChatMessage chatMessageEvent = new ChatMessage(null, GAMEMESSAGE, "Superior", "@mes_hl_red@A superior foe has appeared...</col>", null, 0);
 
 		when(slayerConfig.showSuperiorNotification()).thenReturn(Notification.ON);
 		slayerPlugin.onChatMessage(chatMessageEvent);
-		verify(notifier).notify(Notification.ON, SUPERIOR_MESSAGE);
+		verify(notifier).notify(Notification.ON, "A superior foe has appeared...");
 	}
 
 	@Test
 	public void testTaskLookup() throws IOException
 	{
-		net.runelite.http.api.chat.Task task = new net.runelite.http.api.chat.Task();
-		task.setTask("Abyssal demons");
-		task.setLocation("The Abyss");
-		task.setAmount(42);
-		task.setInitialAmount(42);
+		SlayerPlugin.TaskData task = new SlayerPlugin.TaskData();
+		task.task = "Abyssal demons";
+		task.location = "The Abyss";
+		task.amount = 42;
+		task.initialAmount = 42;
 
 		when(slayerConfig.taskCommand()).thenReturn(true);
-		when(chatClient.getTask(anyString())).thenReturn(task);
+		when(chatClient.get(anyString(), eq("task"), eq(SlayerPlugin.TaskData.class))).thenReturn(task);
 
 		MessageNode messageNode = mock(MessageNode.class);
 		ChatMessage setMessage = new ChatMessage();
@@ -212,14 +210,14 @@ public class SlayerPluginTest
 	@Test
 	public void testTaskLookupInvalid() throws IOException
 	{
-		net.runelite.http.api.chat.Task task = new net.runelite.http.api.chat.Task();
-		task.setTask("task<");
-		task.setLocation("loc");
-		task.setAmount(42);
-		task.setInitialAmount(42);
+		SlayerPlugin.TaskData task = new SlayerPlugin.TaskData();
+		task.task = "task<";
+		task.location = "loc";
+		task.amount = 42;
+		task.initialAmount = 42;
 
 		when(slayerConfig.taskCommand()).thenReturn(true);
-		when(chatClient.getTask(anyString())).thenReturn(task);
+		when(chatClient.get(anyString(), eq("task"), eq(SlayerPlugin.TaskData.class))).thenReturn(task);
 
 		MessageNode messageNode = mock(MessageNode.class);
 		ChatMessage chatMessage = new ChatMessage();
