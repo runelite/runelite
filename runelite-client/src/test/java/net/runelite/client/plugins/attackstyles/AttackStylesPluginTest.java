@@ -33,6 +33,7 @@ import net.runelite.api.Client;
 import net.runelite.api.EnumComposition;
 import net.runelite.api.EnumID;
 import net.runelite.api.ParamID;
+import net.runelite.api.Player;
 import net.runelite.api.Skill;
 import net.runelite.api.StructComposition;
 import net.runelite.api.events.GameTick;
@@ -58,6 +59,7 @@ import org.mockito.Mock;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.MockitoJUnitRunner;
@@ -239,6 +241,48 @@ public class AttackStylesPluginTest
 			InterfaceID.CombatInterface._0));
 		assertFalse(attackPlugin.getHiddenWidgets().get(4,
 			InterfaceID.CombatInterface._2));
+	}
+
+	/*
+	 * Verify that an excluded username gets no attack style warnings and keeps its combat options.
+	 */
+	@Test
+	public void testExcludedUsername()
+	{
+		final Player player = mock(Player.class);
+		when(player.getName()).thenReturn("Warned Account");
+		when(client.getLocalPlayer()).thenReturn(player);
+		when(attackConfig.excludedUsernames()).thenReturn("Someone Else, warned_account");
+
+		ConfigChanged warnForAttackEvent = new ConfigChanged();
+		warnForAttackEvent.setGroup("attackIndicator");
+		warnForAttackEvent.setKey("warnForAttack");
+		warnForAttackEvent.setNewValue("true");
+		attackPlugin.onConfigChanged(warnForAttackEvent);
+
+		// Setup attack in style that gives attack xp
+		when(client.getVarbitValue(VarbitID.COMBAT_WEAPON_CATEGORY)).thenReturn(4);
+		when(client.getVarpValue(VarPlayerID.COM_MODE)).thenReturn(AttackStyle.ACCURATE.ordinal());
+		VarbitChanged varbitChanged = new VarbitChanged();
+		varbitChanged.setVarpId(VarPlayerID.COM_MODE);
+		attackPlugin.onVarbitChanged(varbitChanged);
+
+		// Verify the skill is warned, but the excluded player is not
+		assertTrue(attackPlugin.getWarnedSkills().contains(Skill.ATTACK));
+		assertFalse(attackPlugin.isWarnedSkillSelected());
+
+		attackPlugin.onGameTick(new GameTick());
+		verify(notifier, never()).notify(any(Notification.class), any(String.class));
+
+		// Verify the warned style is not removed from the combat options
+		ConfigChanged hideWidgetEvent = new ConfigChanged();
+		hideWidgetEvent.setGroup("attackIndicator");
+		hideWidgetEvent.setKey("removeWarnedStyles");
+		hideWidgetEvent.setNewValue("true");
+		lenient().when(attackConfig.removeWarnedStyles()).thenReturn(true);
+		attackPlugin.onConfigChanged(hideWidgetEvent);
+
+		assertFalse(attackPlugin.getHiddenWidgets().get(4, InterfaceID.CombatInterface._0));
 	}
 
 	private boolean isAtkHidden()

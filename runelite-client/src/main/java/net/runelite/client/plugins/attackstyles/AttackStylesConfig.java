@@ -141,4 +141,15 @@ public interface AttackStylesConfig extends Config
 	{
 		return Notification.OFF;
 	}
+
+	@ConfigItem(
+		keyName = "excludedUsernames",
+		name = "Excluded usernames",
+		description = "Usernames, separated by commas, that are excluded from the attack style warnings and the removed combat options.",
+		position = 11
+	)
+	default String excludedUsernames()
+	{
+		return "";
+	}
 }

@@ -25,6 +25,7 @@
 package net.runelite.client.plugins.attackstyles;
 
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Strings;
 import com.google.common.collect.HashBasedTable;
 import com.google.common.collect.Table;
 import com.google.inject.Provides;
@@ -37,6 +38,7 @@ import net.runelite.api.Client;
 import net.runelite.api.EnumID;
 import net.runelite.api.GameState;
 import net.runelite.api.ParamID;
+import net.runelite.api.Player;
 import net.runelite.api.ScriptID;
 import net.runelite.api.Skill;
 import net.runelite.api.StructComposition;
@@ -64,6 +66,7 @@ import static net.runelite.client.plugins.attackstyles.AttackStyle.DEFENSIVE;
 import static net.runelite.client.plugins.attackstyles.AttackStyle.DEFENSIVE_CASTING;
 import static net.runelite.client.plugins.attackstyles.AttackStyle.OTHER;
 import net.runelite.client.ui.overlay.OverlayManager;
+import net.runelite.client.util.Text;
 
 @PluginDescriptor(
 	name = "Attack Styles",
@@ -379,8 +382,9 @@ public class AttackStylesPlugin extends Plugin
 	// update the 'warned skill selected' flag and also rebuild the hide widgets table
 	private void updateWarning()
 	{
+		final boolean excluded = isExcludedPlayer();
 		warnedSkillSelected = false;
-		if (attackStyle != null)
+		if (!excluded && attackStyle != null)
 		{
 			for (Skill skill : attackStyle.getSkills())
 			{
@@ -391,7 +395,34 @@ public class AttackStylesPlugin extends Plugin
 				}
 			}
 		}
-		updateWidgetsToHide(config.removeWarnedStyles());
+		updateWidgetsToHide(config.removeWarnedStyles() && !excluded);
+	}
+
+	/**
+	 * Whether the logged in player is excluded from the attack style warnings and the removed combat
+	 * options. The names are compared the way the client shows them.
+	 */
+	private boolean isExcludedPlayer()
+	{
+		final Player player = client.getLocalPlayer();
+		final String usernames = config.excludedUsernames();
+
+		if (player == null || Strings.isNullOrEmpty(usernames))
+		{
+			return false;
+		}
+
+		final String name = Text.toJagexName(Strings.nullToEmpty(player.getName()));
+
+		for (String username : Text.fromCSV(usernames))
+		{
+			if (Text.toJagexName(username).equalsIgnoreCase(name))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	private void updateWidgetsToHide(boolean enabled)
