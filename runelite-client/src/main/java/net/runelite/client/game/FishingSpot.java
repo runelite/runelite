@@ -120,7 +120,7 @@ public enum FishingSpot
 		NpcID._52_59_CRABS, NpcID._49_61_CRABS
 	),
 	COMMON_TENCH("Common tench, Bluegill, Greater siren, Mottled eel", "Greater siren", ItemID.AERIAL_FISHING_COMMON_TENCH,
-		NpcID.FISHING_SPOT_AERIAL
+		NpcID.FISHING_SPOT_AERIAL, NpcID.FISHING_SPOT_AERIAL_LARGE
 	),
 	CAMDOZAAL_TETRA("Guppy, Cavefish, Tetra, Catfish, Barronite shards, Barronite handle", "Tetra", ItemID.TETRA,
 		NpcID.CAMDOZAAL_FISHINGSPOT_1
