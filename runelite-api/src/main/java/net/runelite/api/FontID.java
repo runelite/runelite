@@ -24,34 +24,41 @@
  */
 package net.runelite.api;
 
+import net.runelite.api.gameval.SpriteID;
+
 /**
  * IDs of fonts in the cache
  */
 public final class FontID
 {
-	public static final int PLAIN_11 = 494;
-	public static final int PLAIN_12 = 495;
+	public static final int PLAIN_11 = SpriteID.P11_FULL;
+	public static final int PLAIN_12 = SpriteID.P12_FULL;
 
-	public static final int BOLD_12 = 496;
+	public static final int BOLD_12 = SpriteID.B12_FULL;
 
-	public static final int QUILL_8 = 497;
-	public static final int QUILL_MEDIUM = 645;
-	public static final int QUILL_CAPS_LARGE = 646;
+	public static final int QUILL_8 = SpriteID.Q8_FULL;
+	public static final int QUILL_MEDIUM = SpriteID.QUILL_OBLIQUE_LARGE;
+	public static final int QUILL_CAPS_LARGE = SpriteID.QUILL_CAPS_LARGE;
 
-	public static final int FAIRY_SMALL = 647;
-	public static final int FAIRY_LARGE = 648;
+	public static final int FAIRY_SMALL = SpriteID.LUNAR_ALPHABET;
+	public static final int FAIRY_LARGE = SpriteID.LUNAR_ALPHABET_LRG;
 
-	public static final int BARBARIAN = 764;
+	public static final int BARBARIAN = SpriteID.BARBASSAULT_FONT;
 
-	public static final int SUROK = 819;
+	public static final int SUROK = SpriteID.SUROK_FONT;
 
-	public static final int VERDANA_11 = 1442;
-	public static final int VERDANA_11_BOLD = 1443;
+	public static final int VERDANA_11 = SpriteID.VERDANA_11PT_REGULAR;
+	public static final int VERDANA_11_BOLD = SpriteID.VERDANA_11PT_BOLD;
 
-	public static final int TAHOMA_11 = 1444;
+	public static final int TAHOMA_11 = SpriteID.VERDANA_11PT_REGULAR_MULTILINE;
 
-	public static final int VERDANA_13 = 1445;
-	public static final int VERDANA_13_BOLD = 1446;
+	public static final int VERDANA_13 = SpriteID.VERDANA_13PT_REGULAR;
+	public static final int VERDANA_13_BOLD = SpriteID.VERDANA_13PT_BOLD;
 
-	public static final int VERDANA_15 = 1447;
+	public static final int VERDANA_15 = SpriteID.VERDANA_15PT_REGULAR;
+
+	public static final int P14_FULL = SpriteID.P14_FULL;
+	public static final int P24_FULL = SpriteID.P24_FULL;
+	public static final int B14_FULL = SpriteID.B14_FULL;
+	public static final int B24_FULL = SpriteID.B24_FULL;
 }
