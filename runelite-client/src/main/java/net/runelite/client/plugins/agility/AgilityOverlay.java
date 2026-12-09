@@ -30,9 +30,7 @@ import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Polygon;
 import java.awt.Shape;
-import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import javax.inject.Inject;
 import net.runelite.api.CameraFocusableEntity;
@@ -110,16 +108,12 @@ class AgilityOverlay extends Overlay
 					return;
 				}
 
-				// Prison of Ræun step stones are only highlighted if the multiloc under them is the safe variant
-				if (object.getId() == ObjectID.GRAVEYARD_POR_STEPPINGSTONE_CLICK)
+				// Prison of Ræun step stones are only highlighted if they are the safe variant
+				if (object.getId() >= ObjectID.GRAVEYARD_POR_STEPPINGSTONE_0_WEST && object.getId() <= ObjectID.GRAVEYARD_POR_STEPPINGSTONE_27_EAST)
 				{
-					Tile bridge = tile.getBridge();
-					if (Arrays.stream(bridge.getGameObjects())
-						.filter(Objects::nonNull)
-						.map(l -> client.getObjectDefinition(l.getId()))
-						.filter(o -> o.getImpostorIds() != null)
-						.map(ObjectComposition::getImpostor)
-						.noneMatch(o -> o.getId() == ObjectID.GRAVEYARD_POR_STEPPINGSTONE_SAFE))
+					ObjectComposition objconfig = client.getObjectDefinition(object.getId());
+					objconfig = objconfig.getImpostor();
+					if (objconfig.getId() == ObjectID.GRAVEYARD_POR_STEPPINGSTONE_DANGEROUS)
 					{
 						return;
 					}
