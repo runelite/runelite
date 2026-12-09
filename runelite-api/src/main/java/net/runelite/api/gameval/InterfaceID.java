@@ -14289,8 +14289,8 @@ public final class InterfaceID
 		public static final int DEFAULT_BUILD_MODE_ON = 0x0172_000b;
 		public static final int DEFAULT_BUILD_MODE_OFF = 0x0172_000c;
 		public static final int ROOT_TEXT13 = 0x0172_000d;
-		public static final int DOORS_CLOSED = 0x0172_000e;
-		public static final int ICON_DOORS_CLOSED = 0x0172_000f;
+		public static final int ICON_DOORS_CLOSED = 0x0172_000e;
+		public static final int DOORS_CLOSED = 0x0172_000f;
 		public static final int ICON_DOORS_OPEN = 0x0172_0010;
 		public static final int DOORS_OPEN = 0x0172_0011;
 		public static final int ICON_DOORS_NONE = 0x0172_0012;
@@ -20049,20 +20049,20 @@ public final class InterfaceID
 		public static final int FRAME = 0x022e_0003;
 		public static final int CONTENTS = 0x022e_0004;
 		public static final int INFO = 0x022e_0005;
-		public static final int HEADER = 0x022e_0006;
-		public static final int NAME = 0x022e_0007;
-		public static final int NAME_HIGHLIGHT = 0x022e_0008;
-		public static final int BOX_MIDDLE = 0x022e_0009;
-		public static final int BOX_LEFT = 0x022e_000a;
-		public static final int BOX_RIGHT = 0x022e_000b;
-		public static final int NAME_TEXT = 0x022e_000c;
-		public static final int STATUS = 0x022e_000d;
-		public static final int SUGGESTIONS = 0x022e_000e;
-		public static final int SUGGESTION1 = 0x022e_000f;
-		public static final int SUGGESTION2 = 0x022e_0010;
-		public static final int SUGGESTION3 = 0x022e_0011;
-		public static final int LOOK_UP_NAME = 0x022e_0012;
-		public static final int SET_NAME = 0x022e_0013;
+		public static final int NAME = 0x022e_0006;
+		public static final int NAME_HIGHLIGHT = 0x022e_0007;
+		public static final int BOX_MIDDLE = 0x022e_0008;
+		public static final int BOX_LEFT = 0x022e_0009;
+		public static final int BOX_RIGHT = 0x022e_000a;
+		public static final int NAME_TEXT = 0x022e_000b;
+		public static final int STATUS = 0x022e_000c;
+		public static final int SUGGESTIONS = 0x022e_000d;
+		public static final int SUGGESTION1 = 0x022e_000e;
+		public static final int SUGGESTION2 = 0x022e_000f;
+		public static final int SUGGESTION3 = 0x022e_0010;
+		public static final int LOOK_UP_NAME = 0x022e_0011;
+		public static final int SET_NAME = 0x022e_0012;
+		public static final int HEADER = 0x022e_0013;
 	}
 
 	public static final class PatternCards
