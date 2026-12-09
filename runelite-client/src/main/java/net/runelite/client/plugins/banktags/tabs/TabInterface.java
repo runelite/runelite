@@ -128,7 +128,6 @@ public class TabInterface
 	private static final int BANK_ITEM_HEIGHT = BankTagsPlugin.BANK_ITEM_HEIGHT;
 	private static final int BANK_ITEM_X_PADDING = BankTagsPlugin.BANK_ITEM_X_PADDING;
 	private static final int BANK_ITEM_Y_PADDING = BankTagsPlugin.BANK_ITEM_Y_PADDING;
-	private static final int BANK_ITEMS_PER_ROW = BankTagsPlugin.BANK_ITEMS_PER_ROW;
 	private static final int BANK_ITEM_START_X = BankTagsPlugin.BANK_ITEM_START_X;
 	private static final int BANK_ITEM_START_Y = BankTagsPlugin.BANK_ITEM_START_Y;
 	private static final int TAB_OP_OPEN_TAG = 1;
@@ -1294,6 +1293,7 @@ public class TabInterface
 		int itemX = BANK_ITEM_START_X;
 		int itemY = BANK_ITEM_START_Y;
 		int rowIndex = 0;
+		final int itemsPerRow = plugin.getBankItemsPerRow();
 
 		// tabs are stored at the end of the item container to avoid interfering with the real items,
 		// this is easier than making a layer for them because the bank scrollbar has to be adjusted
@@ -1338,7 +1338,7 @@ public class TabInterface
 			menu.revalidate();
 
 			rowIndex++;
-			if (rowIndex == BANK_ITEMS_PER_ROW)
+			if (rowIndex == itemsPerRow)
 			{
 				itemX = BANK_ITEM_START_X;
 				itemY += BANK_ITEM_Y_PADDING + BANK_ITEM_HEIGHT;

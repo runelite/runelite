@@ -55,6 +55,7 @@ import net.runelite.api.ScriptEvent;
 import net.runelite.api.ScriptID;
 import net.runelite.api.events.MenuEntryAdded;
 import net.runelite.api.events.MenuOptionClicked;
+import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.ScriptPreFired;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
@@ -103,6 +104,9 @@ public class LayoutManager
 	private final PotionStorage potionStorage;
 	private final EventBus eventBus;
 	private final ConfigManager configManager;
+
+	// items per row the active layout was last drawn with
+	private int itemsPerRow = BANK_ITEMS_PER_ROW;
 
 	private final List<PluginAutoLayout> autoLayouts = new ArrayList<>();
 
@@ -177,6 +181,7 @@ public class LayoutManager
 
 	private void layout(Layout l)
 	{
+		itemsPerRow = plugin.getBankItemsPerRow();
 		ItemContainer bank = client.getItemContainer(InventoryID.BANK);
 		Widget itemContainer = client.getWidget(InterfaceID.Bankmain.ITEMS);
 
@@ -471,8 +476,8 @@ public class LayoutManager
 			c.setOnDragCompleteListener((JavaScriptCallback) ev -> client.setDraggedOnWidget(null));
 		}
 
-		int posX = (idx % BANK_ITEMS_PER_ROW) * (BANK_ITEM_WIDTH + BANK_ITEM_X_PADDING) + BANK_ITEM_START_X;
-		int posY = (idx / BANK_ITEMS_PER_ROW) * (BANK_ITEM_HEIGHT + BANK_ITEM_Y_PADDING);
+		int posX = (idx % itemsPerRow) * (BANK_ITEM_WIDTH + BANK_ITEM_X_PADDING) + BANK_ITEM_START_X;
+		int posY = (idx / itemsPerRow) * (BANK_ITEM_HEIGHT + BANK_ITEM_Y_PADDING);
 
 		c.setHidden(false);
 		c.setOriginalX(posX);
@@ -611,6 +616,21 @@ public class LayoutManager
 			{
 				autoLayouts.remove(pluginAutoLayout);
 				return;
+			}
+		}
+	}
+
+	@Subscribe
+	public void onClientTick(ClientTick event)
+	{
+		// the bank may be resized after the layout is drawn, so draw it again with the new row length
+		if (plugin.getActiveLayout() != null && plugin.getBankItemsPerRow() != itemsPerRow)
+		{
+			Widget w = client.getWidget(InterfaceID.Bankmain.ITEMS);
+			if (w != null && !w.isHidden())
+			{
+				itemsPerRow = plugin.getBankItemsPerRow();
+				bankSearch.layoutBank();
 			}
 		}
 	}
@@ -756,7 +776,7 @@ public class LayoutManager
 			--pos;
 		}
 
-		int rows = (pos + BANK_ITEMS_PER_ROW - 1) / BANK_ITEMS_PER_ROW;
+		int rows = (pos + itemsPerRow - 1) / itemsPerRow;
 		int scrollY = rows * (BANK_ITEM_HEIGHT + BANK_ITEM_Y_PADDING);
 
 		Widget w = client.getWidget(InterfaceID.Bankmain.ITEMS);
@@ -781,6 +801,7 @@ public class LayoutManager
 		@Override
 		public Layout generateLayout(Layout previous)
 		{
+			itemsPerRow = plugin.getBankItemsPerRow();
 			Layout l = new Layout(previous);
 			List<Integer> removed = new ArrayList<>();
 
@@ -799,7 +820,7 @@ public class LayoutManager
 				{
 					if (pos > 0 && pos % 3 == 0)
 					{
-						base += 8;
+						base += itemsPerRow;
 					}
 
 					int lpos = base + (pos % 3);
@@ -833,7 +854,7 @@ public class LayoutManager
 				{
 					if (pos > 0 && pos % 4 == 0)
 					{
-						base += 8;
+						base += itemsPerRow;
 					}
 
 					int lpos = base + (pos % 4);
@@ -863,7 +884,7 @@ public class LayoutManager
 				};
 				final EnumComposition runepouchEnum = client.getEnum(EnumID.RUNEPOUCH_RUNE);
 
-				int lpos = 40;
+				int lpos = 5 * itemsPerRow;
 				for (int idx = 0; idx < RUNEPOUCH_RUNES.length; ++idx, ++lpos)
 				{
 					int runeId = client.getVarbitValue(RUNEPOUCH_RUNES[idx]);
@@ -892,7 +913,7 @@ public class LayoutManager
 			// Middle column
 			for (int j = 0; j < 5; ++j)
 			{
-				int idx = j * 8 + 3;
+				int idx = j * itemsPerRow + 3;
 
 				int old = l.getItemAtPos(idx);
 				if (old != -1)
@@ -902,7 +923,7 @@ public class LayoutManager
 				}
 			}
 
-			int pos = 56;
+			int pos = 7 * itemsPerRow;
 			for (int itemId : removed)
 			{
 				if (l.count(itemId) == 0)

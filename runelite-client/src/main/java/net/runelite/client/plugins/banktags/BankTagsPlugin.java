@@ -109,6 +109,9 @@ public class BankTagsPlugin extends Plugin implements BankTagsService
 	public static final int BANK_ITEM_X_PADDING = 12;
 	public static final int BANK_ITEM_Y_PADDING = 4;
 	public static final int BANK_ITEMS_PER_ROW = 8;
+	// width of the bank item container with 8 items per row, and the width each extra column adds
+	private static final int BANK_ITEMS_VANILLA_WIDTH = 460;
+	private static final int BANK_ITEMS_MAX_PER_ROW = 28;
 	public static final int BANK_ITEM_START_X = 51;
 	public static final int BANK_ITEM_START_Y = 0;
 
@@ -180,6 +183,23 @@ public class BankTagsPlugin extends Plugin implements BankTagsService
 			b.bind(LayoutManager.class).toProvider(Providers.of(layoutManager));
 			b.bind(TagManager.class).toProvider(Providers.of(tagManager));
 		};
+	}
+
+	/**
+	 * Get the number of items per row the bank is currently displaying. This is {@link #BANK_ITEMS_PER_ROW}
+	 * unless another plugin has widened the bank item container, in which case the extra width is used for
+	 * additional columns.
+	 */
+	public int getBankItemsPerRow()
+	{
+		Widget items = client.getWidget(InterfaceID.Bankmain.ITEMS);
+		if (items == null || items.getWidth() <= BANK_ITEMS_VANILLA_WIDTH)
+		{
+			return BANK_ITEMS_PER_ROW;
+		}
+
+		int extra = (items.getWidth() - BANK_ITEMS_VANILLA_WIDTH) / (BANK_ITEM_WIDTH + BANK_ITEM_X_PADDING);
+		return Math.min(BANK_ITEMS_MAX_PER_ROW, BANK_ITEMS_PER_ROW + extra);
 	}
 
 	@Provides
