@@ -241,6 +241,8 @@ public class HunterPlugin extends Plugin
 			case ObjectID.HUNTING_OJIBWAY_TRAP_FULL_DESERT: // Golden warbler caught
 			case ObjectID.HUNTING_OJIBWAY_TRAP_FULL_WOODLAND: // Copper longtail caught
 			case ObjectID.HUNTING_OJIBWAY_TRAP_FULL_COLOURED: // Tropical wagtail caught
+			case ObjectID.HUNTING_OJIBWAY_TRAP_FULL_HONEY_BUZZARD: // Honey buzzard caught
+			case ObjectID.HUNTING_OJIBWAY_TRAP_FULL_BLACK_HONEY_BUZZARD: // Black honey buzzard caught
 			case ObjectID.HUNTING_SAPLING_FULL_GREEN: // Green salamander caught
 			case ObjectID.HUNTING_SAPLING_FULL_RED: // Red salamander caught
 			case ObjectID.HUNTING_SAPLING_FULL_ORANGE: // Orange salamander caught
@@ -337,6 +339,8 @@ public class HunterPlugin extends Plugin
 			case ObjectID.HUNTING_OJIBWAY_TRAP_TRAPPING_POLAR:
 			case ObjectID.HUNTING_OJIBWAY_TRAP_TRAPPING_DESERT:
 			case ObjectID.HUNTING_OJIBWAY_TRAP_TRAPPING_WOODLAND:
+			case ObjectID.HUNTING_OJIBWAY_TRAP_TRAPPING_HONEY_BUZZARD:
+			case ObjectID.HUNTING_OJIBWAY_TRAP_TRAPPING_BLACK_HONEY_BUZZARD:
 
 			// Deadfall trap
 			case ObjectID.HUNTING_DEADFALL_TRAPPING_SPIKE:
