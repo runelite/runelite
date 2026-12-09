@@ -881,6 +881,10 @@ public final class SpriteID
 	public static final int ICON_GRAVESTONE = 8920;
 	public static final int LOGO_HCMAIN = 8921;
 	public static final int SL_BUTTON9 = 8928;
+	public static final int P14_FULL = 8929;
+	public static final int P24_FULL = 8930;
+	public static final int B14_FULL = 8931;
+	public static final int B24_FULL = 8932;
 
 	public static final class _2XStandardSpellsOn
 	{
