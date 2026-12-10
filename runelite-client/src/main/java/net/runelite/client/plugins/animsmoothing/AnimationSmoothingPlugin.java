@@ -95,6 +95,7 @@ public class AnimationSmoothingPlugin extends Plugin
 			case AnimationID.KEYKEEPER:
 
 			case AnimationID.TOA_SOT_CAST_B:
+			case AnimationID.TOA_SOT_CAST_B_FEMALE:
 
 			case AnimationID.BASILISK_KNIGHT_MELEE:
 
