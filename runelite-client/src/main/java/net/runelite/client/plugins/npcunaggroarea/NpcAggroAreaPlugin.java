@@ -43,6 +43,7 @@ import net.runelite.api.Constants;
 import net.runelite.api.NPC;
 import net.runelite.api.NPCComposition;
 import net.runelite.api.Perspective;
+import net.runelite.api.Player;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldArea;
@@ -346,7 +347,21 @@ public class NpcAggroAreaPlugin extends Plugin
 	@Subscribe
 	public void onGameTick(GameTick event)
 	{
-		WorldPoint newLocation = client.getLocalPlayer().getWorldLocation();
+		Player localPlayer = client.getLocalPlayer();
+		if (localPlayer == null)
+		{
+			return;
+		}
+
+		// The local player may not have existed yet when LOGGED_IN was posted
+		if (loggingIn)
+		{
+			loggingIn = false;
+			onLogin();
+			scanNpcs();
+		}
+
+		WorldPoint newLocation = localPlayer.getWorldLocation();
 
 		if (active && notifyOnce && Instant.now().isAfter(endTime))
 		{
@@ -483,6 +498,12 @@ public class NpcAggroAreaPlugin extends Plugin
 		switch (event.getGameState())
 		{
 			case LOGGED_IN:
+				if (client.getLocalPlayer() == null)
+				{
+					// login is handled in onGameTick once the local player exists
+					break;
+				}
+
 				if (loggingIn)
 				{
 					loggingIn = false;
