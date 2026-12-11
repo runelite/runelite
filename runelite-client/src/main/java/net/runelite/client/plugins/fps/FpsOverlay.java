@@ -58,6 +58,7 @@ public class FpsOverlay extends Overlay
 
 	// Often changing values
 	private boolean isFocused = true;
+	private int lastDrawnFps = 0;
 
 	@Inject
 	private FpsOverlay(FpsConfig config, Client client)
@@ -102,7 +103,17 @@ public class FpsOverlay extends Overlay
 			xOffset += logoutButton.getWidth();
 		}
 
-		final String text = client.getFPS() + FPS_STRING;
+		int currentFps = client.getFPS();
+		if (Math.abs(currentFps - lastDrawnFps) < config.minShownFPSChange())
+		{
+			currentFps = lastDrawnFps;
+		}
+		else
+		{
+			lastDrawnFps = currentFps;
+		}
+
+		final String text = currentFps + FPS_STRING;
 		final int textWidth = graphics.getFontMetrics().stringWidth(text);
 		final int textHeight = graphics.getFontMetrics().getAscent() - graphics.getFontMetrics().getDescent();
 
