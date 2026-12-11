@@ -1040,7 +1040,7 @@ class Sidebar extends JComponent
 				}
 
 				@Override
-				public void mouseClicked(MouseEvent e)
+				public void mouseReleased(MouseEvent e)
 				{
 					if (pendingClick && e.getButton() == MouseEvent.BUTTON1)
 					{
@@ -1059,11 +1059,7 @@ class Sidebar extends JComponent
 						}
 						pendingClick = false;
 					}
-				}
 
-				@Override
-				public void mouseReleased(MouseEvent e)
-				{
 					stopDrag();
 				}
 
