@@ -27,6 +27,7 @@
 package net.runelite.client.plugins.banktags.tabs;
 
 import com.google.common.base.Strings;
+import com.google.common.primitives.Ints;
 import com.google.common.util.concurrent.Runnables;
 import java.awt.Color;
 import java.awt.Toolkit;
@@ -626,6 +627,10 @@ public class TabInterface
 				}
 				else
 				{
+					if (activeTag.equals(TAGTABS))
+					{
+						setTabScrollOffset(tabManager.indexOf(tag));
+					}
 					Layout layout = layoutManager.loadLayout(tag);
 					plugin.openTag(tag, layout);
 				}
@@ -1121,18 +1126,13 @@ public class TabInterface
 
 	private void scrollTab(int d)
 	{
-		tabScrollOffset += d;
+		setTabScrollOffset(tabScrollOffset + d);
+	}
 
+	private void setTabScrollOffset(int scrollOffset)
+	{
 		int maxScroll = tabManager.size() - tabCount;
-		if (tabScrollOffset > maxScroll)
-		{
-			tabScrollOffset = maxScroll;
-		}
-
-		if (tabScrollOffset < 0)
-		{
-			tabScrollOffset = 0;
-		}
+		tabScrollOffset = Ints.constrainToRange(scrollOffset, 0, maxScroll);
 
 		config.position(tabScrollOffset);
 
