@@ -29,15 +29,22 @@ import com.google.inject.testing.fieldbinder.Bind;
 import com.google.inject.testing.fieldbinder.BoundFieldModule;
 import javax.inject.Inject;
 import net.runelite.api.Client;
+import net.runelite.api.Hitsplat;
 import net.runelite.api.Ignore;
 import net.runelite.api.NPC;
 import net.runelite.api.NPCComposition;
 import net.runelite.api.NameableContainer;
 import net.runelite.api.Player;
-import net.runelite.client.callback.Hooks;
+import net.runelite.api.events.GameTick;
+import net.runelite.api.events.HitsplatApplied;
+import net.runelite.client.callback.ClientThread;
+import net.runelite.client.callback.RenderCallbackManager;
 import net.runelite.client.events.ConfigChanged;
+import net.runelite.client.game.NPCManager;
 import net.runelite.client.party.PartyMember;
 import net.runelite.client.party.PartyService;
+import net.runelite.client.party.WSClient;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import org.junit.Before;
@@ -45,6 +52,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.Mock;
+import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.MockitoJUnitRunner;
@@ -65,7 +73,19 @@ public class EntityHiderPluginTest
 
 	@Mock
 	@Bind
-	Hooks hooks;
+	RenderCallbackManager renderCallbackManager;
+
+	@Mock
+	@Bind
+	NPCManager npcManager;
+
+	@Mock
+	@Bind
+	ClientThread clientThread;
+
+	@Mock
+	@Bind
+	WSClient wsClient;
 
 	@Mock
 	@Bind
@@ -284,5 +304,153 @@ public class EntityHiderPluginTest
 
 		assertTrue(plugin.shouldDraw(player, true));
 		assertTrue(plugin.shouldDraw(player, false));
+	}
+
+	@Test
+	public void testEstimateDamage()
+	{
+		// accurate/aggressive/defensive melee and ranged: 4 xp per damage
+		assertEquals(12, EntityHiderPlugin.estimateDamage(0, 48, 0, 0, 0, 16));
+		assertEquals(3, EntityHiderPlugin.estimateDamage(0, 0, 0, 12, 0, 3));
+		// longrange splits ranged and defence
+		assertEquals(10, EntityHiderPlugin.estimateDamage(0, 0, 20, 20, 0, 13));
+		// powered staff: 2 magic xp per damage
+		assertEquals(11, EntityHiderPlugin.estimateDamage(0, 0, 0, 0, 22, 15));
+
+		// no xp
+		assertEquals(0, EntityHiderPlugin.estimateDamage(0, 0, 0, 0, 0, 0));
+		// ice barrage, 52 base xp
+		assertEquals(0, EntityHiderPlugin.estimateDamage(0, 0, 0, 0, 52 + 2 * 20, 26));
+		// splash
+		assertEquals(0, EntityHiderPlugin.estimateDamage(0, 0, 0, 0, 52, 0));
+		// defensive casting
+		assertEquals(0, EntityHiderPlugin.estimateDamage(0, 0, 10, 0, 13, 13));
+		// xp modifier on the npc
+		assertEquals(0, EntityHiderPlugin.estimateDamage(0, 55, 0, 0, 0, 18));
+		// combat xp without hitpoints xp
+		assertEquals(0, EntityHiderPlugin.estimateDamage(0, 40, 0, 0, 0, 0));
+	}
+
+	@Test
+	public void testNylocasHp()
+	{
+		assertEquals(8, EntityHiderPlugin.nylocasHp(false, 1));
+		assertEquals(8, EntityHiderPlugin.nylocasHp(false, 3));
+		assertEquals(9, EntityHiderPlugin.nylocasHp(false, 4));
+		assertEquals(11, EntityHiderPlugin.nylocasHp(false, 5));
+		assertEquals(16, EntityHiderPlugin.nylocasHp(true, 3));
+		assertEquals(19, EntityHiderPlugin.nylocasHp(true, 4));
+		assertEquals(22, EntityHiderPlugin.nylocasHp(true, 5));
+	}
+
+	@Test
+	public void testMaxRemainingHp()
+	{
+		assertEquals(11, EntityHiderPlugin.maxRemainingHp(11, -1, -1));
+		assertEquals(11, EntityHiderPlugin.maxRemainingHp(11, 30, 30));
+		assertEquals(0, EntityHiderPlugin.maxRemainingHp(11, 0, 30));
+		// 4/11 and 5/11 hp show as 11/30 and 14/30
+		assertEquals(4, EntityHiderPlugin.maxRemainingHp(11, 11, 30));
+		assertEquals(5, EntityHiderPlugin.maxRemainingHp(11, 14, 30));
+	}
+
+	@Test
+	public void testPartyKill()
+	{
+		when(config.hidePartyKilledNpcs()).thenReturn(true);
+
+		ConfigChanged configChanged = new ConfigChanged();
+		configChanged.setGroup(EntityHiderConfig.GROUP);
+		plugin.onConfigChanged(configChanged);
+
+		NPC npc = mockNpc(500, 50);
+
+		plugin.queueDamage(npc, 30);
+		assertTrue(plugin.shouldDraw(npc, false));
+
+		// own hitsplat for the queued hit lands
+		plugin.onHitsplatApplied(hitsplat(npc, 30));
+		assertTrue(plugin.shouldDraw(npc, false));
+
+		plugin.queueDamage(npc, 20);
+		assertFalse(plugin.shouldDraw(npc, false));
+		assertFalse(plugin.shouldDraw(npc, true));
+	}
+
+	@Test
+	public void testPartyKillUnhidesLiveNpc()
+	{
+		when(config.hidePartyKilledNpcs()).thenReturn(true);
+
+		ConfigChanged configChanged = new ConfigChanged();
+		configChanged.setGroup(EntityHiderConfig.GROUP);
+		plugin.onConfigChanged(configChanged);
+
+		NPC npc = mockNpc(500, 10);
+		plugin.queueDamage(npc, 10);
+		assertFalse(plugin.shouldDraw(npc, false));
+
+		when(npc.getHealthRatio()).thenReturn(5);
+		for (int i = 0; i < 5; i++)
+		{
+			plugin.onGameTick(new GameTick());
+			assertFalse(plugin.shouldDraw(npc, false));
+		}
+		plugin.onGameTick(new GameTick());
+		assertTrue(plugin.shouldDraw(npc, false));
+	}
+
+	@Test
+	public void testPartyKillStaysHiddenWhenDead()
+	{
+		when(config.hidePartyKilledNpcs()).thenReturn(true);
+
+		ConfigChanged configChanged = new ConfigChanged();
+		configChanged.setGroup(EntityHiderConfig.GROUP);
+		plugin.onConfigChanged(configChanged);
+
+		NPC npc = mockNpc(500, 10);
+		plugin.queueDamage(npc, 10);
+
+		when(npc.getHealthRatio()).thenReturn(0);
+		for (int i = 0; i < 10; i++)
+		{
+			plugin.onGameTick(new GameTick());
+		}
+		assertFalse(plugin.shouldDraw(npc, false));
+	}
+
+	@Test
+	public void testPartyKillUnknownHp()
+	{
+		when(config.hidePartyKilledNpcs()).thenReturn(true);
+
+		ConfigChanged configChanged = new ConfigChanged();
+		configChanged.setGroup(EntityHiderConfig.GROUP);
+		plugin.onConfigChanged(configChanged);
+
+		NPC npc = mockNpc(500, null);
+		plugin.queueDamage(npc, 1000);
+		assertTrue(plugin.shouldDraw(npc, false));
+	}
+
+	private NPC mockNpc(int id, Integer hp)
+	{
+		NPC npc = mock(NPC.class);
+		when(npc.getId()).thenReturn(id);
+		when(npc.getComposition()).thenReturn(mock(NPCComposition.class));
+		lenient().when(npc.getHealthRatio()).thenReturn(-1);
+		when(npcManager.getHealth(id)).thenReturn(hp);
+		return npc;
+	}
+
+	private static HitsplatApplied hitsplat(NPC npc, int amount)
+	{
+		Hitsplat hitsplat = mock(Hitsplat.class);
+		when(hitsplat.getAmount()).thenReturn(amount);
+		HitsplatApplied event = new HitsplatApplied();
+		event.setActor(npc);
+		event.setHitsplat(hitsplat);
+		return event;
 	}
 }
