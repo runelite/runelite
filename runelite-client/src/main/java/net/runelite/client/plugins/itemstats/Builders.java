@@ -36,9 +36,9 @@ public class Builders
 		return food((max) -> diff);
 	}
 
-	public static OffsetFood offsetFood(int offset, int diff)
+	public static Effect offsetFood(int initialHeal, int additionalHeal)
 	{
-		return new OffsetFood((max) -> diff, offset);
+		return combo(food(initialHeal), new OffsetFood((max) -> additionalHeal, initialHeal));
 	}
 
 	public static Food food(DeltaCalculator p)
@@ -46,7 +46,7 @@ public class Builders
 		return new Food(p);
 	}
 
-	public static Effect combo(SingleEffect... effect)
+	public static Effect combo(Effect... effect)
 	{
 		return new Combo(effect);
 	}
