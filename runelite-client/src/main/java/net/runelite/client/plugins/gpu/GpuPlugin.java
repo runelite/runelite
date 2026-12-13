@@ -79,6 +79,7 @@ import net.runelite.client.ui.DrawManager;
 import net.runelite.rlawt.AWTContext;
 import org.lwjgl.opengl.GL;
 import static org.lwjgl.opengl.GL33C.*;
+import static org.lwjgl.opengl.GL43C.GL_DEBUG_OUTPUT_SYNCHRONOUS;
 import static org.lwjgl.opengl.GL43C.GL_DEBUG_SOURCE_API;
 import static org.lwjgl.opengl.GL43C.GL_DEBUG_TYPE_OTHER;
 import static org.lwjgl.opengl.GL43C.GL_DEBUG_TYPE_PERFORMANCE;
@@ -338,6 +339,10 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 					debugCallback = GLUtil.setupDebugMessageCallback();
 					if (debugCallback != null)
 					{
+						// Deliver debug messages on the calling thread. Asynchronous messages arrive on driver threads,
+						// which deadlock with the JVM on exit on Mesa.
+						glEnable(GL_DEBUG_OUTPUT_SYNCHRONOUS);
+
 						// [LWJGL] OpenGL debug message
 						//	ID: 0x20071
 						//	Source: API
