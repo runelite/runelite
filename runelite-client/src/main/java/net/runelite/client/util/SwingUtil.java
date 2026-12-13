@@ -42,6 +42,12 @@ import net.runelite.client.ui.Activatable;
 @Slf4j
 public class SwingUtil
 {
+	// this is kind of ugly and there is probably a better way to do this
+	public static boolean isWayland()
+	{
+		return "sun.awt.wl.WLToolkit".equals(Toolkit.getDefaultToolkit().getClass().getName());
+	}
+
 	public static void removeButtonDecorations(AbstractButton button)
 	{
 		button.putClientProperty(FlatClientProperties.STYLE_CLASS, "iconButton legacyIconButton");

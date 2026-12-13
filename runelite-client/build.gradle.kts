@@ -24,6 +24,7 @@
  */
 
 import java.io.ByteArrayOutputStream
+import java.util.UUID
 
 plugins {
     java
@@ -44,6 +45,30 @@ java {
     withSourcesJar()
 }
 
+val localRlawt = providers.gradleProperty("rlawtDir").orNull?.let { path ->
+    val source = rootProject.file(path).canonicalFile
+    require(source.resolve("CMakeLists.txt").isFile && source.resolve("AWTContext.java").isFile) {
+        "Expected -PrlawtDir to point to an rlawt checkout, got $source"
+    }
+
+    // CMake caches the path to the source checkout in its build directory.
+    val checkout = UUID.nameUUIDFromBytes(source.path.toByteArray())
+    val output = layout.buildDirectory.dir("rlawt/$checkout").get().asFile
+    tasks.register("buildRlawt") {
+        group = BasePlugin.BUILD_GROUP
+        description = "Build rlawt and its native library for the local machine"
+        inputs.files(fileTree(source) {
+            include("CMakeLists.txt", "cmake/**", "*.java", "*.c", "*.h", "*.m", "include/**")
+        })
+        outputs.file(output.resolve("rlawt.jar"))
+
+        doLast {
+            exec { commandLine("cmake", "-S", source, "-B", output, "-DCMAKE_BUILD_TYPE=Release") }
+            exec { commandLine("cmake", "--build", output, "--target", "rlawt_jar") }
+        }
+    }
+}
+
 dependencies {
     api("net.runelite:runelite-api:${project.version}")
     implementation(project(":jshell"))
@@ -51,7 +76,11 @@ dependencies {
 
     api(libs.rl.http.api)
     api(libs.rl.discord)
-    api(libs.rl.awt)
+    if (localRlawt == null) {
+        api(libs.rl.awt)
+    } else {
+        api(files(localRlawt))
+    }
     compileOnly(libs.rl.orange)
     runtimeOnly(libs.rl.jagexauth)
 

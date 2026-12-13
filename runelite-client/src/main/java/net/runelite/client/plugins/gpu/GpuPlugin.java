@@ -76,6 +76,7 @@ import net.runelite.client.plugins.gpu.config.UIScalingMode;
 import net.runelite.client.plugins.gpu.template.Template;
 import net.runelite.client.ui.ClientUI;
 import net.runelite.client.ui.DrawManager;
+import net.runelite.client.util.SwingUtil;
 import net.runelite.rlawt.AWTContext;
 import org.lwjgl.opengl.GL;
 import static org.lwjgl.opengl.GL33C.*;
@@ -303,7 +304,8 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 
 				synchronized (canvas.getTreeLock())
 				{
-					if (!canvas.isValid())
+					// required because canvas can show before surface is ready
+					if (!canvas.isValid() || (SwingUtil.isWayland() && !canvas.isShowing()))
 					{
 						return false;
 					}

@@ -108,6 +108,7 @@ import net.runelite.client.ui.laf.RuneLiteRootPaneUI;
 import net.runelite.client.util.ImageUtil;
 import net.runelite.client.util.LinkBrowser;
 import net.runelite.client.util.OSType;
+import net.runelite.client.util.SwingUtil;
 import net.runelite.client.util.WinUtil;
 
 @Slf4j
@@ -590,6 +591,13 @@ public class ClientUI
 		saveClientBoundsConfig();
 		ClientShutdown csev = new ClientShutdown();
 		eventBus.post(csev);
+		// hack to avoid a rare deadlock between JBR pointer dispatch and the Wayland shutdown hook
+		// the proper fix belongs in the runtime, so once that's ready upstream this should be removed
+		if (SwingUtil.isWayland())
+		{
+			frame.setVisible(false);
+		}
+
 		new Thread(() ->
 		{
 			csev.waitForAllConsumers(Duration.ofSeconds(10));

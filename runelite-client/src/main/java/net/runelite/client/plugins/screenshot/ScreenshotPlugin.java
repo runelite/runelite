@@ -74,6 +74,7 @@ import net.runelite.client.events.PlayerLootReceived;
 import net.runelite.client.input.KeyManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.plugins.gpu.GpuPlugin;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.DrawManager;
 import net.runelite.client.ui.NavigationButton;
@@ -81,6 +82,7 @@ import net.runelite.client.util.HotkeyListener;
 import net.runelite.client.util.ImageCapture;
 import net.runelite.client.util.ImageUtil;
 import net.runelite.client.util.LinkBrowser;
+import net.runelite.client.util.SwingUtil;
 import net.runelite.client.util.Text;
 import org.apache.commons.lang3.StringUtils;
 
@@ -982,6 +984,12 @@ public class ScreenshotPlugin extends Plugin
 		{
 			// Prevent the screenshot from being captured
 			log.info("Login screenshot prevented");
+			return;
+		}
+
+		if (client.getDrawCallbacks() instanceof GpuPlugin && SwingUtil.isWayland())
+		{
+			log.info("Skipping screenshot because the Wayland GPU front buffer is unavailable");
 			return;
 		}
 
