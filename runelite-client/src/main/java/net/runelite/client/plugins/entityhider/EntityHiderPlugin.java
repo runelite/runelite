@@ -223,8 +223,8 @@ public class EntityHiderPlugin extends Plugin
 			if (player.isFriendsChatMember())
 			{
 				return client.getIgnoreContainer().findByName(player.getName()) != null
-        			? !hideIgnoredPlayers
-        			: !hideFriendsChatMembers;
+					? !hideIgnoredPlayers
+					: !hideFriendsChatMembers;
 			}
 			if (player.isClanMember())
 			{
