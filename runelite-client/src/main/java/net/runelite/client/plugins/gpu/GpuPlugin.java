@@ -452,12 +452,6 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 
 			if (lwjglInitted)
 			{
-				if (textureArrayId != -1)
-				{
-					textureManager.freeTextureArray(textureArrayId);
-					textureArrayId = -1;
-				}
-
 				root.free();
 
 				shutdownInterfaceTexture();
@@ -653,6 +647,12 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 
 	private void shutdownProgram()
 	{
+		if (textureArrayId != -1)
+		{
+			textureManager.freeTextureArray(textureArrayId);
+			textureArrayId = -1;
+		}
+
 		glDeleteProgram(glProgram);
 		glProgram = 0;
 
