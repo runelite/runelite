@@ -212,6 +212,17 @@ public interface EntityHiderConfig extends Config
 
 	@ConfigItem(
 		position = 24,
+		keyName = "hidePartyKilledNpcs",
+		name = "Hide NPCs killed by party",
+		description = "Hides NPCs as soon as hits from your party add up to a kill, before the hitsplats show. Only works in a party."
+	)
+	default boolean hidePartyKilledNpcs()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		position = 25,
 		keyName = "hideThralls",
 		name = "Hide thralls",
 		description = "Configures whether or not thralls are hidden."
@@ -222,7 +233,7 @@ public interface EntityHiderConfig extends Config
 	}
 
 	@ConfigItem(
-		position = 25,
+		position = 26,
 		keyName = "hideRandomEvents",
 		name = "Hide others' random events",
 		description = "Configures whether or not other players' random events are hidden."
