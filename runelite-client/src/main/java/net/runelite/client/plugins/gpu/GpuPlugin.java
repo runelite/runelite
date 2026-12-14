@@ -527,6 +527,7 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 					log.debug("Recompiling shaders");
 					shutdownProgram();
 					initProgram();
+					updateTextureAnimations(client.getTextureProvider());
 				});
 			}
 			else if (configChanged.getKey().equals("numThreads"))
@@ -649,6 +650,17 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 		uniTexSourceDimensions = glGetUniformLocation(glUiProgram, "sourceDimensions");
 		uniUiAlphaOverlay = glGetUniformLocation(glUiProgram, "alphaOverlay");
 		uniUiColorblindIntensity = glGetUniformLocation(glUiProgram, "colorblindIntensity");
+	}
+
+	private void updateTextureAnimations(TextureProvider textureProvider)
+	{
+		if (textureArrayId > -1 && textureProvider != null)
+		{
+			float[] texAnims = textureManager.computeTextureAnimations(textureProvider);
+			glUseProgram(glProgram);
+			glUniform2fv(uniTextureAnimations, texAnims);
+			glUseProgram(0);
+		}
 	}
 
 	private void shutdownProgram()
@@ -1486,14 +1498,7 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 			// lazy init textures as they may not be loaded at plugin start.
 			// this will return -1 and retry if not all textures are loaded yet, too.
 			textureArrayId = textureManager.initTextureArray(textureProvider);
-			if (textureArrayId > -1)
-			{
-				// if texture upload is successful, compute and set texture animations
-				float[] texAnims = textureManager.computeTextureAnimations(textureProvider);
-				glUseProgram(glProgram);
-				glUniform2fv(uniTextureAnimations, texAnims);
-				glUseProgram(0);
-			}
+			updateTextureAnimations(textureProvider);
 		}
 
 		final int canvasHeight = client.getCanvasHeight();
