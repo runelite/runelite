@@ -65,6 +65,8 @@ class PluginListItem extends JPanel implements SearchablePlugin
 	@Getter
 	private final List<String> keywords = new ArrayList<>();
 
+	private String statusKeyword;
+
 	private final JToggleButton pinButton;
 	private final PluginToggleButton onOffToggle;
 
@@ -194,6 +196,12 @@ class PluginListItem extends JPanel implements SearchablePlugin
 		return pinButton.isSelected();
 	}
 
+	@Override
+	public String getStatusKeyword()
+	{
+		return statusKeyword;
+	}
+
 	void setPinned(boolean pinned)
 	{
 		pinButton.setSelected(pinned);
@@ -202,6 +210,7 @@ class PluginListItem extends JPanel implements SearchablePlugin
 	void setPluginEnabled(boolean enabled)
 	{
 		onOffToggle.setSelected(enabled);
+		statusKeyword = enabled ? "enabled" : "disabled";
 	}
 
 	private void openGroupConfigPanel()

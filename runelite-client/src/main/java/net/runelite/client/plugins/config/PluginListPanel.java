@@ -77,6 +77,8 @@ class PluginListPanel extends PluginPanel
 	private static final ImmutableList<String> CATEGORY_TAGS = ImmutableList.of(
 		"Combat",
 		"Chat",
+		"Disabled",
+		"Enabled",
 		"Item",
 		"Minigame",
 		"Notification",

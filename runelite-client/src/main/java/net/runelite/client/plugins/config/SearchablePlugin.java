@@ -32,6 +32,11 @@ interface SearchablePlugin
 
 	List<String> getKeywords();
 
+	default String getStatusKeyword()
+	{
+		return null;
+	}
+
 	default boolean isPinned()
 	{
 		return false;
