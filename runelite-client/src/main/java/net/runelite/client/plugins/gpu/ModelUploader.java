@@ -55,7 +55,7 @@ class ModelUploader
 	static final int MAX_VERTEX_COUNT = 6500;
 	static final int MAX_FACE_COUNT = 8192; // was 6500
 	static final int MAX_DIAMETER = 6000;
-	private static final int MAX_FACES_PER_PRIORITY = 4000; // was 2500
+	private static final int MAX_FACES_PER_PRIORITY = MAX_FACE_COUNT;
 	private static final int FACE_SIZE = (VAO.VERT_SIZE >> 2) * 3;
 
 	{
