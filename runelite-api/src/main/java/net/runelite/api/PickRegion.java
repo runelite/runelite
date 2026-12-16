@@ -67,6 +67,7 @@ final class PickRegion
 	// how far past the viewport the region is computed, so outlines do not close along the viewport edge
 	static final int MARGIN = 16;
 
+	// bit flags: 1 = software renderer, 2 = sub world view
 	static final int TOP_GPU = 0, TOP_CPU = 1, SUB_GPU = 2, SUB_CPU = 3;
 
 	private PickRegion()
@@ -86,7 +87,7 @@ final class PickRegion
 		float[] matrix;
 		// viewport size and offset, zoom
 		int vpX, vpY, vpW, vpH, zoom;
-		// software renderer far plane
+		// software renderer far plane; prepare() sets the GPU one for GPU modes
 		int far = CPU_FAR;
 		// projection the GPU face test projects vertices with
 		Projection projection;
@@ -96,20 +97,22 @@ final class PickRegion
 		// software renderer, top level: integer pitch/yaw trig for its frustum cull, or valid = false if unknown
 		boolean intTrig;
 		int pitchSinI, pitchCosI, yawSinI, yawCosI;
-		// sub world view: the client's inverse of the matrix and the pick camera (inverse * origin)
+		// sub world view: the client's inverse of the matrix and the pick camera (inverse * origin); top level: the
+		// integer camera
 		float[] inverse;
 		float camXf, camYf, camZf;
 		int camXi, camYi, camZi;
 
 		boolean gpu()
 		{
-			return mode == TOP_GPU || mode == SUB_GPU;
+			return (mode & TOP_CPU) == 0;
 		}
 
 		View prepare()
 		{
 			centerX = vpW / 2;
 			centerY = vpH / 2;
+			far = gpu() ? GPU_FAR : far;
 			if (mode == TOP_CPU)
 			{
 				int pitch = angle(pitchSin, pitchCos), yaw = angle(yawSin, yawCos);
@@ -122,7 +125,14 @@ final class PickRegion
 					yawCosI = Perspective.COSINE14[yaw];
 				}
 			}
-			else if (mode == SUB_GPU || mode == SUB_CPU)
+			if (mode < SUB_GPU)
+			{
+				// the top level pick camera is the integer camera, so tester() needs no per-mode cases
+				camXf = camXi = camX;
+				camYf = camYi = camY;
+				camZf = camZi = camZ;
+			}
+			else
 			{
 				inverse = PickMath.invert(matrix);
 				camXf = PickMath.tx(inverse, 0.0F, 0.0F, 0.0F);
@@ -227,9 +237,9 @@ final class PickRegion
 		private final int[] tag;
 		private final float[] col;
 		// sub world view constants of the near (n) and far (f) endpoint coordinates: k (z term), t (translation),
-		// q and i (pick camera, float or int)
-		private final float knx, kny, knz, kfx, kfy, kfz, tx, ty, tz, qx, qy, qz;
-		private final int ix, iy, iz;
+		// q and i (pick camera, float or int); all 0 at top level
+		private float knx, kny, knz, kfx, kfy, kfz, tx, ty, tz, qx, qy, qz;
+		private int ix, iy, iz;
 		// row terms
 		private int nearY, farY;
 		// top level: the y parts of the test, which only depend on the row (rowHit false if no pixel of the row can
@@ -251,7 +261,7 @@ final class PickRegion
 		{
 			this.v = v;
 			this.mode = v.mode;
-			this.top = mode == TOP_GPU || mode == TOP_CPU;
+			this.top = mode < SUB_GPU;
 			this.bcx = bcx;
 			this.bcy = bcy;
 			this.bcz = bcz;
@@ -265,31 +275,31 @@ final class PickRegion
 			shift = top ? 2 : 3;
 			tag = new int[size];
 			col = new float[size << shift];
-			if (top)
-			{
-				knx = kny = knz = kfx = kfy = kfz = tx = ty = tz = qx = qy = qz = 0;
-				ix = iy = iz = 0;
-			}
-			else
+			if (!top)
 			{
 				final float[] m = v.inverse;
-				final float near = NEAR, far = mode == SUB_GPU ? GPU_FAR : v.far;
-				knx = near * m[8];
-				kny = near * m[9];
-				knz = near * m[10];
-				kfx = far * m[8];
-				kfy = far * m[9];
-				kfz = far * m[10];
+				knx = NEAR * m[8];
+				kny = NEAR * m[9];
+				knz = NEAR * m[10];
+				kfx = v.far * m[8];
+				kfy = v.far * m[9];
+				kfz = v.far * m[10];
 				tx = m[12];
 				ty = m[13];
 				tz = m[14];
-				final boolean gpu = mode == SUB_GPU;
-				qx = gpu ? v.camXf : 0;
-				qy = gpu ? v.camYf : 0;
-				qz = gpu ? v.camZf : 0;
-				ix = gpu ? 0 : v.camXi;
-				iy = gpu ? 0 : v.camYi;
-				iz = gpu ? 0 : v.camZi;
+				// the other camera stays 0
+				if (mode == SUB_GPU)
+				{
+					qx = v.camXf;
+					qy = v.camYf;
+					qz = v.camZf;
+				}
+				else
+				{
+					ix = v.camXi;
+					iy = v.camYi;
+					iz = v.camZi;
+				}
 			}
 		}
 
@@ -335,7 +345,7 @@ final class PickRegion
 				{
 					// PickMath.tx/ty/tz with the y term per row
 					final float[] m = v.inverse;
-					float nY = dy * NEAR / v.zoom, fY = dy * (mode == SUB_GPU ? GPU_FAR : v.far) / v.zoom;
+					float nY = dy * NEAR / v.zoom, fY = dy * v.far / v.zoom;
 					r0 = nY * m[4];
 					r1 = m[5] * nY;
 					r2 = nY * m[6];
@@ -389,7 +399,7 @@ final class PickRegion
 				{
 					final float[] m = v.inverse;
 					float nX = dx * NEAR / v.zoom;
-					float fX = (mode == SUB_GPU ? dx * GPU_FAR : v.far * dx) / v.zoom;
+					float fX = dx * v.far / v.zoom;
 					c[o] = nX * m[0];
 					c[o + 1] = nX * m[1];
 					c[o + 2] = nX * m[2];
@@ -507,20 +517,10 @@ final class PickRegion
 		float up = 0.0F, down = 0.0F, xz = 0.0F;
 		for (int i = 0; i < vc; i++)
 		{
-			float x = vx[i], y = vy[i], z = vz[i];
-			if (-y > up)
-			{
-				up = -y;
-			}
-			if (y > down)
-			{
-				down = y;
-			}
-			float d = x * x + z * z;
-			if (d > xz)
-			{
-				xz = d;
-			}
+			// the same as the client's comparisons: no vertex is NaN, and up, down and xz start at +0
+			up = Math.max(up, -vy[i]);
+			down = Math.max(down, vy[i]);
+			xz = Math.max(xz, vx[i] * vx[i] + vz[i] * vz[i]);
 		}
 		int bottom = (int) Math.ceil((double) down);
 		int height = (int) Math.ceil((double) up);
@@ -539,40 +539,22 @@ final class PickRegion
 	 */
 	static boolean culled(View v, int[] b, int rx, int ry, int rz)
 	{
-		if (!v.intTrig)
-		{
-			return false;
-		}
 		final int bottom = b[0], height = b[1], xzMag = b[2];
 		final int ps = v.pitchSinI, pc = v.pitchCosI, ys = v.yawSinI, yc = v.yawCosI;
 		final int zoom = v.zoom;
 		final int clipL = -v.centerX, clipR = v.vpW - v.centerX, clipT = -v.centerY, clipB = v.vpH - v.centerY;
 		int i17 = rz * yc - rx * ys >> 16;
 		int i18 = ry * ps + i17 * pc >> 16;
-		int i19 = xzMag * pc >> 16;
-		int i20 = i18 + i19;
-		if (i20 <= NEAR || i18 >= v.far)
-		{
-			return true;
-		}
+		int i20 = i18 + (xzMag * pc >> 16);
 		int i21 = rz * ys + rx * yc >> 16;
-		if ((i21 - xzMag) * zoom / i20 >= clipR)
-		{
-			return true;
-		}
-		if ((i21 + xzMag) * zoom / i20 <= clipL)
-		{
-			return true;
-		}
 		int i24 = ry * pc - i17 * ps >> 16;
 		int i25 = xzMag * ps >> 16;
 		int i26 = i25 + (bottom * pc >> 16);
-		if ((i24 + i26) * zoom / i20 <= clipT)
-		{
-			return true;
-		}
 		int i28 = i25 + (height * pc >> 16);
-		return (i24 - i28) * zoom / i20 >= clipB;
+		// only with the integer trig tables; the near test comes first, so i20 > 0 in the divisions
+		return v.intTrig && (i20 <= NEAR || i18 >= v.far
+			|| (i21 - xzMag) * zoom / i20 >= clipR || (i21 + xzMag) * zoom / i20 <= clipL
+			|| (i24 + i26) * zoom / i20 <= clipT || (i24 - i28) * zoom / i20 >= clipB);
 	}
 
 	/**
@@ -622,10 +604,7 @@ final class PickRegion
 			colLo = Math.max(colLo, fb.minX);
 			colHi = Math.min(colHi, fb.maxX);
 		}
-		if (rowLo > rowHi || colLo > colHi)
-		{
-			return null;
-		}
+		// the search area is never empty: each face box kept reaches into it, and x0 <= x1, y0 <= y1
 
 		// stage 1: per-row span of pixels whose segment hits the box
 		final Tester t = tester(v, model, orientation, x, y, z, colLo, colHi);
@@ -636,62 +615,35 @@ final class PickRegion
 		}
 		final int nRows = rowHi - rowLo + 1;
 		final int[] left = new int[nRows], right = new int[nRows];
-		Arrays.fill(left, 1);
-		// right stays 0: empty unless set
+		// the start row is walked out from the start pixel going up, then redone from its edges going down
 		int sr = start[1] - rowLo;
-		t.row(start[1]);
-		left[sr] = walk(t, start[0], -1, colLo);
-		right[sr] = walk(t, start[0], 1, colHi);
+		left[sr] = right[sr] = start[0];
+		// rows first..last are contiguous and each has a span: left <= p <= right for the passing pixel p found
 		int first = sr, last = sr;
+		// the stage 1 column bounds, for the stage 2 bitset
+		int c0 = left[sr], c1 = right[sr];
 		for (int dir = -1; dir <= 1; dir += 2)
 		{
 			int pl = left[sr], pr = right[sr];
-			for (int r = sr + dir; r >= 0 && r < nRows; r += dir)
+			for (int r = sr; r >= 0 && r < nRows; r += dir)
 			{
 				t.row(rowLo + r);
 				final int a = Math.min(Math.max(pl, colLo), colHi), b = Math.min(Math.max(pr, colLo), colHi);
-				int l, rr;
-				if (t.test(a))
+				// a passing pixel: a if the previous left edge still hits (the common case), else searched for
+				final int p = t.test(a) ? a : findInRow(t, a, b, colLo, colHi);
+				if (p == NONE)
 				{
-					// common case: the previous left edge still hits
-					l = walk(t, a, -1, colLo);
-					rr = rightEdge(t, a, b, colHi);
+					break;
 				}
-				else
-				{
-					int p = findInRow(t, a, b, colLo, colHi);
-					if (p == NONE)
-					{
-						break;
-					}
-					if (p < a)
-					{
-						l = walk(t, p, -1, colLo);
-						rr = walk(t, p, 1, colHi);
-					}
-					else
-					{
-						// first hit right of a; a misses, so walk inwards
-						l = a;
-						while (!t.test(++l))
-						{
-							// p hits, so this terminates
-						}
-						rr = rightEdge(t, p, b, colHi);
-					}
-				}
-				left[r] = l;
-				right[r] = rr;
-				pl = left[r];
-				pr = right[r];
-				if (dir < 0)
-				{
-					first = r;
-				}
-				else
-				{
-					last = r;
-				}
+				// if p > a, a misses; if p < a, no pixel in (p, b] hits, so the right edge is p
+				pl = edge(t, p, Math.min(p, a), -1, colLo);
+				pr = edge(t, p, Math.max(p, b), 1, colHi);
+				left[r] = pl;
+				right[r] = pr;
+				first = Math.min(first, r);
+				last = Math.max(last, r);
+				c0 = Math.min(c0, pl);
+				c1 = Math.max(c1, pr);
 			}
 		}
 
@@ -707,12 +659,8 @@ final class PickRegion
 			for (int r = 0; r < outRows; r++)
 			{
 				rowStart[r] = n;
-				int l = left[first + r], rr = right[first + r];
-				if (l <= rr)
-				{
-					spans[n++] = l + v.vpX;
-					spans[n++] = rr + 1 + v.vpX;
-				}
+				spans[n++] = left[first + r] + v.vpX;
+				spans[n++] = right[first + r] + 1 + v.vpX;
 			}
 			rowStart[outRows] = n;
 			return result(new PixelShape(top + v.vpY, outRows, rowStart, spans, clip));
@@ -721,19 +669,6 @@ final class PickRegion
 		// stage 2: intersect with the union of padded face boxes, rasterised into a bitset over the stage 1 bounds,
 		// then cut each row's stage 1 span to the set bits. The bitset is stored word-major (the rows of one 64 column
 		// word are contiguous), so a face sets a contiguous run per word.
-		int c0 = Integer.MAX_VALUE, c1 = Integer.MIN_VALUE;
-		for (int r = first; r <= last; r++)
-		{
-			if (left[r] <= right[r])
-			{
-				c0 = Math.min(c0, left[r]);
-				c1 = Math.max(c1, right[r]);
-			}
-		}
-		if (c0 > c1)
-		{
-			return null;
-		}
 		final int words = ((c1 - c0) >> 6) + 1;
 		final long[] bits = new long[words * outRows];
 		for (int f = 0; f < nFaces; f++)
@@ -744,20 +679,13 @@ final class PickRegion
 			{
 				continue;
 			}
-			final int w0 = fx0 >> 6, w1 = fx1 >> 6, h = fy1 - fy0 + 1;
-			final long m0 = -1L << (fx0 & 63), m1 = -1L >>> (63 - (fx1 & 63));
-			if (w0 == w1)
+			for (int k = fx0 >> 6; k <= fx1 >> 6; k++)
 			{
-				or(bits, w0 * outRows + fy0, h, m0 & m1);
-			}
-			else
-			{
-				or(bits, w0 * outRows + fy0, h, m0);
-				for (int k = w0 + 1; k < w1; k++)
+				final long m = mask(fx0, fx1, k);
+				for (int i = k * outRows + fy0, end = i + fy1 - fy0 + 1; i < end; i++)
 				{
-					Arrays.fill(bits, k * outRows + fy0, k * outRows + fy0 + h, -1L);
+					bits[i] |= m;
 				}
-				or(bits, w1 * outRows + fy0, h, m1);
 			}
 		}
 		// usually one span per row
@@ -765,11 +693,7 @@ final class PickRegion
 		for (int r = 0; r < outRows; r++)
 		{
 			rowStart[r] = n;
-			int lo = left[first + r] - c0, hi = right[first + r] - c0;
-			if (lo > hi)
-			{
-				continue;
-			}
+			final int lo = left[first + r] - c0, hi = right[first + r] - c0;
 			// runs of set bits in [lo, hi]: a run starts where a bit differs from the one before it and is set, and
 			// ends (exclusive) where it differs and is clear. Starts and ends alternate, so the positions of the
 			// changes in increasing order are the spans' x0, x1 pairs.
@@ -781,15 +705,7 @@ final class PickRegion
 			long carry = 0;
 			for (int k = kl; k <= kh; k++)
 			{
-				long w = bits[k * outRows + r];
-				if (k == kl)
-				{
-					w &= -1L << (lo & 63);
-				}
-				if (k == kh)
-				{
-					w &= -1L >>> (63 - (hi & 63));
-				}
+				long w = bits[k * outRows + r] & mask(lo, hi, k);
 				// bit i: whether pixel i differs from pixel i - 1
 				long edges = w ^ (w << 1 | carry);
 				carry = w >>> 63;
@@ -809,12 +725,10 @@ final class PickRegion
 		return result(new PixelShape(top + v.vpY, outRows, rowStart, spans, clip));
 	}
 
-	private static void or(long[] a, int from, int n, long m)
+	// the bits of bitset word k that lie in columns lo..hi; k must be in lo >> 6 .. hi >> 6
+	private static long mask(int lo, int hi, int k)
 	{
-		for (int i = from, end = from + n; i < end; i++)
-		{
-			a[i] |= m;
-		}
+		return -1L << Math.max(lo - (k << 6), 0) & -1L >>> (63 - Math.min(hi - (k << 6), 63));
 	}
 
 
@@ -830,32 +744,11 @@ final class PickRegion
 	static Tester tester(View v, Model model, int orientation, int x, int y, int z, int colLo, int colHi)
 	{
 		AABB aabb = model.getAABB(orientation);
-		// model position relative to the pick camera
-		final int ox, oy, oz;
-		switch (v.mode)
-		{
-			case TOP_GPU:
-				// client.jt: (float) position - (float) camera, truncated
-				ox = (int) ((float) x - (float) v.camX);
-				oy = (int) ((float) z - (float) v.camY);
-				oz = (int) ((float) y - (float) v.camZ);
-				break;
-			case TOP_CPU:
-				ox = x - v.camX;
-				oy = z - v.camY;
-				oz = y - v.camZ;
-				break;
-			case SUB_GPU:
-				ox = (int) ((float) x - v.camXf);
-				oy = (int) ((float) z - v.camYf);
-				oz = (int) ((float) y - v.camZf);
-				break;
-			default:
-				ox = x - v.camXi;
-				oy = z - v.camYi;
-				oz = y - v.camZi;
-				break;
-		}
+		// model position relative to the pick camera: GPU (client.jt) in float, then truncated
+		final boolean gpu = v.gpu();
+		final int ox = gpu ? (int) ((float) x - v.camXf) : x - v.camXi;
+		final int oy = gpu ? (int) ((float) z - v.camYf) : z - v.camYi;
+		final int oz = gpu ? (int) ((float) y - v.camZf) : y - v.camZi;
 		final int bcx = ox + aabb.getCenterX();
 		final int bcy = oy + aabb.getCenterY();
 		final int bcz = oz + aabb.getCenterZ();
@@ -864,21 +757,25 @@ final class PickRegion
 	}
 
 	/**
-	 * Right edge of the run containing the hit pixel p, using the previous row's right edge b as the seed.
+	 * Edge in direction dir of the run containing the hit pixel p, seeded with s, the previous row's edge if that lies
+	 * beyond p in direction dir, else p.
 	 */
-	private static int rightEdge(Tester t, int p, int b, int hi)
+	private static int edge(Tester t, int p, int s, int dir, int limit)
 	{
-		int s = Math.max(p, b);
 		if (s == p || t.test(s))
 		{
-			return walk(t, s, 1, hi);
+			// from a passing pixel, the last passing pixel in direction dir
+			while (s != limit && t.test(s + dir))
+			{
+				s += dir;
+			}
+			return s;
 		}
-		int x = s;
-		while (!t.test(--x))
+		while (!t.test(s -= dir))
 		{
 			// p hits, so this terminates
 		}
-		return x;
+		return s;
 	}
 
 	/*
@@ -886,16 +783,6 @@ final class PickRegion
 	 * a hole.
 	 */
 	private static final int NONE = Integer.MIN_VALUE;
-
-	// from a passing pixel, the last passing pixel in direction dir
-	private static int walk(Tester t, int x, int dir, int limit)
-	{
-		while (x != limit && t.test(x + dir))
-		{
-			x += dir;
-		}
-		return x;
-	}
 
 	/**
 	 * A passing pixel on the current row, searched first in the previous row's span, then outwards from it.
@@ -918,30 +805,17 @@ final class PickRegion
 				}
 			}
 		}
-		// shifted entirely to one side
-		for (int d = 1; d <= 64; d++)
+		// shifted entirely to one side: up to 64 pixels out, until both sides are past the search area
+		final int l = Math.min(a, b + 1), r = Math.max(b, a - 1), n = Math.min(64, Math.max(l - lo, hi - r));
+		for (int d = 1; d <= n; d++)
 		{
-			int xl = Math.min(a, b + 1) - d, xr = Math.max(b, a - 1) + d;
-			boolean any = false;
-			if (xl >= lo)
+			if (l - d >= lo && t.test(l - d))
 			{
-				any = true;
-				if (t.test(xl))
-				{
-					return xl;
-				}
+				return l - d;
 			}
-			if (xr <= hi)
+			if (r + d <= hi && t.test(r + d))
 			{
-				any = true;
-				if (t.test(xr))
-				{
-					return xr;
-				}
-			}
-			if (!any)
-			{
-				break;
+				return r + d;
 			}
 		}
 		return NONE;
@@ -958,10 +832,10 @@ final class PickRegion
 		float sumX = 0, sumY = 0;
 		int cnt = 0;
 		float minX = Float.POSITIVE_INFINITY, maxX = Float.NEGATIVE_INFINITY, minY = Float.POSITIVE_INFINITY, maxY = Float.NEGATIVE_INFINITY;
-		final boolean sub = v.mode == SUB_GPU || v.mode == SUB_CPU;
-		final float cxf = sub ? (v.mode == SUB_GPU ? v.camXf : v.camXi) : 0;
-		final float cyf = sub ? (v.mode == SUB_GPU ? v.camYf : v.camYi) : 0;
-		final float czf = sub ? (v.mode == SUB_GPU ? v.camZf : v.camZi) : 0;
+		// sub world view pick camera: the tester's float (GPU) or int (software renderer) one, the other being 0
+		final float cxf = t.qx + t.ix;
+		final float cyf = t.qy + t.iy;
+		final float czf = t.qz + t.iz;
 		for (int i = 0; i < 9; i++)
 		{
 			float wx = bcx, wy = bcy, wz = bcz;
@@ -972,7 +846,7 @@ final class PickRegion
 				wz += (i & 4) == 0 ? -ez : ez;
 			}
 			float sx, sy, sz;
-			if (sub)
+			if (!t.top)
 			{
 				// back to the sub world view's space, then through its matrix
 				float px = wx + cxf, py = wy + cyf, pz = wz + czf;
@@ -1029,9 +903,9 @@ final class PickRegion
 		{
 			return null;
 		}
-		for (int step = 8; ; step = step > 1 ? step / 2 : 0)
+		for (int step = 8; step >= 1; step /= 2)
 		{
-			for (int dyi = 0; cy - dyi >= y0 || cy + dyi <= y1; dyi += Math.max(step, 1))
+			for (int dyi = 0; cy - dyi >= y0 || cy + dyi <= y1; dyi += step)
 			{
 				for (int s = -1; s <= 1; s += 2)
 				{
@@ -1041,7 +915,7 @@ final class PickRegion
 						continue;
 					}
 					t.row(py);
-					for (int dxi = 0; cx - dxi >= x0 || cx + dxi <= x1; dxi += Math.max(step, 1))
+					for (int dxi = 0; cx - dxi >= x0 || cx + dxi <= x1; dxi += step)
 					{
 						if (cx - dxi >= x0 && t.test(cx - dxi))
 						{
@@ -1054,21 +928,8 @@ final class PickRegion
 					}
 				}
 			}
-			if (step <= 1)
-			{
-				return null;
-			}
 		}
-	}
-
-	private static int minus5(int a)
-	{
-		return a < Integer.MIN_VALUE + FACE_PAD ? Integer.MIN_VALUE : a - FACE_PAD;
-	}
-
-	private static int plus5(int a)
-	{
-		return a > Integer.MAX_VALUE - FACE_PAD ? Integer.MAX_VALUE : a + FACE_PAD;
+		return null;
 	}
 
 	/**
@@ -1141,65 +1002,49 @@ final class PickRegion
 			boolean anyBehind = false;
 			final float zoom = v.zoom;
 			final float cx = v.centerX, cy = v.centerY;
-			if (v.mode == TOP_CPU)
+			final boolean top = v.mode == TOP_CPU;
+			final float sin = Perspective.SINEF[orientation], cos = Perspective.COSINEF[orientation];
+			final float ps = v.pitchSin, pc = v.pitchCos, ys = v.yawSin, yc = v.yawCos;
+			final float rx = x - v.camX, ry = z - v.camY, rz = y - v.camZ;
+			final float[] t = top ? null : PickMath.multiply(PickMath.modelMatrix(orientation, (float) x, (float) z, (float) y), v.matrix);
+			for (int i = 0; i < vc; i++)
 			{
-				final float sin = Perspective.SINEF[orientation], cos = Perspective.COSINEF[orientation];
-				final float ps = v.pitchSin, pc = v.pitchCos, ys = v.yawSin, yc = v.yawCos;
-				final float rx = x - v.camX, ry = z - v.camY, rz = y - v.camZ;
-				for (int i = 0; i < vc; i++)
+				float px = (int) vx[i];
+				float py = (int) vy[i];
+				float pz = (int) vz[i];
+				float qx, qy, qz;
+				if (top)
 				{
-					float px = (int) vx[i];
-					float py = (int) vy[i];
-					float pz = (int) vz[i];
 					if (orientation != 0)
 					{
-						float t = pz * sin + px * cos;
+						float r = pz * sin + px * cos;
 						pz = pz * cos - px * sin;
-						px = t;
+						px = r;
 					}
 					px += rx;
 					py += ry;
 					pz += rz;
-					float qx = pz * ys + px * yc;
+					qx = pz * ys + px * yc;
 					pz = pz * yc - px * ys;
-					float qy = py * pc - pz * ps;
-					float qz = py * ps + pz * pc;
-					if (qz >= NEAR)
-					{
-						sxf[i] = cx + qx * zoom / qz;
-						sx[i] = (int) sxf[i];
-						sy[i] = (int) (cy + qy * zoom / qz);
-					}
-					else
-					{
-						bad[i] = true;
-						anyBehind = true;
-					}
+					qy = py * pc - pz * ps;
+					qz = py * ps + pz * pc;
 				}
-			}
-			else
-			{
-				final float[] t = PickMath.modelMatrix(orientation, (float) x, (float) z, (float) y);
-				PickMath.multiply(t, v.matrix);
-				for (int i = 0; i < vc; i++)
+				else
 				{
-					float px = (int) vx[i];
-					float py = (int) vy[i];
-					float pz = (int) vz[i];
-					float qx = PickMath.tx(t, px, py, pz);
-					float qy = PickMath.ty(t, px, py, pz);
-					float qz = PickMath.tz(t, px, py, pz);
-					if (qz >= NEAR)
-					{
-						sxf[i] = cx + qx * zoom / qz;
-						sx[i] = (int) sxf[i];
-						sy[i] = (int) (cy + qy * zoom / qz);
-					}
-					else
-					{
-						bad[i] = true;
-						anyBehind = true;
-					}
+					qx = PickMath.tx(t, px, py, pz);
+					qy = PickMath.ty(t, px, py, pz);
+					qz = PickMath.tz(t, px, py, pz);
+				}
+				if (qz >= NEAR)
+				{
+					sxf[i] = cx + qx * zoom / qz;
+					sx[i] = (int) sxf[i];
+					sy[i] = (int) (cy + qy * zoom / qz);
+				}
+				else
+				{
+					bad[i] = true;
+					anyBehind = true;
 				}
 			}
 			if (anyBehind)
@@ -1219,7 +1064,6 @@ final class PickRegion
 		final Faces out = new Faces();
 		final int[] box = out.box = new int[fc * 4];
 		int n = 0;
-		int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
 		for (int f = 0; f < fc; f++)
 		{
 			if (colors3[f] == -2)
@@ -1231,10 +1075,11 @@ final class PickRegion
 			{
 				continue;
 			}
-			final int x0 = minus5(Math.min(sx[a], Math.min(sx[b], sx[c])));
-			final int x1 = plus5(Math.max(sx[a], Math.max(sx[b], sx[c])));
-			final int y0 = minus5(Math.min(sy[a], Math.min(sy[b], sy[c])));
-			final int y1 = plus5(Math.max(sy[a], Math.max(sy[b], sy[c])));
+			// padded, saturating at the int range
+			final int x0 = Math.max(Math.min(sx[a], Math.min(sx[b], sx[c])), Integer.MIN_VALUE + FACE_PAD) - FACE_PAD;
+			final int x1 = Math.min(Math.max(sx[a], Math.max(sx[b], sx[c])), Integer.MAX_VALUE - FACE_PAD) + FACE_PAD;
+			final int y0 = Math.max(Math.min(sy[a], Math.min(sy[b], sy[c])), Integer.MIN_VALUE + FACE_PAD) - FACE_PAD;
+			final int y1 = Math.min(Math.max(sy[a], Math.max(sy[b], sy[c])), Integer.MAX_VALUE - FACE_PAD) + FACE_PAD;
 			if (x1 < ax0 || y1 < ay0 || x0 > ax1 || y0 > ay1)
 			{
 				continue;
@@ -1244,16 +1089,12 @@ final class PickRegion
 			box[n + 2] = x1;
 			box[n + 3] = y1;
 			n += 4;
-			minX = Math.min(minX, x0);
-			minY = Math.min(minY, y0);
-			maxX = Math.max(maxX, x1);
-			maxY = Math.max(maxY, y1);
+			out.minX = Math.min(out.minX, x0);
+			out.minY = Math.min(out.minY, y0);
+			out.maxX = Math.max(out.maxX, x1);
+			out.maxY = Math.max(out.maxY, y1);
 		}
 		out.n = n / 4;
-		out.minX = minX;
-		out.minY = minY;
-		out.maxX = maxX;
-		out.maxY = maxY;
 		return out;
 	}
 }

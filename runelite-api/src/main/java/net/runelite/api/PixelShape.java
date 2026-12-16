@@ -128,27 +128,7 @@ final class PixelShape implements Shape
 	 */
 	boolean containsPixel(int x, int y)
 	{
-		if (clip != null && !clip.contains(x, y))
-		{
-			return false;
-		}
-		int r = y - top;
-		if (r < 0 || r >= rows)
-		{
-			return false;
-		}
-		for (int i = rowStart[r], e = rowStart[r + 1]; i < e; i += 2)
-		{
-			if (x < spans[i])
-			{
-				return false;
-			}
-			if (x < spans[i + 1])
-			{
-				return true;
-			}
-		}
-		return false;
+		return (clip == null || clip.contains(x, y)) && intersectsPixels(x, y, x + 1, y + 1);
 	}
 
 	@Override
@@ -230,6 +210,8 @@ final class PixelShape implements Shape
 		{
 			return false;
 		}
+		// every row must have a span covering [x0, x1)
+		rowLoop:
 		for (int py = y0; py < y1; py++)
 		{
 			int r = py - top;
@@ -237,19 +219,14 @@ final class PixelShape implements Shape
 			{
 				return false;
 			}
-			boolean covered = false;
 			for (int i = rowStart[r], e = rowStart[r + 1]; i < e; i += 2)
 			{
 				if (spans[i] <= x0 && spans[i + 1] >= x1)
 				{
-					covered = true;
-					break;
+					continue rowLoop;
 				}
 			}
-			if (!covered)
-			{
-				return false;
-			}
+			return false;
 		}
 		return true;
 	}
@@ -299,45 +276,28 @@ final class PixelShape implements Shape
 			return p;
 		}
 
-		// collect edges: (sx, sy, ex, ey)
-		int cap = 64;
-		int[] e = new int[cap * 4];
+		// collect edges: (sx, sy, ex, ey). Each span int gives one vertical edge, and each line's sweep gives at most
+		// one horizontal edge per span int of the rows on either side, so 3 edges per span int is enough.
+		int[] e = new int[rowStart[rows] * 12];
 		int n = 0;
 
 		for (int r = 0; r <= rows; r++)
 		{
 			int y = top + r;
+			// spans of row r-1 (above) are [ia, ae), of row r (below) [ib, be); empty past either end
+			int ae = rowStart[r], ia = r > 0 ? rowStart[r - 1] : ae;
+			int ib = ae, be = r < rows ? rowStart[r + 1] : ae;
 			// vertical edges of row r
-			if (r < rows)
+			for (int i = ib; i < be; i += 2)
 			{
-				for (int i = rowStart[r], end = rowStart[r + 1]; i < end; i += 2)
-				{
-					if (n + 2 > cap)
-					{
-						cap *= 2;
-						e = Arrays.copyOf(e, cap * 4);
-					}
-					int a = spans[i], b = spans[i + 1];
-					// left edge, upwards
-					e[n * 4] = a;
-					e[n * 4 + 1] = y + 1;
-					e[n * 4 + 2] = a;
-					e[n * 4 + 3] = y;
-					n++;
-					// right edge, downwards
-					e[n * 4] = b;
-					e[n * 4 + 1] = y;
-					e[n * 4 + 2] = b;
-					e[n * 4 + 3] = y + 1;
-					n++;
-				}
+				int a = spans[i], b = spans[i + 1];
+				// left edge upwards, right edge downwards
+				n = edge(e, n, a, y + 1, a, y);
+				n = edge(e, n, b, y, b, y + 1);
 			}
 
-			// horizontal edges on the line between row r-1 (above) and row r (below)
-			int as = r > 0 ? rowStart[r - 1] : 0, ae = r > 0 ? rowStart[r] : 0;
-			int bs = r < rows ? rowStart[r] : 0, be = r < rows ? rowStart[r + 1] : 0;
+			// horizontal edges on the line between row r-1 and row r:
 			// sweep both span lists, emitting maximal intervals where exactly one side is covered
-			int ia = as, ib = bs;
 			int covA = 0, covB = 0;
 			int prevX = 0;
 			int prevState = 0; // 1 = below only (top edge), -1 = above only (bottom edge)
@@ -362,24 +322,7 @@ final class PixelShape implements Shape
 				{
 					if (prevState != 0 && x > prevX)
 					{
-						if (n + 1 > cap)
-						{
-							cap *= 2;
-							e = Arrays.copyOf(e, cap * 4);
-						}
-						if (prevState > 0)
-						{
-							e[n * 4] = prevX;
-							e[n * 4 + 2] = x;
-						}
-						else
-						{
-							e[n * 4] = x;
-							e[n * 4 + 2] = prevX;
-						}
-						e[n * 4 + 1] = y;
-						e[n * 4 + 3] = y;
-						n++;
+						n = prevState > 0 ? edge(e, n, prevX, y, x, y) : edge(e, n, x, y, prevX, y);
 					}
 					prevX = x;
 					prevState = state;
@@ -439,6 +382,16 @@ final class PixelShape implements Shape
 		return p;
 	}
 
+	// stores edge n of e, from (sx, sy) to (ex, ey), and returns n + 1
+	private static int edge(int[] e, int n, int sx, int sy, int ex, int ey)
+	{
+		e[n * 4] = sx;
+		e[n * 4 + 1] = sy;
+		e[n * 4 + 2] = ex;
+		e[n * 4 + 3] = ey;
+		return n + 1;
+	}
+
 	// the slot of vertex key k in keys (0 is an empty slot; keys are never 0), claiming an empty one if absent
 	private static int slot(long[] keys, long k)
 	{
@@ -482,18 +435,16 @@ final class PixelShape implements Shape
 		}
 		w.add(spans[rowStart[r0]], top + r0);
 		w.add(spans[rowStart[r0] + 1], top + r0);
-		for (int r = r0; r <= r1; r++)
+		for (int r = r0; r < r1; r++)
 		{
 			final int x1 = spans[rowStart[r] + 1];
-			if (r == r1 || spans[rowStart[r + 1] + 1] != x1)
+			if (spans[rowStart[r + 1] + 1] != x1)
 			{
 				w.add(x1, top + r + 1);
-				if (r < r1)
-				{
-					w.add(spans[rowStart[r + 1] + 1], top + r + 1);
-				}
+				w.add(spans[rowStart[r + 1] + 1], top + r + 1);
 			}
 		}
+		w.add(spans[rowStart[r1] + 1], top + r1 + 1);
 		w.add(spans[rowStart[r1]], top + r1 + 1);
 		for (int r = r1; r > r0; r--)
 		{
@@ -542,7 +493,6 @@ final class PixelShape implements Shape
 		private final float tol;
 		private final boolean inset;
 		private float[] v = new float[64];
-		private float[] u = new float[64];
 		private int n;
 
 		LoopWriter(Path2D.Float out, float tol, boolean inset)
@@ -569,19 +519,8 @@ final class PixelShape implements Shape
 				// the closing vertex is the start again
 				n -= 2;
 			}
-			if (inset && n >= 6)
-			{
-				if (u.length < n)
-				{
-					u = new float[v.length];
-				}
-				inset(v, n, u);
-				straightenLoop(u, n, tol, out);
-			}
-			else
-			{
-				straightenLoop(v, n, tol, out);
-			}
+			// a loop of fewer than 3 vertices is dropped either way
+			straightenLoop(inset ? inset(v, n) : v, n, tol, out);
 			n = 0;
 		}
 	}
@@ -590,9 +529,10 @@ final class PixelShape implements Shape
 	 * Moves the vertices of an axis-aligned loop half a pixel inwards, onto the centres of its outermost pixels: by
 	 * half the inward normal of both edges at a corner (the interior is on the right, y down).
 	 */
-	private static void inset(float[] v, int n, float[] out)
+	private static float[] inset(float[] v, int n)
 	{
 		final int count = n / 2;
+		final float[] out = new float[n];
 		for (int i = 0; i < count; i++)
 		{
 			final int a = (i + count - 1) % count, b = (i + 1) % count;
@@ -608,6 +548,7 @@ final class PixelShape implements Shape
 			out[2 * i] = v[2 * i] + 0.5f * nx;
 			out[2 * i + 1] = v[2 * i + 1] + 0.5f * ny;
 		}
+		return out;
 	}
 
 	private static void straightenLoop(float[] v, int n, float tol, Path2D.Float out)
@@ -639,24 +580,11 @@ final class PixelShape implements Shape
 		else
 		{
 			// split the loop at vertex 0 and the vertex farthest from it, then each part recursively
-			int far = 1;
-			float farD = -1;
-			for (int i = 1; i < count; i++)
-			{
-				final float dx = v[2 * i] - v[0], dy = v[2 * i + 1] - v[1], d = dx * dx + dy * dy;
-				if (d > farD)
-				{
-					farD = d;
-					far = i;
-				}
-			}
-			keep[0] = keep[far] = keep[count] = true;
+			keep[0] = keep[count] = true;
 			final float tol2 = tol * tol;
 			final int[] stack = new int[2 * count + 4];
 			int sp = 0;
 			stack[sp++] = 0;
-			stack[sp++] = far;
-			stack[sp++] = far;
 			stack[sp++] = count;
 			while (sp > 0)
 			{
@@ -669,7 +597,8 @@ final class PixelShape implements Shape
 				final float ax = v[2 * a], ay = v[2 * a + 1], dx = v[2 * ib] - ax, dy = v[2 * ib + 1] - ay;
 				final float len2 = dx * dx + dy * dy;
 				int m = -1;
-				float md = tol2;
+				// the whole loop, from vertex 0 back to itself, is always split, at the vertex farthest from vertex 0
+				float md = b - a == count ? -1 : tol2;
 				for (int i = a + 1; i < b; i++)
 				{
 					final float px = v[2 * i] - ax, py = v[2 * i + 1] - ay;
