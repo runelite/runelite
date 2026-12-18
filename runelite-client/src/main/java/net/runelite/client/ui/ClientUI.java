@@ -141,6 +141,7 @@ public class ClientUI
 	private final Provider<ClientToolbarPanel> toolbarPanel;
 	private boolean withTitleBar;
 
+	@Getter
 	private ContainableFrame frame;
 	private JPanel content;
 	private ClientPanel clientPanel;
