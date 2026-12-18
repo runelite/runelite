@@ -84,19 +84,15 @@ public interface FpsConfig extends Config
 		return 50;
 	}
 
-	@Range(
-		min = 1,
-		max = 1000
-	)
 	@ConfigItem(
-		keyName = "minShownFPSChange",
-		name = "Minimum FPS Change",
-		description = "The minimum change to FPS in order for the drawn FPS to change.",
+		keyName = "smoothFps",
+		name = "FPS Smoothing",
+		description = "Smooth drawn FPS with an exponential moving average.",
 		position = 5
 	)
-	default int minShownFPSChange()
+	default boolean smoothFps()
 	{
-		return 1;
+		return true;
 	}
 
 	@ConfigItem(

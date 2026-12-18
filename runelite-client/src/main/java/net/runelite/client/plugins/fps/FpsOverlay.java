@@ -51,6 +51,7 @@ public class FpsOverlay extends Overlay
 	private static final int Y_OFFSET = 1;
 	private static final int X_OFFSET = 1;
 	private static final String FPS_STRING = " FPS";
+	private static final double EMA_ALPHA = 0.05;
 
 	// Local dependencies
 	private final FpsConfig config;
@@ -58,7 +59,7 @@ public class FpsOverlay extends Overlay
 
 	// Often changing values
 	private boolean isFocused = true;
-	private int lastDrawnFps = 0;
+	private double averageFps;
 
 	@Inject
 	private FpsOverlay(FpsConfig config, Client client)
@@ -104,13 +105,11 @@ public class FpsOverlay extends Overlay
 		}
 
 		int currentFps = client.getFPS();
-		if (Math.abs(currentFps - lastDrawnFps) < config.minShownFPSChange())
+		if (config.smoothFps())
 		{
-			currentFps = lastDrawnFps;
-		}
-		else
-		{
-			lastDrawnFps = currentFps;
+			averageFps = averageFps == 0 ? currentFps
+				: EMA_ALPHA * currentFps + (1 - EMA_ALPHA) * averageFps;
+			currentFps = (int) Math.round(averageFps);
 		}
 
 		final String text = currentFps + FPS_STRING;
