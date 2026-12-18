@@ -85,10 +85,21 @@ public interface FpsConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "smoothFps",
+		name = "FPS Smoothing",
+		description = "Smooth drawn FPS with an exponential moving average.",
+		position = 5
+	)
+	default boolean smoothFps()
+	{
+		return true;
+	}
+
+	@ConfigItem(
 		keyName = "drawFps",
 		name = "Draw FPS indicator",
 		description = "Show a number in the corner for the current FPS.",
-		position = 5
+		position = 6
 	)
 	default boolean drawFps()
 	{
