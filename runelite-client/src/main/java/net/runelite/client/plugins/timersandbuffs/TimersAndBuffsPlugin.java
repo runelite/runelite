@@ -301,6 +301,18 @@ public class TimersAndBuffsPlugin extends Plugin
 			}
 		}
 
+		if (event.getVarbitId() == VarbitID.ARCEUUS_OFFERING_COOLDOWN && config.showArceuusCooldown())
+		{
+			if (event.getValue() == 1)
+			{
+				createGameTimer(OFFERING_COOLDOWN);
+			}
+			else
+			{
+				removeGameTimer(OFFERING_COOLDOWN);
+			}
+		}
+
 		if (event.getVarbitId() == VarbitID.VENGEANCE_REBOUND && config.showVengeanceActive())
 		{
 			updateVarCounter(VENGEANCE_ACTIVE, event.getValue());
@@ -822,6 +834,7 @@ public class TimersAndBuffsPlugin extends Plugin
 			removeGameTimer(WARD_OF_ARCEUUS_COOLDOWN);
 			removeGameTimer(CORRUPTION_COOLDOWN);
 			removeGameTimer(MARK_OF_DARKNESS_COOLDOWN);
+			removeGameTimer(OFFERING_COOLDOWN);
 		}
 
 		if (!config.showAntiPoison())

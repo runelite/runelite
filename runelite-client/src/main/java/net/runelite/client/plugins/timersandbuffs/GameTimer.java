@@ -90,6 +90,7 @@ enum GameTimer
 	DEATH_CHARGE_COOLDOWN(SpriteID.MagicNecroOff.DEATH_CHARGE_DISABLED, GameTimerImageType.SPRITE, "Death charge cooldown", 60, ChronoUnit.SECONDS),
 	CORRUPTION_COOLDOWN(SpriteID.MagicNecroOff.GREATER_CORRUPTION_DISABLED, GameTimerImageType.SPRITE, "Corruption cooldown", 30, ChronoUnit.SECONDS),
 	MARK_OF_DARKNESS_COOLDOWN(SpriteID.MagicNecroOff.MARK_OF_DARKNESS_DISABLED, GameTimerImageType.SPRITE, "Mark of Darkness cooldown", 10, GAME_TICKS, true),
+	OFFERING_COOLDOWN(SpriteID.MagicNecroOn.DEMONIC_OFFERING, GameTimerImageType.SPRITE, "Offering cooldown", 9, GAME_TICKS),
 	PICKPOCKET_STUN(SpriteID.Staticons.THIEVING, GameTimerImageType.SPRITE, "Stunned", true),
 	FARMERS_AFFINITY(ItemID.GRAIN, GameTimerImageType.ITEM, "Farmer's Affinity", false),
 	SMELLING_SALTS(ItemID.TOA_SUPPLY_STATS_2, GameTimerImageType.ITEM, "Smelling salts", false),
