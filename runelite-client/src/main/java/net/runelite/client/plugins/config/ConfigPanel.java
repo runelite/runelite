@@ -40,12 +40,15 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.image.BufferedImage;
 import java.lang.reflect.ParameterizedType;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 import javax.inject.Inject;
 import javax.inject.Provider;
 import javax.swing.BorderFactory;
@@ -90,6 +93,7 @@ import net.runelite.client.config.Notification;
 import net.runelite.client.config.Range;
 import net.runelite.client.config.Units;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.events.ExternalPluginsChanged;
 import net.runelite.client.events.PluginChanged;
 import net.runelite.client.events.ProfileChanged;
@@ -149,6 +153,10 @@ class ConfigPanel extends PluginPanel
 	private final FixedWidthPanel mainPanel;
 	private final JLabel title;
 	private final PluginToggleButton pluginToggle;
+
+	private final Map<String, Runnable> configItemUpdaters = new HashMap<>();
+	private Set<String> configItemKeys = Collections.emptySet();
+	private boolean updating;
 
 	private PluginConfigurationDescriptor pluginConfig = null;
 
@@ -214,6 +222,10 @@ class ConfigPanel extends PluginPanel
 	{
 		assert this.pluginConfig == null;
 		this.pluginConfig = pluginConfig;
+		this.configItemKeys = pluginConfig.getConfigDescriptor().getItems().stream()
+			.filter(cid -> !cid.getItem().hidden())
+			.map(cid -> cid.getItem().keyName())
+			.collect(Collectors.toSet());
 
 		String name = pluginConfig.getName();
 		title.setText(name);
@@ -267,6 +279,7 @@ class ConfigPanel extends PluginPanel
 	private void rebuild()
 	{
 		mainPanel.removeAll();
+		configItemUpdaters.clear();
 
 		ConfigDescriptor cd = pluginConfig.getConfigDescriptor();
 
@@ -453,8 +466,17 @@ class ConfigPanel extends PluginPanel
 	private JCheckBox createCheckbox(ConfigDescriptor cd, ConfigItemDescriptor cid)
 	{
 		JCheckBox checkbox = new JCheckBox();
-		checkbox.setSelected(Boolean.parseBoolean(configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName())));
+		Runnable update = () ->
+		{
+			boolean selected = Boolean.parseBoolean(configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName()));
+			if (checkbox.isSelected() != selected)
+			{
+				checkbox.setSelected(selected);
+			}
+		};
+		update.run();
 		checkbox.addActionListener(ae -> changeConfiguration(checkbox, cd, cid));
+		configItemUpdaters.put(cid.getItem().keyName(), update);
 		return checkbox;
 	}
 
@@ -470,10 +492,13 @@ class ConfigPanel extends PluginPanel
 			max = range.max();
 		}
 
-		// Config may previously have been out of range
-		value = Ints.constrainToRange(value, min, max);
+		final int minVal = min;
+		final int maxVal = max;
 
-		SpinnerModel model = new SpinnerNumberModel(value, min, max, 1);
+		// Config may previously have been out of range
+		value = Ints.constrainToRange(value, minVal, maxVal);
+
+		SpinnerModel model = new SpinnerNumberModel(value, minVal, maxVal, 1);
 		JSpinner spinner = new JSpinner(model);
 		Component editor = spinner.getEditor();
 		JFormattedTextField spinnerTextField = ((JSpinner.DefaultEditor) editor).getTextField();
@@ -487,6 +512,16 @@ class ConfigPanel extends PluginPanel
 			JFormattedTextField.AbstractFormatterFactory delegate = spinnerTextField.getFormatterFactory();
 			spinnerTextField.setFormatterFactory(new UnitFormatterFactory(delegate, units.value()));
 		}
+
+		configItemUpdaters.put(cid.getItem().keyName(), () ->
+		{
+			int newValue = MoreObjects.firstNonNull(configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName(), int.class), 0);
+			newValue = Ints.constrainToRange(newValue, minVal, maxVal);
+			if (!Objects.equals(spinner.getValue(), newValue))
+			{
+				spinner.setValue(newValue);
+			}
+		});
 
 		return spinner;
 	}
@@ -510,6 +545,15 @@ class ConfigPanel extends PluginPanel
 			spinnerTextField.setFormatterFactory(new UnitFormatterFactory(delegate, units.value()));
 		}
 
+		configItemUpdaters.put(cid.getItem().keyName(), () ->
+		{
+			double newValue = MoreObjects.firstNonNull(configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName(), double.class), 0d);
+			if (!Objects.equals(spinner.getValue(), newValue))
+			{
+				spinner.setValue(newValue);
+			}
+		});
+
 		return spinner;
 	}
 
@@ -530,7 +574,15 @@ class ConfigPanel extends PluginPanel
 		}
 
 		textField.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
-		textField.setText(configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName()));
+		Runnable update = () ->
+		{
+			String value = Strings.nullToEmpty(configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName()));
+			if (!value.equals(textField.getText()))
+			{
+				textField.setText(value);
+			}
+		};
+		update.run();
 
 		textField.addFocusListener(new FocusAdapter()
 		{
@@ -541,26 +593,40 @@ class ConfigPanel extends PluginPanel
 			}
 		});
 
+		configItemUpdaters.put(cid.getItem().keyName(), update);
+
 		return textField;
 	}
 
 	private ColorJButton createColorPicker(ConfigDescriptor cd, ConfigItemDescriptor cid)
 	{
-		Color existing = configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName(), Color.class);
-
-		ColorJButton colorPickerBtn;
-
 		boolean alphaHidden = cid.getAlpha() == null;
+		ColorJButton colorPickerBtn = new ColorJButton("Pick a color", Color.BLACK);
 
-		if (existing == null)
+		Runnable update = () ->
 		{
-			colorPickerBtn = new ColorJButton("Pick a color", Color.BLACK);
-		}
-		else
-		{
-			String colorHex = "#" + (alphaHidden ? ColorUtil.colorToHexCode(existing) : ColorUtil.colorToAlphaHexCode(existing)).toUpperCase();
-			colorPickerBtn = new ColorJButton(colorHex, existing);
-		}
+			Color existing = configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName(), Color.class);
+			if (existing == null)
+			{
+				if (!"Pick a color".equals(colorPickerBtn.getText()) || !Color.BLACK.equals(colorPickerBtn.getColor()))
+				{
+					colorPickerBtn.setColor(Color.BLACK);
+					colorPickerBtn.setText("Pick a color");
+					colorPickerBtn.repaint();
+				}
+			}
+			else
+			{
+				String colorHex = "#" + (alphaHidden ? ColorUtil.colorToHexCode(existing) : ColorUtil.colorToAlphaHexCode(existing)).toUpperCase();
+				if (!existing.equals(colorPickerBtn.getColor()) || !colorHex.equals(colorPickerBtn.getText()))
+				{
+					colorPickerBtn.setColor(existing);
+					colorPickerBtn.setText(colorHex);
+					colorPickerBtn.repaint();
+				}
+			}
+		};
+		update.run();
 
 		colorPickerBtn.setFocusable(false);
 		colorPickerBtn.addMouseListener(new MouseAdapter()
@@ -583,6 +649,8 @@ class ConfigPanel extends PluginPanel
 				colorPicker.setVisible(true);
 			}
 		});
+
+		configItemUpdaters.put(cid.getItem().keyName(), update);
 
 		return colorPickerBtn;
 	}
@@ -609,10 +677,28 @@ class ConfigPanel extends PluginPanel
 		heightSpinnerTextField.setColumns(4);
 
 		ChangeListener listener = e ->
-			configManager.setConfiguration(cd.getGroup().value(), cid.getItem().keyName(), widthSpinner.getValue() + "x" + heightSpinner.getValue());
+		{
+			if (!updating)
+			{
+				configManager.setConfiguration(cd.getGroup().value(), cid.getItem().keyName(), widthSpinner.getValue() + "x" + heightSpinner.getValue());
+			}
+		};
 
 		widthSpinner.addChangeListener(listener);
 		heightSpinner.addChangeListener(listener);
+
+		configItemUpdaters.put(cid.getItem().keyName(), () ->
+		{
+			Dimension newDimension = MoreObjects.firstNonNull(configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName(), Dimension.class), new Dimension());
+			if (!Objects.equals(widthSpinner.getValue(), newDimension.width))
+			{
+				widthSpinner.setValue(newDimension.width);
+			}
+			if (!Objects.equals(heightSpinner.getValue(), newDimension.height))
+			{
+				heightSpinner.setValue(newDimension.height);
+			}
+		});
 
 		dimensionPanel.add(widthSpinner, BorderLayout.WEST);
 		dimensionPanel.add(new JLabel(" x "), BorderLayout.CENTER);
@@ -632,24 +718,40 @@ class ConfigPanel extends PluginPanel
 		box.setRenderer(listCellRenderer);
 		box.setPreferredSize(new Dimension(box.getPreferredSize().width, 22));
 
-		try
+		Runnable update = () ->
 		{
-			Enum<?> selectedItem = Enum.valueOf(type, configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName()));
-			box.setSelectedItem(selectedItem);
-			box.setToolTipText(Text.titleCase(selectedItem));
-		}
-		catch (IllegalArgumentException ex)
-		{
-			log.debug("invalid selected item", ex);
-		}
+			String value = configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName());
+			if (value == null)
+			{
+				return;
+			}
+
+			try
+			{
+				Enum<?> selectedItem = Enum.valueOf(type, value);
+				if (!Objects.equals(box.getSelectedItem(), selectedItem))
+				{
+					box.setSelectedItem(selectedItem);
+				}
+				box.setToolTipText(Text.titleCase(selectedItem));
+			}
+			catch (IllegalArgumentException ex)
+			{
+				log.debug("invalid selected item", ex);
+			}
+		};
+		update.run();
+
 		box.addItemListener(e ->
 		{
-			if (e.getStateChange() == ItemEvent.SELECTED)
+			if (!updating && e.getStateChange() == ItemEvent.SELECTED)
 			{
 				changeConfiguration(box, cd, cid);
 				box.setToolTipText(Text.titleCase((Enum<?>) box.getSelectedItem()));
 			}
 		});
+
+		configItemUpdaters.put(cid.getItem().keyName(), update);
 
 		return box;
 	}
@@ -668,6 +770,18 @@ class ConfigPanel extends PluginPanel
 			public void focusLost(FocusEvent e)
 			{
 				changeConfiguration(button, cd, cid);
+			}
+		});
+
+		configItemUpdaters.put(cid.getItem().keyName(), () ->
+		{
+			Keybind value = configManager.getConfiguration(cd.getGroup().value(),
+				cid.getItem().keyName(),
+				(Class<? extends Keybind>) cid.getType());
+			Keybind effective = MoreObjects.firstNonNull(value, Keybind.NOT_SET);
+			if (!Objects.equals(button.getValue(), effective))
+			{
+				button.setValue(effective);
 			}
 		});
 
@@ -692,22 +806,37 @@ class ConfigPanel extends PluginPanel
 		panel.add(button, BorderLayout.WEST);
 
 		JCheckBox checkbox = new JCheckBox();
+		Runnable update = () ->
 		{
 			Notification notif = configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName(), Notification.class);
-			checkbox.setSelected(notif.isEnabled());
-		}
+			boolean enabled = notif != null && notif.isEnabled();
+			if (checkbox.isSelected() != enabled)
+			{
+				checkbox.setSelected(enabled);
+			}
+			if (button.isVisible() != enabled)
+			{
+				button.setVisible(enabled);
+			}
+		};
+		update.run();
 		checkbox.addActionListener(ae ->
 		{
+			if (updating)
+			{
+				return;
+			}
+
 			button.setVisible(checkbox.isSelected());
 
 			Notification notif = configManager.getConfiguration(cd.getGroup().value(), cid.getItem().keyName(), Notification.class);
-			configManager.setConfiguration(cd.getGroup().value(), cid.getItem().keyName(), notif.withEnabled(checkbox.isSelected()));
+			configManager.setConfiguration(cd.getGroup().value(), cid.getItem().keyName(),
+				MoreObjects.firstNonNull(notif, Notification.OFF).withEnabled(checkbox.isSelected()));
 		});
 		checkbox.setBackground(ColorScheme.LIGHT_GRAY_COLOR);
 		panel.add(checkbox, BorderLayout.EAST);
 
-		// button visibility is tied to the checkbox
-		button.setVisible(checkbox.isSelected());
+		configItemUpdaters.put(cid.getItem().keyName(), update);
 		return panel;
 	}
 
@@ -736,18 +865,29 @@ class ConfigPanel extends PluginPanel
 	{
 		ParameterizedType parameterizedType = (ParameterizedType) cid.getType();
 		Class<? extends Enum> type = (Class<? extends Enum>) parameterizedType.getActualTypeArguments()[0];
-		Set<? extends Enum> set = configManager.getConfiguration(cd.getGroup().value(), null,
-			cid.getItem().keyName(), parameterizedType);
 
 		JList<Enum<?>> list = new JList<Enum<?>>(type.getEnumConstants()); // NOPMD: UseDiamondOperator
 		list.setCellRenderer(listCellRenderer);
 		list.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
 		list.setLayoutOrientation(JList.VERTICAL);
-		list.setSelectedIndices(
-			MoreObjects.firstNonNull(set, Collections.emptySet())
+
+		Runnable update = () ->
+		{
+			Set<? extends Enum> set = configManager.getConfiguration(cd.getGroup().value(), null,
+				cid.getItem().keyName(), parameterizedType);
+			int[] indices = MoreObjects.firstNonNull(set, Collections.emptySet())
 				.stream()
 				.mapToInt(e -> ArrayUtils.indexOf(type.getEnumConstants(), e))
-				.toArray());
+				.filter(i -> i >= 0)
+				.sorted()
+				.toArray();
+			if (!Arrays.equals(list.getSelectedIndices(), indices))
+			{
+				list.setSelectedIndices(indices);
+			}
+		};
+		update.run();
+
 		list.addFocusListener(new FocusAdapter()
 		{
 			@Override
@@ -757,11 +897,17 @@ class ConfigPanel extends PluginPanel
 			}
 		});
 
+		configItemUpdaters.put(cid.getItem().keyName(), update);
+
 		return list;
 	}
 
 	private void changeConfiguration(Component component, ConfigDescriptor cd, ConfigItemDescriptor cid)
 	{
+		if (updating)
+		{
+			return;
+		}
 		final ConfigItem configItem = cid.getItem();
 
 		if (!Strings.isNullOrEmpty(configItem.warning()))
@@ -847,6 +993,48 @@ class ConfigPanel extends PluginPanel
 	private void onProfileChanged(ProfileChanged profileChanged)
 	{
 		SwingUtilities.invokeLater(this::rebuild);
+	}
+
+	@Subscribe
+	private void onConfigChanged(ConfigChanged event)
+	{
+		if (event.getProfile() != null || pluginConfig == null)
+		{
+			return;
+		}
+
+		ConfigDescriptor cd = pluginConfig.getConfigDescriptor();
+		if (cd == null || !cd.getGroup().value().equals(event.getGroup()))
+		{
+			return;
+		}
+
+		String key = event.getKey();
+		if (!configItemKeys.contains(key))
+		{
+			return;
+		}
+
+		SwingUtilities.invokeLater(() -> updateConfigItem(key));
+	}
+
+	private void updateConfigItem(String key)
+	{
+		Runnable updater = configItemUpdaters.get(key);
+		if (updater == null)
+		{
+			return;
+		}
+
+		updating = true;
+		try
+		{
+			updater.run();
+		}
+		finally
+		{
+			updating = false;
+		}
 	}
 
 	private JMenuItem createResetMenuItem(PluginConfigurationDescriptor pluginConfig, ConfigItemDescriptor configItemDescriptor)
