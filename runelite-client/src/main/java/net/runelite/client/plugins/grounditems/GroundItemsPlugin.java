@@ -528,7 +528,7 @@ public class GroundItemsPlugin extends Plugin
 				.setTarget(event.getTarget())
 				.setType(MenuAction.RUNELITE);
 			Menu submenu = parent.createSubMenu();
-			final int itemId = event.getIdentifier();
+			final int itemId = itemManager.canonicalize(event.getIdentifier());
 			Color color = getItemColor(itemId);
 
 			if (color != null)
