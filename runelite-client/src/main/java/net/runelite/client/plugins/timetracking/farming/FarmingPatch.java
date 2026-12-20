@@ -42,25 +42,27 @@ class FarmingPatch
 	private final String name;
 	@Getter(onMethod_ = {@Varbit})
 	private final int varbit;
+	private final int geomancyId;
 	@ToString.Include
 	private final PatchImplementation implementation;
 	private final int farmer;
 	private final int patchNumber;
 
-	FarmingPatch(String name, @Varbit int varbit, PatchImplementation implementation)
+	FarmingPatch(String name, @Varbit int varbit, int geomancyId, PatchImplementation implementation)
 	{
-		this(name, varbit, implementation, -1);
+		this(name, varbit, geomancyId, implementation, -1);
 	}
 
-	FarmingPatch(String name, @Varbit int varbit, PatchImplementation implementation, int farmer)
+	FarmingPatch(String name, @Varbit int varbit, int geomancyId, PatchImplementation implementation, int farmer)
 	{
-		this(name, varbit, implementation, farmer, -1);
+		this(name, varbit, geomancyId, implementation, farmer, -1);
 	}
 
-	FarmingPatch(String name, @Varbit int varbit, PatchImplementation implementation, int farmer, int patchNumber)
+	FarmingPatch(String name, @Varbit int varbit, int geomancyId, PatchImplementation implementation, int farmer, int patchNumber)
 	{
 		this.name = name;
 		this.varbit = varbit;
+		this.geomancyId = geomancyId;
 		this.implementation = implementation;
 		this.farmer = farmer;
 		this.patchNumber = patchNumber;

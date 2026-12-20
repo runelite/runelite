@@ -506,4 +506,17 @@ public final class ScriptID
 
 	@ScriptArguments(integer = 4)
 	public static final int BANKMAIN_POPUP_TAB_DRAW = 9221;
+
+	/**
+	 * Populates a single patch of the Geomancy interface
+	 * <ul>
+	 * <li> patch id </li>
+	 * <li> crop item id </li>
+	 * <li> coord with x = minimum yield * 64 + stage, y = watered, z = number of stages </li>
+	 * <li> flags </li>
+	 * <li> patch type name </li>
+	 * </ul>
+	 */
+	@ScriptArguments(integer = 4, string = 1)
+	public static final int FARMING_VIEW_SETPANEL = 1119;
 }
