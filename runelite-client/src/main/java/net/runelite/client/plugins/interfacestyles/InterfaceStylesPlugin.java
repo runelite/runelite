@@ -65,6 +65,10 @@ import net.runelite.client.util.ImageUtil;
 )
 public class InterfaceStylesPlugin extends Plugin
 {
+	// The client sizes the menu at 15px per entry plus an 18px header and 4px border.
+	private static final int MENU_ENTRY_HEIGHT = 15;
+	private static final int MENU_CHROME_HEIGHT = 22;
+
 	@Inject
 	private Client client;
 
@@ -139,15 +143,41 @@ public class InterfaceStylesPlugin extends Plugin
 	@Subscribe(priority = 1)
 	public void onMenuOpened(MenuOpened event)
 	{
-		if (config.condensePlayerOptions())
+		MenuEntry[] menuEntries = event.getMenuEntries();
+		if (config.condensePlayerOptions() && shouldCondensePlayerOptions(menuEntries))
 		{
-			condensePlayerOptions();
+			condensePlayerOptions(menuEntries);
 		}
 	}
 
-	private void condensePlayerOptions()
+	private boolean shouldCondensePlayerOptions(MenuEntry[] menuEntries)
 	{
-		MenuEntry[] menuEntries = client.getMenuEntries();
+		if (menuEntries.length * MENU_ENTRY_HEIGHT + MENU_CHROME_HEIGHT <= client.getCanvasHeight())
+		{
+			return false;
+		}
+
+		for (MenuEntry menuEntry : menuEntries)
+		{
+			if (isCondensablePlayerOption(menuEntry.getPlayer(), menuEntry.getType()))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static boolean isCondensablePlayerOption(Player player, MenuAction type)
+	{
+		return player != null
+			&& type != MenuAction.ITEM_USE_ON_PLAYER
+			&& type != MenuAction.WIDGET_TARGET_ON_PLAYER
+			&& type != MenuAction.WALK;
+	}
+
+	private void condensePlayerOptions(MenuEntry[] menuEntries)
+	{
 		MenuEntry[] newMenus = new MenuEntry[menuEntries.length];
 		int newIdx = 0;
 
@@ -160,7 +190,7 @@ public class InterfaceStylesPlugin extends Plugin
 			MenuAction type = menuEntry.getType();
 
 			Player player = menuEntry.getPlayer();
-			if (player != null && type != MenuAction.ITEM_USE_ON_PLAYER && type != MenuAction.WIDGET_TARGET_ON_PLAYER && type != MenuAction.WALK)
+			if (isCondensablePlayerOption(player, type))
 			{
 				String option = menuEntry.getOption();
 				boolean deprioritized = menuEntry.isDeprioritized();
