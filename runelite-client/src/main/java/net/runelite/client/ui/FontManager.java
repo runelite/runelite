@@ -42,6 +42,7 @@ import javax.swing.text.StyleContext;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.client.RuneLite;
+import net.runelite.client.util.OSType;
 
 @Slf4j
 public class FontManager
@@ -63,9 +64,13 @@ public class FontManager
 	{
 		GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
 
-		try (InputStream inRunescape = FontManager.class.getResourceAsStream("runescape.ttf");
-			InputStream inRunescapeBold = FontManager.class.getResourceAsStream("runescape_bold.ttf");
-			InputStream inRunescapeSmall = FontManager.class.getResourceAsStream("runescape_small.ttf"))
+		// macOS does not support fallback fonts, so use RS fonts there which include
+		// additional glyphs that are commonly used by plugins
+		String fontDir = OSType.getOSType() == OSType.MacOS ? "macos/" : "";
+
+		try (InputStream inRunescape = FontManager.class.getResourceAsStream(fontDir + "runescape.ttf");
+			InputStream inRunescapeBold = FontManager.class.getResourceAsStream(fontDir + "runescape_bold.ttf");
+			InputStream inRunescapeSmall = FontManager.class.getResourceAsStream(fontDir + "runescape_small.ttf"))
 		{
 			Font font = Font.createFont(Font.TRUETYPE_FONT, inRunescape);
 			Font boldFont = Font.createFont(Font.TRUETYPE_FONT, inRunescapeBold);
