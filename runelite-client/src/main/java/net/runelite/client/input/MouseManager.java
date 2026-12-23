@@ -146,8 +146,8 @@ public class MouseManager
 
 	private void checkExtraMouseButtons(MouseEvent mouseEvent)
 	{
-		// Prevent extra mouse buttons from being passed into the client,
-		// as it treats them all as left click
+		// Prevent extra mouse buttons from being passed into the client if they are blocked
+		// Otherwise, consumes event and generates synthetic key event in its place
 		int button = mouseEvent.getButton();
 		if (button < Keybind.FIRST_EXTRA_MOUSE_BUTTON || !runeLiteConfig.blockExtraMouseButtons())
 		{
@@ -155,6 +155,7 @@ public class MouseManager
 		}
 		mouseEvent.consume();
 
+		// Selects correct KeyEvent ID based on press/release
 		int keyEventId;
 		switch (mouseEvent.getID())
 		{
@@ -167,19 +168,20 @@ public class MouseManager
 				return;
 		}
 
-		//
 		Component canvas = mouseEvent.getComponent();
 		if (!canvas.isFocusOwner())
 		{
 			return;
 		}
 
+		// Gathers modifiers to insert into synthetic key event
 		int modifiers = mouseEvent.getModifiersEx() & (
 				InputEvent.SHIFT_DOWN_MASK | InputEvent.CTRL_DOWN_MASK
 						| InputEvent.ALT_DOWN_MASK | InputEvent.META_DOWN_MASK
 						| InputEvent.ALT_GRAPH_DOWN_MASK);
 		int keyCode = Keybind.MOUSE_BUTTON_KEY_CODE_BASE + button;
 
+		//Builds key event
 		KeyEvent keyEvent = new KeyEvent(
 				canvas, keyEventId, mouseEvent.getWhen(), modifiers,
 				keyCode, KeyEvent.CHAR_UNDEFINED)
@@ -191,6 +193,7 @@ public class MouseManager
 			}
 		};
 
+		// Dispatches synthetic key event
 		KeyboardFocusManager.getCurrentKeyboardFocusManager()
 				.redispatchEvent(canvas, keyEvent);
 	}
