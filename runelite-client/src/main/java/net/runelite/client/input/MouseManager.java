@@ -31,13 +31,15 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import net.runelite.client.config.RuneLiteConfig;
+import java.awt.Component;
+import java.awt.KeyboardFocusManager;
+import java.awt.event.InputEvent;
+import java.awt.event.KeyEvent;
+import net.runelite.client.config.Keybind;
 
 @Singleton
 public class MouseManager
 {
-	// Button numbers greater than BUTTON3 have no constant identifier
-	private static final int MOUSE_BUTTON_4 = 4;
-
 	private final List<MouseListener> mouseListeners = new CopyOnWriteArrayList<>();
 	private final List<MouseWheelListener> mouseWheelListeners = new CopyOnWriteArrayList<>();
 
@@ -147,10 +149,50 @@ public class MouseManager
 		// Prevent extra mouse buttons from being passed into the client,
 		// as it treats them all as left click
 		int button = mouseEvent.getButton();
-		if (button >= MOUSE_BUTTON_4 && runeLiteConfig.blockExtraMouseButtons())
+		if (button < Keybind.FIRST_EXTRA_MOUSE_BUTTON || !runeLiteConfig.blockExtraMouseButtons())
 		{
-			mouseEvent.consume();
+			return;
 		}
+		mouseEvent.consume();
+
+		int keyEventId;
+		switch (mouseEvent.getID())
+		{
+			case MouseEvent.MOUSE_PRESSED:
+				keyEventId = KeyEvent.KEY_PRESSED;
+				break;
+			case MouseEvent.MOUSE_RELEASED:
+				keyEventId = KeyEvent.KEY_RELEASED;
+			default:
+				return;
+		}
+
+		//
+		Component canvas = mouseEvent.getComponent();
+		if (!canvas.isFocusOwner())
+		{
+			return;
+		}
+
+		int modifiers = mouseEvent.getModifiersEx() & (
+				InputEvent.SHIFT_DOWN_MASK | InputEvent.CTRL_DOWN_MASK
+						| InputEvent.ALT_DOWN_MASK | InputEvent.META_DOWN_MASK
+						| InputEvent.ALT_GRAPH_DOWN_MASK);
+		int keyCode = Keybind.MOUSE_BUTTON_KEY_CODE_BASE + button;
+
+		KeyEvent keyEvent = new KeyEvent(
+				canvas, keyEventId, mouseEvent.getWhen(), modifiers,
+				keyCode, KeyEvent.CHAR_UNDEFINED)
+		{
+			@Override
+			public int getExtendedKeyCode()
+			{
+				return keyCode;
+			}
+		};
+
+		KeyboardFocusManager.getCurrentKeyboardFocusManager()
+				.redispatchEvent(canvas, keyEvent);
 	}
 
 	public MouseEvent processMouseEntered(MouseEvent mouseEvent)

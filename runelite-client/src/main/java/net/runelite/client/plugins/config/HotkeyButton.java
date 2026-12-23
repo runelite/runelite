@@ -48,6 +48,23 @@ class HotkeyButton extends JButton
 		addMouseListener(new MouseAdapter()
 		{
 			@Override
+			public void mousePressed(MouseEvent e)
+			{
+				if (e.getButton() < Keybind.FIRST_EXTRA_MOUSE_BUTTON
+						|| !HotkeyButton.this.isFocusOwner())
+				{
+					return;
+				}
+
+				int keyCode = Keybind.MOUSE_BUTTON_KEY_CODE_BASE + e.getButton();
+				int modifiers = e.getModifiersEx();
+				setValue(modifierless
+						? new ModifierlessKeybind(keyCode, modifiers)
+						: new Keybind(keyCode, modifiers));
+				e.consume();
+			}
+
+			@Override
 			public void mouseReleased(MouseEvent e)
 			{
 				// Mouse buttons other than button1 don't give focus
