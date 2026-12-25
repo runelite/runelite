@@ -130,16 +130,21 @@ public class ItemStatChanges
 		add(range(food(5), food(8)), ItemID.SNAIL_CORPSE_COOKED2);
 		add(range(food(7), food(9)), ItemID.SNAIL_CORPSE_COOKED3);
 		add(range(food(7), food(10)), ItemID.TBW_SPIDER_ON_STICK_COOKED, ItemID.TBW_SPIDER_ON_SHAFT_COOKED);
-		add(combo(food(8), food(6)), ItemID.GRAAHK_COOKED);
-		add(combo(food(9), food(8)), ItemID.KYATT_COOKED);
-		add(combo(food(11), food(8)), ItemID.FENNECFOX_COOKED);
-		add(combo(food(13), food(10), heal(RUN_ENERGY, 10)), ItemID.DASHINGKEBBIT_COOKED);
-		add(combo(food(12), food(9)), ItemID.ANTELOPESUN_COOKED);
-		add(combo(food(14), food(12)), ItemID.ANTELOPEMOON_COOKED);
 		add(new CappedStatBoost(HITPOINTS, max -> 18, max -> Math.min((int) (max * 0.2), 10)), ItemID.HADDOCK);
 		add(combo(food(19), heal(RUN_ENERGY, 20)), ItemID.YELLOWFIN);
 		add(combo(food(22), heal(PRAYER, 5)), ItemID.BLUEFIN);
 		add(combo(food(9), boost(STRENGTH, 2)), ItemID.TBONE_STEAK);
+
+		// Hunter meats
+		add(offsetFood(4, 4), ItemID.WILDKEBBIT_COOKED);
+		add(offsetFood(6, 5), ItemID.LARUPIA_COOKED);
+		add(offsetFood(7, 5), ItemID.BARBKEBBIT_COOKED);
+		add(offsetFood(8, 6), ItemID.GRAAHK_COOKED);
+		add(offsetFood(9, 8), ItemID.KYATT_COOKED);
+		add(offsetFood(11, 8), ItemID.FENNECFOX_COOKED);
+		add(offsetFood(12, 9), ItemID.ANTELOPESUN_COOKED);
+		add(combo(offsetFood(13, 10), heal(RUN_ENERGY, 10)), ItemID.DASHINGKEBBIT_COOKED);
+		add(offsetFood(14, 12), ItemID.ANTELOPEMOON_COOKED);
 
 		// Dorgeshuun Cuisine
 		add(food(2), ItemID.DORGESH_BAT_SHISH, ItemID.DORGESH_CRISPY_FROGLEGS, ItemID.DORGESH_CAVE_CRAWLER_FILLETS, ItemID.DORGESH_WALL_BEAST_FINGERS, ItemID.DORGESH_FROG_BURGER, ItemID.DORGESH_FROG_SPAWN_GUMBO, ItemID.DORGESH_GREEN_GLOOP_SOUP,
