@@ -65,6 +65,8 @@ import net.runelite.client.util.ImageUtil;
 )
 public class InterfaceStylesPlugin extends Plugin
 {
+	private static final int CONDENSE_PLAYER_OPTIONS_THRESHOLD = 40;
+
 	@Inject
 	private Client client;
 
@@ -139,7 +141,7 @@ public class InterfaceStylesPlugin extends Plugin
 	@Subscribe(priority = 1)
 	public void onMenuOpened(MenuOpened event)
 	{
-		if (config.condensePlayerOptions())
+		if (config.condensePlayerOptions() && event.getMenuEntries().length > CONDENSE_PLAYER_OPTIONS_THRESHOLD)
 		{
 			condensePlayerOptions();
 		}
