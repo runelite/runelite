@@ -25,6 +25,7 @@
 package net.runelite.client.plugins.config;
 
 import com.google.common.base.Splitter;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
@@ -41,9 +42,30 @@ class PluginSearch
 	public static <T extends SearchablePlugin> List<T> search(Collection<T> searchablePlugins, String query)
 	{
 		return searchablePlugins.stream()
-			.filter(plugin -> Text.matchesSearchTerms(SPLITTER.split(query.toLowerCase()), plugin.getKeywords()))
+			.filter(plugin -> matchesSearchTerms(plugin, SPLITTER.split(query.toLowerCase())))
 			.sorted(comparator(query))
 			.collect(Collectors.toList());
+	}
+
+	private static boolean matchesSearchTerms(SearchablePlugin plugin, Iterable<String> searchTerms)
+	{
+		List<String> textSearchTerms = new ArrayList<>();
+		for (String term : searchTerms)
+		{
+			if (term.equals("enabled") || term.equals("disabled"))
+			{
+				if (!term.equals(plugin.getStatusKeyword()))
+				{
+					return false;
+				}
+			}
+			else
+			{
+				textSearchTerms.add(term);
+			}
+		}
+
+		return Text.matchesSearchTerms(textSearchTerms, plugin.getKeywords());
 	}
 
 	private static Comparator<SearchablePlugin> comparator(String query)
