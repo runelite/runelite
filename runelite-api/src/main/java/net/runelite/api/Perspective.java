@@ -1077,7 +1077,7 @@ public class Perspective
 		};
 
 		int vpX1 = client.getViewportXOffset();
-		int vpY1 = client.getViewportXOffset();
+		int vpY1 = client.getViewportYOffset();
 		int vpX2 = vpX1 + client.getViewportWidth();
 		int vpY2 = vpY1 + client.getViewportHeight();
 
