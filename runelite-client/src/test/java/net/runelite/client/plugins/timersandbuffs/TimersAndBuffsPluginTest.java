@@ -439,6 +439,23 @@ public class TimersAndBuffsPluginTest
 	}
 
 	@Test
+	public void testOfferingCooldown()
+	{
+		when(timersAndBuffsConfig.showArceuusCooldown()).thenReturn(true);
+
+		VarbitChanged varbitChanged = new VarbitChanged();
+		varbitChanged.setVarbitId(VarbitID.ARCEUUS_OFFERING_COOLDOWN);
+		varbitChanged.setValue(1);
+		timersAndBuffsPlugin.onVarbitChanged(varbitChanged);
+
+		ArgumentCaptor<InfoBox> captor = ArgumentCaptor.forClass(InfoBox.class);
+		verify(infoBoxManager).addInfoBox(captor.capture());
+		TimerTimer infoBox = (TimerTimer) captor.getValue();
+		assertEquals(GameTimer.OFFERING_COOLDOWN, infoBox.getTimer());
+		assertEquals(Duration.of(9, RSTimeUnit.GAME_TICKS), infoBox.getDuration());
+	}
+
+	@Test
 	public void testShadowVeil()
 	{
 		when(timersAndBuffsConfig.showArceuus()).thenReturn(true);
