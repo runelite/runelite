@@ -60,6 +60,10 @@ public class Keybind
 	private final int keyCode;
 	private final int modifiers;
 
+	public static final int FIRST_EXTRA_MOUSE_BUTTON = 4;
+	public static final int MOUSE_BUTTON_KEY_CODE_BASE = 0x02000000;
+	private static final int MOUSE_BUTTON_KEY_CODE_LIMIT = MOUSE_BUTTON_KEY_CODE_BASE + 0x10000;
+
 	protected Keybind(int keyCode, int modifiers, boolean ignoreModifiers)
 	{
 		modifiers &= KEYBOARD_MODIFIER_MASK;
@@ -157,6 +161,11 @@ public class Keybind
 		if (keyCode == KeyEvent.VK_UNDEFINED)
 		{
 			key = "";
+		}
+		else if (keyCode >= MOUSE_BUTTON_KEY_CODE_BASE + FIRST_EXTRA_MOUSE_BUTTON
+				&& keyCode < MOUSE_BUTTON_KEY_CODE_LIMIT)
+		{
+			key = "Mouse " + (keyCode - MOUSE_BUTTON_KEY_CODE_BASE);
 		}
 		else
 		{
