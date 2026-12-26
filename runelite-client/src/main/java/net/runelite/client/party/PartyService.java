@@ -152,6 +152,7 @@ public class PartyService
 	{
 		if (wsClient.isOpen())
 		{
+			wsClient.part();
 			wsClient.close();
 			memberId = randomMemberId(); // use a different member id between parties
 		}

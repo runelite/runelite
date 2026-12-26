@@ -117,6 +117,16 @@ public class WSClient extends WebSocketListener implements AutoCloseable
 		send(c2s);
 	}
 
+	void part()
+	{
+		final Party.Part part = Party.Part.newBuilder()
+			.build();
+		final Party.C2S c2s = Party.C2S.newBuilder()
+			.setPart(part)
+			.build();
+		send(c2s);
+	}
+
 	void send(WebsocketMessage message)
 	{
 		log.debug("Sending: {}", message);
