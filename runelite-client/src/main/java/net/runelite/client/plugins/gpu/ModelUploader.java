@@ -165,7 +165,7 @@ class ModelUploader
 
 		final int diameter = model.getDiameter();
 		final int radius = model.getRadius();
-		if (diameter >= MAX_DIAMETER)
+		if (diameter <= 0 || diameter >= MAX_DIAMETER)
 		{
 			return 0;
 		}
@@ -192,8 +192,10 @@ class ModelUploader
 
 				if (aX == -5000 || bX == -5000 || cX == -5000 || (aX - bX) * (cY - bY) - (cX - bX) * (aY - bY) > 0)
 				{
+					// Model bounds are approximate and the distances are truncated, so a face can
+					// land just outside [0, diameter). Clamp it to the nearest sort bucket.
 					int distance = radius + (distances[v1] + distances[v2] + distances[v3]) / 3;
-					assert distance >= 0 && distance < diameter;
+					distance = Math.max(0, Math.min(distance, diameter - 1));
 
 					if (zsortTail[distance] == (char) -1)
 					{
