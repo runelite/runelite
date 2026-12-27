@@ -144,7 +144,7 @@ enum Task
 	OTHERWORLDLY_BEING("Otherworldly beings", ItemID.SECRET_GHOST_HAT),
 	PHANTOM_MUSPAH("The Phantom Muspah", ItemID.MUSPAHPET),
 	PIRATES("Pirates", ItemID.BREW_RED_PIRATE_HAT, "Pirate"),
-	PYREFIENDS("Pyrefiends", ItemID.SLAYERGUIDE_PYRFIEND, "Flaming pyrelord"),
+	PYREFIENDS("Pyrefiends", ItemID.SLAYERGUIDE_PYRFIEND, "Flaming pyrelord", "Pyrelord"),
 	RATS("Rats", ItemID.RATS_TAIL),
 	RED_DRAGONS("Red dragons", ItemID.POH_DRAGON),
 	REVENANTS("Revenants", ItemID.WILD_CAVE_BRACELET_CHARGED),
