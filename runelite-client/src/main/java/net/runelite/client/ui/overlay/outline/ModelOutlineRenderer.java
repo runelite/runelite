@@ -570,6 +570,7 @@ public class ModelOutlineRenderer
 		final int[] indices2 = model.getFaceIndices2();
 		final int[] indices3 = model.getFaceIndices3();
 		final byte[] triangleTransparencies = model.getFaceTransparencies();
+		final int[] color3 = model.getFaceColors3();
 
 		for (int i = 0; i < triangleCount; i++)
 		{
@@ -577,7 +578,8 @@ public class ModelOutlineRenderer
 				projectedVerticesY[indices2[i]] != Integer.MIN_VALUE &&
 				projectedVerticesY[indices3[i]] != Integer.MIN_VALUE &&
 				// 254 and 255 counts as fully transparent
-				(triangleTransparencies == null || (triangleTransparencies[i] & 255) < 254))
+				(triangleTransparencies == null || (triangleTransparencies[i] & 255) < 254) &&
+				color3[i] != -2)
 			{
 				final int index1 = indices1[i];
 				final int index2 = indices2[i];
