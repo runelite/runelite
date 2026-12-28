@@ -97,10 +97,10 @@ public class AnimationSmoothingPlugin extends Plugin
 			case AnimationID.TOA_SOT_CAST_B:
 			case AnimationID.TOA_SOT_CAST_B_FEMALE:
 
+			case AnimationID.VFX_OBLIGATOR_CHARGED_THRUST_MALE:
 			case AnimationID.TFA_HUMAN_OBLIGATOR_ATTACK:
-			case AnimationID.TFA_HUMAN_OBLIGATOR_MULTIHIT:
+			case AnimationID.VFX_OBLIGATOR_CHARGED_THRUST_FEMALE:
 			case AnimationID.TFA_HUMAN_OBLIGATOR_ATTACK_FEMALE:
-			case AnimationID.TFA_HUMAN_OBLIGATOR_MULTIHIT_FEMALE:
 
 			case AnimationID.BASILISK_KNIGHT_MELEE:
 
