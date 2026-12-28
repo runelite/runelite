@@ -33,6 +33,8 @@ import net.runelite.api.Client;
 import net.runelite.api.Constants;
 import net.runelite.api.GameState;
 import net.runelite.api.Player;
+import net.runelite.api.WorldEntity;
+import net.runelite.api.WorldView;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.BeforeRender;
@@ -104,13 +106,37 @@ public class SkyboxPlugin extends Plugin
 		}
 
 		Player player = client.getLocalPlayer();
-		if (player == null)
+		LocalPoint p = player == null ? null : player.getLocalLocation();
+		WorldView top = client.getTopLevelWorldView();
+		if (p == null || top == null)
 		{
 			return;
 		}
 
-		Color overrideColor = WorldPoint.getMirrorPoint(player.getWorldLocation(), true).getY() < Constants.OVERWORLD_MAX_Y
-			? config.customOverworldColor() : config.customOtherColor();
+		boolean instance = top.isInstance();
+		boolean onBoat = p.getWorldView() != WorldView.TOPLEVEL;
+		if (onBoat)
+		{
+			WorldEntity boat = top.worldEntities().byIndex(p.getWorldView());
+			p = boat == null ? null : boat.transformToMainWorld(p);
+			if (p == null)
+			{
+				return;
+			}
+		}
+
+		int baseX = top.getBaseX();
+		int baseY = top.getBaseY();
+		int plane = top.getPlane();
+
+		// fromLocalInstance would decode a missing chunk (-1) as an underground tile.
+		Color overrideColor = null;
+		if (!instance || mapChunk((baseX + p.getSceneX()) / 8, (baseY + p.getSceneY()) / 8, plane) != -1)
+		{
+			WorldPoint location = instance || onBoat ? WorldPoint.fromLocalInstance(client, p, plane) : player.getWorldLocation();
+			overrideColor = WorldPoint.getMirrorPoint(location, true).getY() < Constants.OVERWORLD_MAX_Y
+				? config.customOverworldColor() : config.customOtherColor();
+		}
 		if (overrideColor != null)
 		{
 			client.setSkyboxColor(overrideColor.getRGB());
@@ -125,7 +151,6 @@ public class SkyboxPlugin extends Plugin
 		}
 		else
 		{
-			LocalPoint p = player.getLocalLocation();
 			px = p.getX();
 			py = p.getY();
 		}
@@ -134,17 +159,14 @@ public class SkyboxPlugin extends Plugin
 		int spx = -((client.getCameraX() - px) >> 1);
 		int spy = -((client.getCameraY() - py) >> 1);
 
-		int baseX = client.getBaseX();
-		int baseY = client.getBaseY();
-
 		client.setSkyboxColor(skybox.getColorForPoint(
 			baseX + ((px + spx) / 128.f),
 			baseY + ((py + spy) / 128.f),
 			baseX + (px / 128),
 			baseY + (py / 128),
-			client.getPlane(),
+			plane,
 			client.getTextureProvider().getBrightness(),
-			client.isInInstancedRegion() ? this::mapChunk : null
+			instance ? this::mapChunk : null
 		));
 	}
 
