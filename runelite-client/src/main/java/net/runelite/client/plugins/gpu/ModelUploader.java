@@ -32,7 +32,7 @@ import net.runelite.api.Projection;
 
 class ModelUploader
 {
-	final int[] distances;
+	final float[] distances;
 	final char[] zsortHead, zsortTail, zsortNext;
 
 	private final float[] modelProjectedX;
@@ -59,7 +59,7 @@ class ModelUploader
 	private static final int FACE_SIZE = (VAO.VERT_SIZE >> 2) * 3;
 
 	{
-		distances = new int[MAX_VERTEX_COUNT];
+		distances = new float[MAX_VERTEX_COUNT];
 		zsortHead = new char[MAX_DIAMETER];
 		zsortTail = new char[MAX_DIAMETER];
 		zsortNext = new char[MAX_FACE_COUNT];
@@ -126,7 +126,7 @@ class ModelUploader
 		}
 
 		float[] p = proj.project(x, y, z, rt.tmp);
-		int zero = (int) p[2];
+		float zero = p[2];
 
 		for (int v = 0; v < vertexCount; ++v)
 		{
@@ -151,7 +151,7 @@ class ModelUploader
 			modelLocalZ[v] = vertexZ;
 
 			p = proj.project(vertexX, vertexY, vertexZ, rt.tmp);
-			distances[v] = (int) p[2] - zero;
+			distances[v] = p[2] - zero;
 			if (p[2] >= 50)
 			{
 				modelProjectedX[v] = p[0] / p[2];
@@ -192,7 +192,7 @@ class ModelUploader
 
 				if (aX == -5000 || bX == -5000 || cX == -5000 || (aX - bX) * (cY - bY) - (cX - bX) * (aY - bY) > 0)
 				{
-					int distance = radius + (distances[v1] + distances[v2] + distances[v3]) / 3;
+					int distance = radius + (int) (distances[v1] + distances[v2] + distances[v3]) / 3;
 					assert distance >= 0 && distance < diameter;
 
 					if (zsortTail[distance] == (char) -1)
