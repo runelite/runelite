@@ -29,10 +29,11 @@ import com.google.inject.Provides;
 import javax.inject.Inject;
 import javax.swing.SwingUtilities;
 import net.runelite.api.Client;
-import net.runelite.client.events.ConfigChanged;
 import net.runelite.api.events.ResizeableChanged;
+import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.input.MouseManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
@@ -50,6 +51,9 @@ public class StretchedModePlugin extends Plugin
 	private Client client;
 
 	@Inject
+	private ClientThread clientThread;
+
+	@Inject
 	private StretchedModeConfig config;
 
 	@Inject
@@ -64,6 +68,8 @@ public class StretchedModePlugin extends Plugin
 	@Inject
 	private TranslateMouseWheelListener mouseWheelListener;
 
+	private volatile boolean active;
+
 	@Provides
 	StretchedModeConfig provideConfig(ConfigManager configManager)
 	{
@@ -76,17 +82,16 @@ public class StretchedModePlugin extends Plugin
 		mouseManager.registerMouseListener(0, mouseListener);
 		mouseManager.registerMouseWheelListener(0, mouseWheelListener);
 
-		client.setStretchedEnabled(true);
-		updateConfig();
+		active = true;
+		clientThread.invoke(this::updateConfig);
 	}
 
 	@Override
 	protected void shutDown() throws Exception
 	{
-		client.setStretchedEnabled(false);
-		client.setStretchedKeepAspectRatio(config.keepAspectRatio());
-		client.invalidateStretching(true);
-		SwingUtilities.invokeLater(() -> clientUI.setFixedGameAspect(false));
+		active = false;
+		clientUI.setConstrainWindowAspect(false);
+		clientThread.invoke(this::updateConfig);
 
 		mouseManager.unregisterMouseListener(mouseListener);
 		mouseManager.unregisterMouseWheelListener(mouseWheelListener);
@@ -95,35 +100,32 @@ public class StretchedModePlugin extends Plugin
 	@Subscribe
 	public void onResizeableChanged(ResizeableChanged event)
 	{
-		updateAspectRatio();
-		client.invalidateStretching(true);
+		clientThread.invoke(this::updateConfig);
 	}
 
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event)
 	{
-		if (!event.getGroup().equals("stretchedmode"))
+		if (StretchedModeConfig.GROUP.equals(event.getGroup()))
 		{
-			return;
+			clientThread.invoke(this::updateConfig);
 		}
-
-		updateConfig();
 	}
 
 	private void updateConfig()
 	{
-		client.setStretchedIntegerScaling(config.integerScaling());
-		updateAspectRatio();
-		client.setStretchedFast(config.increasedPerformance());
-		client.setScalingFactor(config.scalingFactor());
+		boolean enabled = active;
+		boolean constrain = enabled && config.constrainWindowAspect() && !client.isResized();
+		client.setStretchedEnabled(enabled);
+		client.setStretchedKeepAspectRatio(constrain || config.keepAspectRatio());
+		if (enabled)
+		{
+			client.setStretchedIntegerScaling(config.integerScaling());
+			client.setStretchedFast(config.increasedPerformance());
+			client.setScalingFactor(config.scalingFactor());
+		}
 
 		client.invalidateStretching(true);
-	}
-
-	private void updateAspectRatio()
-	{
-		boolean constrain = config.constrainWindowAspect() && !client.isResized();
-		client.setStretchedKeepAspectRatio(constrain || config.keepAspectRatio());
-		SwingUtilities.invokeLater(() -> clientUI.setFixedGameAspect(constrain));
+		SwingUtilities.invokeLater(() -> clientUI.setConstrainWindowAspect(active && constrain));
 	}
 }

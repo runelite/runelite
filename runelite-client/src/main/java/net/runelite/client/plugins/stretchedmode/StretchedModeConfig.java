@@ -30,9 +30,11 @@ import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
 import net.runelite.client.config.Units;
 
-@ConfigGroup("stretchedmode")
+@ConfigGroup(StretchedModeConfig.GROUP)
 public interface StretchedModeConfig extends Config
 {
+	String GROUP = "stretchedmode";
+
 	@ConfigItem(
 		keyName = "keepAspectRatio",
 		name = "Keep aspect ratio",

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2017, Adam <Adam@sigterm.info>
+ * Copyright (c) 2026, Evan J <https://github.com/defevan>
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -25,35 +25,56 @@
 package net.runelite.client.ui;
 
 import java.awt.Dimension;
+import net.runelite.api.Constants;
 import org.junit.Test;
 import static org.junit.Assert.assertEquals;
 
 public class FixedAspectResizeTest
 {
-	private static final Dimension FIXED = new Dimension(765, 503);
+	private static final Dimension FIXED = Constants.GAME_FIXED_SIZE;
+	private static final Dimension UNBOUNDED = new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE);
 
 	@Test
-	public void preservesTheDimensionBeingDragged()
+	public void preservesResizeAxis()
 	{
 		Dimension doubleSize = new Dimension(1530, 1006);
-		assertEquals(doubleSize, FixedAspectResize.constrain(new Dimension(1530, 503), FIXED));
-		assertEquals(doubleSize, FixedAspectResize.constrain(new Dimension(765, 1006), FIXED));
+		assertEquals(doubleSize, FixedAspectResize.constrain(new Dimension(1530, 503), FIXED, FIXED, UNBOUNDED));
+		assertEquals(doubleSize, FixedAspectResize.constrain(new Dimension(765, 1006), FIXED, FIXED, UNBOUNDED));
 	}
 
 	@Test
-	public void neverShrinksBelowTheNativeGameSize()
+	public void respectsMinimumGameSize()
 	{
-		assertEquals(FIXED, FixedAspectResize.constrain(new Dimension(600, 300), FIXED));
+		assertEquals(FIXED, FixedAspectResize.constrain(new Dimension(600, 300), FIXED, FIXED, UNBOUNDED));
+		assertEquals(new Dimension(1004, 660), FixedAspectResize.constrain(
+			new Dimension(830, 660), null, new Dimension(765, 660), UNBOUNDED));
 	}
 
 	@Test
-	public void acceptingEitherRoundedDimensionAvoidsASecondAdjustment()
+	public void fitsWithinMaximumGameSize()
 	{
-		Dimension fromWidth = FixedAspectResize.constrain(new Dimension(1000, 800), null);
-		Dimension fromHeight = FixedAspectResize.constrain(new Dimension(765, 666), FIXED);
+		assertEquals(new Dimension(1217, 800), FixedAspectResize.constrain(
+			new Dimension(1600, 750), FIXED, FIXED, new Dimension(1600, 800)));
+		assertEquals(new Dimension(1100, 723), FixedAspectResize.constrain(
+			new Dimension(765, 900), FIXED, FIXED, new Dimension(1100, 900)));
+	}
+
+	@Test
+	public void preservesSizeWhenConstraintCannotFit()
+	{
+		Dimension requested = new Dimension(900, 600);
+		assertEquals(requested, FixedAspectResize.constrain(requested, null,
+			new Dimension(765, 600), new Dimension(900, 700)));
+	}
+
+	@Test
+	public void roundedSizesAreStable()
+	{
+		Dimension fromWidth = FixedAspectResize.constrain(new Dimension(1000, 800), null, FIXED, UNBOUNDED);
+		Dimension fromHeight = FixedAspectResize.constrain(new Dimension(765, 666), FIXED, FIXED, UNBOUNDED);
 		assertEquals(new Dimension(1000, 658), fromWidth);
 		assertEquals(new Dimension(1013, 666), fromHeight);
-		assertEquals(fromWidth, FixedAspectResize.constrain(fromWidth, fromWidth));
-		assertEquals(fromHeight, FixedAspectResize.constrain(fromHeight, fromHeight));
+		assertEquals(fromWidth, FixedAspectResize.constrain(fromWidth, fromWidth, FIXED, UNBOUNDED));
+		assertEquals(fromHeight, FixedAspectResize.constrain(fromHeight, fromHeight, FIXED, UNBOUNDED));
 	}
 }

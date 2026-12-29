@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2016-2017, Adam <Adam@sigterm.info>
+ * Copyright (c) 2026, Evan J <https://github.com/defevan>
  * All rights reserved.
  *
  * Redistribution and use in source and binary forms, with or without
@@ -24,36 +24,44 @@
  */
 package net.runelite.client.ui;
 
+import com.google.common.primitives.Ints;
 import java.awt.Dimension;
+import javax.annotation.Nullable;
 import net.runelite.api.Constants;
 
 final class FixedAspectResize
 {
-	private static final double ASPECT = (double) Constants.GAME_FIXED_WIDTH / Constants.GAME_FIXED_HEIGHT;
-
 	private FixedAspectResize()
 	{
 	}
 
-	static Dimension constrain(Dimension requested, Dimension previous)
+	static Dimension constrain(Dimension requested, @Nullable Dimension previous, Dimension minimum, Dimension maximum)
 	{
-		// Either edge can be exact, with the other rounded to a whole pixel.
-		if (requested.width >= Constants.GAME_FIXED_WIDTH && requested.height >= Constants.GAME_FIXED_HEIGHT
-			&& (Math.round(requested.width / ASPECT) == requested.height
-				|| Math.round(requested.height * ASPECT) == requested.width))
+		double aspect = Constants.GAME_FIXED_ASPECT_RATIO;
+		int minHeight = Math.max(Constants.GAME_FIXED_HEIGHT, minimum.height);
+		// Account for rounding to the nearest height pixel when deriving the width limits.
+		int minWidth = Math.max(Math.max(Constants.GAME_FIXED_WIDTH, minimum.width),
+			(int) Math.ceil((minHeight - 0.5) * aspect));
+		int maxWidth = (int) Math.min(maximum.width, Math.ceil((maximum.height + 0.5) * aspect) - 1);
+		if (minWidth > maxWidth)
 		{
 			return requested;
 		}
 
-		double widthChange = previous == null ? 0 : Math.abs((double) requested.width / previous.width - 1);
-		double heightChange = previous == null ? 0 : Math.abs((double) requested.height / previous.height - 1);
-		if (widthChange >= heightChange)
+		// Either axis may have been used to calculate the other on a previous resize.
+		if (requested.width >= minWidth && requested.width <= maxWidth
+			&& requested.height >= minHeight && requested.height <= maximum.height
+			&& (Math.round(requested.width / aspect) == requested.height
+				|| Math.round(requested.height * aspect) == requested.width))
 		{
-			int width = Math.max(Constants.GAME_FIXED_WIDTH, requested.width);
-			return new Dimension(width, (int) Math.round(width / ASPECT));
+			return requested;
 		}
 
-		int height = Math.max(Constants.GAME_FIXED_HEIGHT, requested.height);
-		return new Dimension((int) Math.round(height * ASPECT), height);
+		// Preserve the axis that changed most relative to its previous size.
+		double widthChange = previous == null ? 0 : Math.abs((double) requested.width / previous.width - 1);
+		double heightChange = previous == null ? 0 : Math.abs((double) requested.height / previous.height - 1);
+		int width = widthChange >= heightChange ? requested.width : (int) Math.round(requested.height * aspect);
+		width = Ints.constrainToRange(width, minWidth, maxWidth);
+		return new Dimension(width, (int) Math.round(width / aspect));
 	}
 }

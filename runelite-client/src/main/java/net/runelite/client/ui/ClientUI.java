@@ -150,8 +150,8 @@ public class ClientUI
 
 	private String lastNormalBounds;
 	private final Timer normalBoundsTimer;
-	private final Timer fixedGameAspectTimer;
-	private boolean fixedGameAspect;
+	private final Timer windowAspectTimer;
+	private boolean constrainWindowAspect;
 	private Dimension lastFixedGameSize;
 
 	@Inject(optional = true)
@@ -191,8 +191,8 @@ public class ClientUI
 
 		normalBoundsTimer = new Timer(250, _ev -> setLastNormalBounds());
 		normalBoundsTimer.setRepeats(false);
-		fixedGameAspectTimer = new Timer(160, _ev -> constrainFixedGameSize());
-		fixedGameAspectTimer.setRepeats(false);
+		windowAspectTimer = new Timer(160, _ev -> constrainFixedGameSize());
+		windowAspectTimer.setRepeats(false);
 	}
 
 	@Subscribe
@@ -334,6 +334,10 @@ public class ClientUI
 				public void componentResized(ComponentEvent e)
 				{
 					windowBoundsChanged();
+					if (constrainWindowAspect)
+					{
+						windowAspectTimer.restart();
+					}
 				}
 
 				@Override
@@ -347,17 +351,6 @@ public class ClientUI
 			content.setLayout(new Layout());
 
 			clientPanel = new ClientPanel(this.client);
-			clientPanel.addComponentListener(new ComponentAdapter()
-			{
-				@Override
-				public void componentResized(ComponentEvent e)
-				{
-					if (fixedGameAspect)
-					{
-						fixedGameAspectTimer.restart();
-					}
-				}
-			});
 			content.add(clientPanel);
 
 			content.add(sidebar.get());
@@ -957,24 +950,26 @@ public class ClientUI
 		}
 	}
 
-	/** Enables proportional resizing of the fixed game area. Must be called on the EDT. */
-	public void setFixedGameAspect(boolean enabled)
+	/**
+	 * Enables proportional resizing of the fixed game area. Must be called on the EDT.
+	 */
+	public void setConstrainWindowAspect(boolean enabled)
 	{
 		assert SwingUtilities.isEventDispatchThread();
-		if (fixedGameAspect == enabled)
+		if (constrainWindowAspect == enabled)
 		{
 			return;
 		}
 
-		fixedGameAspect = enabled;
+		constrainWindowAspect = enabled;
 		lastFixedGameSize = null;
 		if (enabled)
 		{
-			fixedGameAspectTimer.restart();
+			windowAspectTimer.restart();
 		}
 		else
 		{
-			fixedGameAspectTimer.stop();
+			windowAspectTimer.stop();
 		}
 	}
 
@@ -989,33 +984,31 @@ public class ClientUI
 		}
 
 		Dimension gameSize = clientPanel.getSize();
-		if (gameSize.width <= 0 || gameSize.height <= 0)
-		{
-			return;
-		}
-
-		Dimension target = FixedAspectResize.constrain(gameSize, lastFixedGameSize);
-		lastFixedGameSize = gameSize;
-		if (target.equals(gameSize))
+		if (gameSize.width <= 0 || gameSize.height <= 0 || gameSize.equals(lastFixedGameSize))
 		{
 			return;
 		}
 
 		Rectangle bounds = frame.getBounds();
-		// Apply the game area's size delta to the frame, leaving room for decorations and sidebars.
-		Dimension size = new Dimension(bounds.width + target.width - gameSize.width,
-			bounds.height + target.height - gameSize.height);
+		// The aspect ratio applies to the game area after accounting for the sidebar and decorations.
+		int extraWidth = bounds.width - gameSize.width;
+		int extraHeight = bounds.height - gameSize.height;
 		Dimension minimum = frame.getMinimumSize();
-		Rectangle display = frame.getGraphicsConfiguration().getBounds();
-		if (size.width < minimum.width || size.height < minimum.height
-			|| (config.containInScreen() != ContainableFrame.Mode.NEVER
-				&& (size.width > display.width || size.height > display.height)))
+		Dimension minGameSize = new Dimension(minimum.width - extraWidth, minimum.height - extraHeight);
+		Dimension maxGameSize = new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE);
+		if (config.containInScreen() != ContainableFrame.Mode.NEVER)
 		{
-			return;
+			Rectangle display = frame.getGraphicsConfiguration().getBounds();
+			maxGameSize.setSize(display.width - extraWidth, display.height - extraHeight);
 		}
 
-		lastFixedGameSize = target;
-		frame.containedSetSize(size, bounds, false);
+		Dimension target = FixedAspectResize.constrain(gameSize, lastFixedGameSize, minGameSize, maxGameSize);
+		lastFixedGameSize = gameSize;
+		if (!target.equals(gameSize))
+		{
+			Dimension size = new Dimension(target.width + extraWidth, target.height + extraHeight);
+			frame.containedSetSize(size, bounds, false);
+		}
 	}
 
 	private void setLastNormalBounds()
@@ -1274,6 +1267,7 @@ public class ClientUI
 			int sidebarWidth = sidebar.isVisible()
 				? sidebar.getPreferredSize().width
 				: 0;
+			boolean sidebarWidthChanged = sidebarWidth != sidebar.getWidth();
 
 			boolean keepGameSize = (frame.getExtendedState() & Frame.MAXIMIZED_HORIZ) == 0
 				&& (config.automaticResizeType() == ExpandResizeType.KEEP_GAME_SIZE || forceSizingClient);
@@ -1305,6 +1299,12 @@ public class ClientUI
 			{
 				client.setBounds(insets.left, insets.top, clientWidth, innerHeight);
 				sidebar.setBounds(insets.left + clientWidth, insets.top, sidebarWidth, innerHeight);
+			}
+
+			if (sidebarWidthChanged && lastFixedGameSize != null)
+			{
+				// Use the new game area as the baseline without overriding the sidebar resize policy.
+				lastFixedGameSize = client.getSize();
 			}
 
 			Rectangle oldBounds = frame.getBounds();
