@@ -34,47 +34,89 @@ public class FixedAspectResizeTest
 	private static final Dimension FIXED = Constants.GAME_FIXED_SIZE;
 	private static final Dimension UNBOUNDED = new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE);
 
+	private final FixedAspectResize resize = new FixedAspectResize();
+
 	@Test
 	public void preservesResizeAxis()
 	{
 		Dimension doubleSize = new Dimension(1530, 1006);
-		assertEquals(doubleSize, FixedAspectResize.constrain(new Dimension(1530, 503), FIXED, FIXED, UNBOUNDED));
-		assertEquals(doubleSize, FixedAspectResize.constrain(new Dimension(765, 1006), FIXED, FIXED, UNBOUNDED));
+		resize.constrain(FIXED, FIXED, UNBOUNDED);
+		assertEquals(doubleSize, resize.constrain(new Dimension(1530, 503), FIXED, UNBOUNDED));
+		resize.reset();
+		resize.constrain(FIXED, FIXED, UNBOUNDED);
+		assertEquals(doubleSize, resize.constrain(new Dimension(765, 1006), FIXED, UNBOUNDED));
 	}
 
 	@Test
 	public void respectsMinimumGameSize()
 	{
-		assertEquals(FIXED, FixedAspectResize.constrain(new Dimension(600, 300), FIXED, FIXED, UNBOUNDED));
-		assertEquals(new Dimension(1004, 660), FixedAspectResize.constrain(
-			new Dimension(830, 660), null, new Dimension(765, 660), UNBOUNDED));
+		assertEquals(FIXED, resize.constrain(new Dimension(600, 300), FIXED, UNBOUNDED));
+		assertEquals(new Dimension(1004, 660), resize.constrain(
+			new Dimension(830, 660), new Dimension(765, 660), UNBOUNDED));
 	}
 
 	@Test
 	public void fitsWithinMaximumGameSize()
 	{
-		assertEquals(new Dimension(1217, 800), FixedAspectResize.constrain(
-			new Dimension(1600, 750), FIXED, FIXED, new Dimension(1600, 800)));
-		assertEquals(new Dimension(1100, 723), FixedAspectResize.constrain(
-			new Dimension(765, 900), FIXED, FIXED, new Dimension(1100, 900)));
+		resize.constrain(FIXED, FIXED, UNBOUNDED);
+		assertEquals(new Dimension(1217, 800), resize.constrain(
+			new Dimension(1600, 750), FIXED, new Dimension(1600, 800)));
+		resize.reset();
+		resize.constrain(FIXED, FIXED, UNBOUNDED);
+		assertEquals(new Dimension(1100, 723), resize.constrain(
+			new Dimension(765, 900), FIXED, new Dimension(1100, 900)));
 	}
 
 	@Test
 	public void preservesSizeWhenConstraintCannotFit()
 	{
 		Dimension requested = new Dimension(900, 600);
-		assertEquals(requested, FixedAspectResize.constrain(requested, null,
+		assertEquals(requested, resize.constrain(requested,
 			new Dimension(765, 600), new Dimension(900, 700)));
 	}
 
 	@Test
 	public void roundedSizesAreStable()
 	{
-		Dimension fromWidth = FixedAspectResize.constrain(new Dimension(1000, 800), null, FIXED, UNBOUNDED);
-		Dimension fromHeight = FixedAspectResize.constrain(new Dimension(765, 666), FIXED, FIXED, UNBOUNDED);
+		Dimension fromWidth = resize.constrain(new Dimension(1000, 800), FIXED, UNBOUNDED);
 		assertEquals(new Dimension(1000, 658), fromWidth);
+		assertEquals(fromWidth, resize.constrain(fromWidth, FIXED, UNBOUNDED));
+
+		resize.reset();
+		resize.constrain(FIXED, FIXED, UNBOUNDED);
+		Dimension fromHeight = resize.constrain(new Dimension(765, 666), FIXED, UNBOUNDED);
 		assertEquals(new Dimension(1013, 666), fromHeight);
-		assertEquals(fromWidth, FixedAspectResize.constrain(fromWidth, fromWidth, FIXED, UNBOUNDED));
-		assertEquals(fromHeight, FixedAspectResize.constrain(fromHeight, fromHeight, FIXED, UNBOUNDED));
+		assertEquals(fromHeight, resize.constrain(fromHeight, FIXED, UNBOUNDED));
+	}
+
+	@Test
+	public void retriesRepeatedResizeRequest()
+	{
+		resize.constrain(new Dimension(810, 533), FIXED, UNBOUNDED);
+		Dimension requested = new Dimension(970, 533);
+		Dimension target = new Dimension(970, 638);
+		assertEquals(target, resize.constrain(requested, FIXED, UNBOUNDED));
+		assertEquals(target, resize.constrain(requested, FIXED, UNBOUNDED));
+		assertEquals(target, resize.constrain(target, FIXED, UNBOUNDED));
+		assertEquals(target, resize.constrain(requested, FIXED, UNBOUNDED));
+	}
+
+	@Test
+	public void preservesHorizontalAxisWhenDragReversesAfterCorrection()
+	{
+		resize.constrain(new Dimension(810, 533), FIXED, UNBOUNDED);
+		Dimension widened = new Dimension(1020, 671);
+		assertEquals(widened, resize.constrain(new Dimension(1020, 533), FIXED, UNBOUNDED));
+		assertEquals(widened, resize.constrain(widened, FIXED, UNBOUNDED));
+		assertEquals(new Dimension(885, 582), resize.constrain(new Dimension(885, 533), FIXED, UNBOUNDED));
+	}
+
+	@Test
+	public void respectsSidebarChangeUntilGameAreaIsResized()
+	{
+		Dimension sidebarSize = new Dimension(935, 533);
+		resize.sidebarChanged(sidebarSize);
+		assertEquals(sidebarSize, resize.constrain(sidebarSize, FIXED, UNBOUNDED));
+		assertEquals(new Dimension(910, 598), resize.constrain(new Dimension(910, 533), FIXED, UNBOUNDED));
 	}
 }

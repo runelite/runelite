@@ -427,6 +427,12 @@ class Sidebar extends JComponent
 		return false;
 	}
 
+	@Nullable
+	Component getOpenPanel()
+	{
+		return isVisible() && selectedTab != null ? selectedTab.panel : null;
+	}
+
 	void toggleSidebar()
 	{
 		openPanel(selectedTab, !isVisible(), true);

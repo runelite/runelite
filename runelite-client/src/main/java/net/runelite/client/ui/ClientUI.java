@@ -151,8 +151,8 @@ public class ClientUI
 	private String lastNormalBounds;
 	private final Timer normalBoundsTimer;
 	private final Timer windowAspectTimer;
+	private final FixedAspectResize fixedAspectResize = new FixedAspectResize();
 	private boolean constrainWindowAspect;
-	private Dimension lastFixedGameSize;
 
 	@Inject(optional = true)
 	@Named("minMemoryLimit")
@@ -962,7 +962,7 @@ public class ClientUI
 		}
 
 		constrainWindowAspect = enabled;
-		lastFixedGameSize = null;
+		fixedAspectResize.reset();
 		if (enabled)
 		{
 			windowAspectTimer.restart();
@@ -979,12 +979,12 @@ public class ClientUI
 			|| frame.getGraphicsConfiguration().getDevice().getFullScreenWindow() == frame
 			|| WinUtil.isWindowArranged(frame))
 		{
-			lastFixedGameSize = null;
+			fixedAspectResize.reset();
 			return;
 		}
 
 		Dimension gameSize = clientPanel.getSize();
-		if (gameSize.width <= 0 || gameSize.height <= 0 || gameSize.equals(lastFixedGameSize))
+		if (gameSize.width <= 0 || gameSize.height <= 0)
 		{
 			return;
 		}
@@ -1002,8 +1002,7 @@ public class ClientUI
 			maxGameSize.setSize(display.width - extraWidth, display.height - extraHeight);
 		}
 
-		Dimension target = FixedAspectResize.constrain(gameSize, lastFixedGameSize, minGameSize, maxGameSize);
-		lastFixedGameSize = gameSize;
+		Dimension target = fixedAspectResize.constrain(gameSize, minGameSize, maxGameSize);
 		if (!target.equals(gameSize))
 		{
 			Dimension size = new Dimension(target.width + extraWidth, target.height + extraHeight);
@@ -1173,6 +1172,8 @@ public class ClientUI
 		private int prevState;
 		private int previousContentWidth;
 		private boolean doingLayout;
+		private boolean previousSidebarVisible;
+		private Component previousSidebarPanel;
 
 		@Override
 		public void addLayoutComponent(String name, Component comp)
@@ -1242,7 +1243,7 @@ public class ClientUI
 			int insetHeight = insets.top + insets.bottom;
 
 			Component client = content.getComponent(0);
-			Component sidebar = content.getComponent(1);
+			Sidebar sidebar = (Sidebar) content.getComponent(1);
 
 			log.trace("starting layout  - content={} client={} sidebar={} frame={} prevContent={}", content.getWidth(), client.getWidth(), sidebar.getWidth(), frame.getWidth(), previousContentWidth);
 
@@ -1267,7 +1268,11 @@ public class ClientUI
 			int sidebarWidth = sidebar.isVisible()
 				? sidebar.getPreferredSize().width
 				: 0;
-			boolean sidebarWidthChanged = sidebarWidth != sidebar.getWidth();
+			boolean sidebarVisible = sidebar.isVisible();
+			Component sidebarPanel = sidebar.getOpenPanel();
+			boolean sidebarChanged = sidebarVisible != previousSidebarVisible || sidebarPanel != previousSidebarPanel;
+			previousSidebarVisible = sidebarVisible;
+			previousSidebarPanel = sidebarPanel;
 
 			boolean keepGameSize = (frame.getExtendedState() & Frame.MAXIMIZED_HORIZ) == 0
 				&& (config.automaticResizeType() == ExpandResizeType.KEEP_GAME_SIZE || forceSizingClient);
@@ -1301,10 +1306,10 @@ public class ClientUI
 				sidebar.setBounds(insets.left + clientWidth, insets.top, sidebarWidth, innerHeight);
 			}
 
-			if (sidebarWidthChanged && lastFixedGameSize != null)
+			if (sidebarChanged && constrainWindowAspect)
 			{
 				// Use the new game area as the baseline without overriding the sidebar resize policy.
-				lastFixedGameSize = client.getSize();
+				fixedAspectResize.sidebarChanged(client.getSize());
 			}
 
 			Rectangle oldBounds = frame.getBounds();

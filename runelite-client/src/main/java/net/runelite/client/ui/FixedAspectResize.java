@@ -26,16 +26,66 @@ package net.runelite.client.ui;
 
 import com.google.common.primitives.Ints;
 import java.awt.Dimension;
-import javax.annotation.Nullable;
 import net.runelite.api.Constants;
 
 final class FixedAspectResize
 {
-	private FixedAspectResize()
+	private Dimension lastRequest;
+	private Dimension lastTarget;
+	private Dimension sidebarSize;
+	private boolean preserveWidth = true;
+
+	void reset()
 	{
+		lastRequest = null;
+		lastTarget = null;
+		sidebarSize = null;
+		preserveWidth = true;
 	}
 
-	static Dimension constrain(Dimension requested, @Nullable Dimension previous, Dimension minimum, Dimension maximum)
+	void sidebarChanged(Dimension size)
+	{
+		reset();
+		sidebarSize = size;
+		lastRequest = size;
+		lastTarget = size;
+	}
+
+	Dimension constrain(Dimension requested, Dimension minimum, Dimension maximum)
+	{
+		if (requested.equals(sidebarSize))
+		{
+			return requested;
+		}
+		sidebarSize = null;
+
+		if (lastRequest != null)
+		{
+			// A native drag can continue from either the requested or the corrected size.
+			double widthChange = Math.min(change(requested.width, lastRequest.width), change(requested.width, lastTarget.width));
+			double heightChange = Math.min(change(requested.height, lastRequest.height), change(requested.height, lastTarget.height));
+			if (widthChange != 0 || heightChange != 0)
+			{
+				preserveWidth = widthChange >= heightChange;
+			}
+		}
+
+		Dimension target = fit(requested, minimum, maximum);
+		// Keep the last input when Swing reports our own correction as a resize.
+		if (!requested.equals(lastTarget) || !requested.equals(target))
+		{
+			lastRequest = requested;
+			lastTarget = target;
+		}
+		return target;
+	}
+
+	private static double change(int size, int previous)
+	{
+		return Math.abs((double) size / previous - 1);
+	}
+
+	private Dimension fit(Dimension requested, Dimension minimum, Dimension maximum)
 	{
 		double aspect = Constants.GAME_FIXED_ASPECT_RATIO;
 		int minHeight = Math.max(Constants.GAME_FIXED_HEIGHT, minimum.height);
@@ -57,10 +107,7 @@ final class FixedAspectResize
 			return requested;
 		}
 
-		// Preserve the axis that changed most relative to its previous size.
-		double widthChange = previous == null ? 0 : Math.abs((double) requested.width / previous.width - 1);
-		double heightChange = previous == null ? 0 : Math.abs((double) requested.height / previous.height - 1);
-		int width = widthChange >= heightChange ? requested.width : (int) Math.round(requested.height * aspect);
+		int width = preserveWidth ? requested.width : (int) Math.round(requested.height * aspect);
 		width = Ints.constrainToRange(width, minWidth, maxWidth);
 		return new Dimension(width, (int) Math.round(width / aspect));
 	}
