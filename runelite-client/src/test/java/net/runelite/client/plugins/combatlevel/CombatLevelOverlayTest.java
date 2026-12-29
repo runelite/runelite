@@ -66,14 +66,59 @@ public class CombatLevelOverlayTest
 	@Test
 	public void testGetLevelsUntilTooltip()
 	{
+		when(client.getRealSkillLevel(Skill.ATTACK)).thenReturn(60);
+		when(client.getRealSkillLevel(Skill.STRENGTH)).thenReturn(70);
+		when(client.getRealSkillLevel(Skill.DEFENCE)).thenReturn(60);
+		when(client.getRealSkillLevel(Skill.HITPOINTS)).thenReturn(65);
+		when(client.getRealSkillLevel(Skill.MAGIC)).thenReturn(65);
+		when(client.getRealSkillLevel(Skill.RANGED)).thenReturn(68);
+		when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(45);
+
+		assertEquals("<col=ff981f>Next combat level:</br></col>4 Attack/Strength</br>4 Defence/Hitpoints</br>22 Ranged</br>25 Magic</br>7 Prayer", combatLevelOverlay.getLevelsUntilTooltip());
+	}
+
+	@Test
+	public void testGetLevelsUntilTooltipUnreachable()
+	{
 		when(client.getRealSkillLevel(Skill.ATTACK)).thenReturn(99);
 		when(client.getRealSkillLevel(Skill.STRENGTH)).thenReturn(99);
-		when(client.getRealSkillLevel(Skill.DEFENCE)).thenReturn(97);
-		when(client.getRealSkillLevel(Skill.HITPOINTS)).thenReturn(99);
+		when(client.getRealSkillLevel(Skill.DEFENCE)).thenReturn(90);
+		when(client.getRealSkillLevel(Skill.HITPOINTS)).thenReturn(90);
+		when(client.getRealSkillLevel(Skill.MAGIC)).thenReturn(90);
+		when(client.getRealSkillLevel(Skill.RANGED)).thenReturn(98);
+		when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(90);
+
+		// magic and ranged would both need to reach 134, so they are omitted
+		assertEquals("<col=ff981f>Next combat level:</br></col>2 Defence/Hitpoints</br>4 Prayer", combatLevelOverlay.getLevelsUntilTooltip());
+	}
+
+	@Test
+	public void testGetLevelsUntilTooltipNoSingleSkill()
+	{
+		when(client.getRealSkillLevel(Skill.ATTACK)).thenReturn(99);
+		when(client.getRealSkillLevel(Skill.STRENGTH)).thenReturn(98);
+		when(client.getRealSkillLevel(Skill.DEFENCE)).thenReturn(99);
+		when(client.getRealSkillLevel(Skill.HITPOINTS)).thenReturn(98);
 		when(client.getRealSkillLevel(Skill.MAGIC)).thenReturn(99);
 		when(client.getRealSkillLevel(Skill.RANGED)).thenReturn(99);
-		when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(94);
+		when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(97);
 
-		assertEquals("<col=ff981f>Next combat level:</br></col>4 Defence/Hitpoints</br>8 Prayer", combatLevelOverlay.getLevelsUntilTooltip());
+		// combat level 125, but maxing any one skill (or melee/defence pair) alone does not reach 126
+		assertEquals("No single skill can advance your combat level, train multiple skills", combatLevelOverlay.getLevelsUntilTooltip());
+	}
+
+	@Test
+	public void testGetLevelsUntilTooltipPrayerMaxed()
+	{
+		when(client.getRealSkillLevel(Skill.ATTACK)).thenReturn(80);
+		when(client.getRealSkillLevel(Skill.STRENGTH)).thenReturn(80);
+		when(client.getRealSkillLevel(Skill.DEFENCE)).thenReturn(80);
+		when(client.getRealSkillLevel(Skill.HITPOINTS)).thenReturn(80);
+		when(client.getRealSkillLevel(Skill.MAGIC)).thenReturn(1);
+		when(client.getRealSkillLevel(Skill.RANGED)).thenReturn(1);
+		when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(99);
+
+		// prayer is omitted, so the last line must not have a trailing line break
+		assertEquals("<col=ff981f>Next combat level:</br></col>3 Attack/Strength</br>3 Defence/Hitpoints", combatLevelOverlay.getLevelsUntilTooltip());
 	}
 }
