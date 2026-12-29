@@ -24,8 +24,6 @@
  */
 package net.runelite.client.ui;
 
-import java.awt.Point;
-import java.awt.Rectangle;
 import org.junit.Test;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -35,39 +33,32 @@ public class WindowResizeGestureTest
 	private final WindowResizeGesture gesture = new WindowResizeGesture();
 
 	@Test
-	public void pausedCornerDragWaitsForRelease()
+	public void aResizeIsCompletedExactlyOnceOnRelease()
 	{
-		gesture.reset(new Rectangle(100, 100, 800, 530));
-		Rectangle widened = new Rectangle(100, 100, 1020, 630);
-		Point corner = new Point(1120, 730);
-		gesture.resized(widened, corner);
-		assertTrue(gesture.isActive(WindowResizeGesture.Buttons.PRESSED, corner));
-		assertTrue(gesture.isActive(WindowResizeGesture.Buttons.PRESSED, corner));
-
-		Rectangle reversed = new Rectangle(100, 100, 870, 570);
-		Point newCorner = new Point(970, 670);
-		gesture.resized(reversed, newCorner);
-		assertTrue(gesture.isActive(WindowResizeGesture.Buttons.PRESSED, newCorner));
-		assertFalse(gesture.isActive(WindowResizeGesture.Buttons.RELEASED, newCorner));
+		gesture.begin();
+		gesture.resized();
+		gesture.resized();
+		assertTrue(gesture.isActive());
+		assertTrue(gesture.end());
+		assertFalse(gesture.isActive());
+		assertFalse(gesture.end());
 	}
 
 	@Test
-	public void compositorGrabFallsBackToPointerLeavingCorner()
+	public void aPressWithoutAResizeDoesNotTriggerCorrection()
 	{
-		gesture.reset(new Rectangle(100, 100, 800, 530));
-		gesture.resized(new Rectangle(100, 100, 1020, 630), new Point(1120, 730));
-		assertTrue(gesture.isActive(WindowResizeGesture.Buttons.UNKNOWN, new Point(1120, 730)));
-		gesture.resized(new Rectangle(100, 100, 870, 570), new Point(1120, 730));
-		assertTrue(gesture.isActive(WindowResizeGesture.Buttons.UNKNOWN, new Point(1120, 730)));
-		assertFalse(gesture.isActive(WindowResizeGesture.Buttons.UNKNOWN, new Point(840, 540)));
+		gesture.begin();
+		assertFalse(gesture.end());
 	}
 
 	@Test
-	public void programmaticResizeDoesNotRequirePointerMovement()
+	public void anUnobservedOrCancelledResizeDoesNotTriggerCorrection()
 	{
-		gesture.reset(new Rectangle(100, 100, 800, 530));
-		Point pointer = new Point(550, 450);
-		gesture.resized(new Rectangle(100, 100, 1020, 630), pointer);
-		assertFalse(gesture.isActive(WindowResizeGesture.Buttons.UNKNOWN, pointer));
+		gesture.resized();
+		assertFalse(gesture.end());
+		gesture.begin();
+		gesture.resized();
+		gesture.cancel();
+		assertFalse(gesture.end());
 	}
 }

@@ -115,7 +115,7 @@ public class FixedAspectResizeTest
 	public void respectsSidebarChangeUntilGameAreaIsResized()
 	{
 		Dimension sidebarSize = new Dimension(935, 533);
-		resize.sidebarChanged(sidebarSize);
+		resize.useBaseline(sidebarSize);
 		assertEquals(sidebarSize, resize.constrain(sidebarSize, FIXED, UNBOUNDED));
 		assertEquals(new Dimension(910, 598), resize.constrain(new Dimension(910, 533), FIXED, UNBOUNDED));
 	}

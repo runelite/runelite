@@ -150,7 +150,7 @@ public class ClientUI
 
 	private String lastNormalBounds;
 	private final Timer normalBoundsTimer;
-	private final Timer windowAspectTimer;
+	private final Timer sidebarAspectTimer;
 	private final FixedAspectResize fixedAspectResize = new FixedAspectResize();
 	private final WindowResizeGesture windowResizeGesture = new WindowResizeGesture();
 	private boolean constrainWindowAspect;
@@ -194,8 +194,8 @@ public class ClientUI
 
 		normalBoundsTimer = new Timer(250, _ev -> setLastNormalBounds());
 		normalBoundsTimer.setRepeats(false);
-		windowAspectTimer = new Timer(160, _ev -> constrainFixedGameSize());
-		windowAspectTimer.setRepeats(false);
+		sidebarAspectTimer = new Timer(160, _ev -> constrainFixedGameSize());
+		sidebarAspectTimer.setRepeats(false);
 	}
 
 	@Subscribe
@@ -337,10 +337,9 @@ public class ClientUI
 				public void componentResized(ComponentEvent e)
 				{
 					windowBoundsChanged();
-					if (constrainWindowAspect)
+					if (pendingSidebarGameSize != null)
 					{
-						windowResizeGesture.resized(frame.getBounds(), WindowResizeGesture.pointerLocation());
-						windowAspectTimer.restart();
+						sidebarAspectTimer.restart();
 					}
 				}
 
@@ -348,10 +347,6 @@ public class ClientUI
 				public void componentMoved(ComponentEvent e)
 				{
 					windowBoundsChanged();
-					if (constrainWindowAspect)
-					{
-						windowResizeGesture.moved(frame.getBounds());
-					}
 				}
 			});
 
@@ -364,6 +359,11 @@ public class ClientUI
 			content.add(sidebar.get());
 
 			frame.setContentPane(content);
+			JRootPane rootPane = frame.getRootPane();
+			rootPane.putClientProperty(RuneLiteRootPaneUI.PROP_RESIZE_BEGIN, (Runnable) this::beginWindowResize);
+			rootPane.putClientProperty(RuneLiteRootPaneUI.PROP_RESIZE_UPDATE, (Runnable) windowResizeGesture::resized);
+			rootPane.putClientProperty(RuneLiteRootPaneUI.PROP_RESIZE_END, (Runnable) this::endWindowResize);
+			frame.addWindowStateListener(_ev -> windowResizeGesture.cancel());
 
 			// Add mouse listener
 			final MouseListener mouseListener = new MouseAdapter()
@@ -971,40 +971,47 @@ public class ClientUI
 
 		constrainWindowAspect = enabled;
 		fixedAspectResize.reset();
-		windowResizeGesture.reset(frame.getBounds());
+		windowResizeGesture.cancel();
 		pendingSidebarGameSize = null;
-		if (enabled)
+		sidebarAspectTimer.stop();
+		((RuneLiteRootPaneUI) frame.getRootPane().getUI()).setAspectResizeEnabled(enabled);
+	}
+
+	private void beginWindowResize()
+	{
+		if (constrainWindowAspect)
 		{
-			windowAspectTimer.restart();
+			windowResizeGesture.begin();
+			fixedAspectResize.useBaseline(clientPanel.getSize());
+			pendingSidebarGameSize = null;
+			sidebarAspectTimer.stop();
 		}
-		else
+	}
+
+	private void endWindowResize()
+	{
+		if (windowResizeGesture.end())
 		{
-			windowAspectTimer.stop();
+			frame.validate();
+			constrainFixedGameSize();
 		}
 	}
 
 	private void constrainFixedGameSize()
 	{
 		Rectangle bounds = frame.getBounds();
+		if (!constrainWindowAspect || windowResizeGesture.isActive())
+		{
+			return;
+		}
 		if (!frame.isShowing() || !frame.isResizable() || frame.getExtendedState() != Frame.NORMAL
 			|| frame.getGraphicsConfiguration().getDevice().getFullScreenWindow() == frame
 			|| WinUtil.isWindowArranged(frame))
 		{
 			fixedAspectResize.reset();
-			windowResizeGesture.reset(bounds);
 			pendingSidebarGameSize = null;
 			return;
 		}
-
-		// A quiet resize event stream is not a mouse release.
-		Point pointer = pendingSidebarGameSize == null ? WindowResizeGesture.pointerLocation() : null;
-		if (windowResizeGesture.isActive(WindowResizeGesture.mouseButtons(), pointer))
-		{
-			pendingSidebarGameSize = null;
-			windowAspectTimer.restart();
-			return;
-		}
-		windowResizeGesture.reset(bounds);
 
 		Dimension gameSize = clientPanel.getSize();
 		if (gameSize.width <= 0 || gameSize.height <= 0)
@@ -1306,12 +1313,12 @@ public class ClientUI
 			boolean keepGameSize = (frame.getExtendedState() & Frame.MAXIMIZED_HORIZ) == 0
 				&& (config.automaticResizeType() == ExpandResizeType.KEEP_GAME_SIZE || forceSizingClient);
 
-			if (sidebarChanged && constrainWindowAspect && keepGameSize && !forceSizingClient)
+			if (sidebarChanged && constrainWindowAspect && keepGameSize && !forceSizingClient && !windowResizeGesture.isActive())
 			{
 				// On opening, the window manager can briefly size the frame to the
 				// new minimum. Keep the original game area through that resize.
 				pendingSidebarGameSize = client.getSize();
-				windowAspectTimer.restart();
+				sidebarAspectTimer.restart();
 			}
 
 			if (keepGameSize)
@@ -1347,7 +1354,7 @@ public class ClientUI
 			{
 				// Keep the frame size and use the new game area as the baseline.
 				pendingSidebarGameSize = null;
-				fixedAspectResize.sidebarChanged(client.getSize());
+				fixedAspectResize.useBaseline(client.getSize());
 			}
 
 			Rectangle oldBounds = frame.getBounds();

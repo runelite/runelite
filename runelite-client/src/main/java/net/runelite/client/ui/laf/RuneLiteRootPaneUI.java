@@ -25,6 +25,8 @@
 package net.runelite.client.ui.laf;
 
 import com.formdev.flatlaf.ui.FlatRootPaneUI;
+import com.formdev.flatlaf.ui.FlatWindowResizer;
+import java.awt.Rectangle;
 import java.beans.PropertyChangeEvent;
 import javax.swing.JComponent;
 import javax.swing.plaf.ComponentUI;
@@ -32,10 +34,79 @@ import javax.swing.plaf.ComponentUI;
 public class RuneLiteRootPaneUI extends FlatRootPaneUI
 {
 	public static final String PROP_RUNELITE_TITLEBAR = "runelite.titleBar";
+	public static final String PROP_RESIZE_BEGIN = "runelite.resizeBegin";
+	public static final String PROP_RESIZE_UPDATE = "runelite.resizeUpdate";
+	public static final String PROP_RESIZE_END = "runelite.resizeEnd";
+
+	private FlatWindowResizer aspectResizer;
 
 	public static ComponentUI createUI(JComponent c)
 	{
 		return new RuneLiteRootPaneUI();
+	}
+
+	public void setAspectResizeEnabled(boolean enabled)
+	{
+		if (enabled && windowResizer == null && aspectResizer == null)
+		{
+			// Native decorations own the outer border. Use FlatLaf's resize handles
+			// inside the window so we receive the mouse release on those platforms.
+			aspectResizer = createWindowResizer();
+			aspectResizer.doLayout();
+		}
+		else if (!enabled && aspectResizer != null)
+		{
+			aspectResizer.uninstall();
+			aspectResizer = null;
+		}
+	}
+
+	@Override
+	public void uninstallUI(JComponent c)
+	{
+		setAspectResizeEnabled(false);
+		super.uninstallUI(c);
+	}
+
+	@Override
+	protected FlatWindowResizer createWindowResizer()
+	{
+		return new FlatWindowResizer.WindowResizer(rootPane)
+		{
+			@Override
+			protected void beginResizing(int resizeDir)
+			{
+				super.beginResizing(resizeDir);
+				resizeEvent(PROP_RESIZE_BEGIN);
+			}
+
+			@Override
+			protected void setWindowBounds(Rectangle bounds)
+			{
+				Rectangle previous = getWindowBounds();
+				super.setWindowBounds(bounds);
+				if (previous.width != bounds.width || previous.height != bounds.height)
+				{
+					resizeEvent(PROP_RESIZE_UPDATE);
+				}
+			}
+
+			@Override
+			protected void endResizing()
+			{
+				super.endResizing();
+				resizeEvent(PROP_RESIZE_END);
+			}
+		};
+	}
+
+	private void resizeEvent(String key)
+	{
+		Object listener = rootPane.getClientProperty(key);
+		if (listener instanceof Runnable)
+		{
+			((Runnable) listener).run();
+		}
 	}
 
 	@Override

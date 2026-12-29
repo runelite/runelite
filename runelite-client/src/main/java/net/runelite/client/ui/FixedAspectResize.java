@@ -43,7 +43,7 @@ final class FixedAspectResize
 		preserveWidth = true;
 	}
 
-	void sidebarChanged(Dimension size)
+	void useBaseline(Dimension size)
 	{
 		reset();
 		sidebarSize = size;
