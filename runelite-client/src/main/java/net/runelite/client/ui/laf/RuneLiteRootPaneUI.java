@@ -38,34 +38,9 @@ public class RuneLiteRootPaneUI extends FlatRootPaneUI
 	public static final String PROP_RESIZE_UPDATE = "runelite.resizeUpdate";
 	public static final String PROP_RESIZE_END = "runelite.resizeEnd";
 
-	private FlatWindowResizer aspectResizer;
-
 	public static ComponentUI createUI(JComponent c)
 	{
 		return new RuneLiteRootPaneUI();
-	}
-
-	public void setAspectResizeEnabled(boolean enabled)
-	{
-		if (enabled && windowResizer == null && aspectResizer == null)
-		{
-			// Native decorations own the outer border. Use FlatLaf's resize handles
-			// inside the window so we receive the mouse release on those platforms.
-			aspectResizer = createWindowResizer();
-			aspectResizer.doLayout();
-		}
-		else if (!enabled && aspectResizer != null)
-		{
-			aspectResizer.uninstall();
-			aspectResizer = null;
-		}
-	}
-
-	@Override
-	public void uninstallUI(JComponent c)
-	{
-		setAspectResizeEnabled(false);
-		super.uninstallUI(c);
 	}
 
 	@Override

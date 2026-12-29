@@ -974,7 +974,6 @@ public class ClientUI
 		windowResizeGesture.cancel();
 		pendingSidebarGameSize = null;
 		sidebarAspectTimer.stop();
-		((RuneLiteRootPaneUI) frame.getRootPane().getUI()).setAspectResizeEnabled(enabled);
 	}
 
 	private void beginWindowResize()

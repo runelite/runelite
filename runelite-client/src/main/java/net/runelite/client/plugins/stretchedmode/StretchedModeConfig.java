@@ -48,7 +48,7 @@ public interface StretchedModeConfig extends Config
 	@ConfigItem(
 		keyName = "constrainWindowAspect",
 		name = "Constrain window aspect",
-		description = "Keeps the game area at its native aspect ratio after releasing RuneLite's resize border in Fixed - Classic."
+		description = "Keeps the game area at its native aspect ratio after resizing in Fixed - Classic with RuneLite's client-side window chrome."
 	)
 	default boolean constrainWindowAspect()
 	{
