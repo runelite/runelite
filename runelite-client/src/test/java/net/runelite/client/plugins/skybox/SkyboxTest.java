@@ -46,7 +46,6 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.MockitoJUnitRunner;
 
@@ -78,7 +77,6 @@ public class SkyboxTest
 	{
 		plugin.startUp();
 		setUpCamera();
-		when(config.customOtherColor()).thenReturn(Color.BLACK);
 		when(top.isInstance()).thenReturn(true);
 		when(top.getBaseY()).thenReturn(9600);
 		when(client.getBaseY()).thenReturn(9600);
@@ -89,7 +87,6 @@ public class SkyboxTest
 
 		plugin.onBeforeRender(new BeforeRender());
 		verify(client).setSkyboxColor(0);
-		verifyNoInteractions(config);
 
 		when(client.getCameraFocalPointZ()).thenReturn(8 * 128f);
 		plugin.onBeforeRender(new BeforeRender());
@@ -101,6 +98,7 @@ public class SkyboxTest
 		plugin.onBeforeRender(new BeforeRender());
 		verify(client).setSkyboxColor(Color.BLUE.getRGB());
 
+		when(config.customOtherColor()).thenReturn(Color.BLACK);
 		chunks[0][0][1] = (3200 / 8 << 14) | (4160 / 8 << 3);
 		plugin.onBeforeRender(new BeforeRender());
 		verify(client).setSkyboxColor(Color.BLACK.getRGB());

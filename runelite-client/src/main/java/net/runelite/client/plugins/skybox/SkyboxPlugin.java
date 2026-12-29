@@ -117,14 +117,9 @@ public class SkyboxPlugin extends Plugin
 		int baseY = top.getBaseY();
 		int plane = top.getPlane();
 
-		// fromLocalInstance would decode a missing chunk (-1) as an underground tile.
-		Color overrideColor = null;
-		if (!instance || mapChunk((baseX + p.getSceneX()) / 8, (baseY + p.getSceneY()) / 8, plane) != -1)
-		{
-			WorldPoint location = WorldPoint.fromLocalInstance(client, p, plane);
-			overrideColor = WorldPoint.getMirrorPoint(location, true).getY() < Constants.OVERWORLD_MAX_Y
-				? config.customOverworldColor() : config.customOtherColor();
-		}
+		WorldPoint location = WorldPoint.fromLocalInstance(client, p, plane);
+		Color overrideColor = WorldPoint.getMirrorPoint(location, true).getY() < Constants.OVERWORLD_MAX_Y
+			? config.customOverworldColor() : config.customOtherColor();
 		if (overrideColor != null)
 		{
 			client.setSkyboxColor(overrideColor.getRGB());
