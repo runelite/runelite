@@ -32,7 +32,7 @@ import java.io.InputStream;
 import net.runelite.api.Client;
 import net.runelite.api.Constants;
 import net.runelite.api.GameState;
-import net.runelite.api.Player;
+import net.runelite.api.WorldView;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.BeforeRender;
@@ -103,31 +103,16 @@ public class SkyboxPlugin extends Plugin
 			return;
 		}
 
-		Player player = client.getLocalPlayer();
-		if (player == null)
-		{
-			return;
-		}
+		int px = (int) client.getCameraFocalPointX(), py = (int) client.getCameraFocalPointZ();
 
-		Color overrideColor = WorldPoint.getMirrorPoint(player.getWorldLocation(), true).getY() < Constants.OVERWORLD_MAX_Y
+		WorldPoint w = WorldPoint.fromLocalInstance(client, new LocalPoint(px, py, WorldView.TOPLEVEL));
+		w = WorldPoint.getMirrorPoint(w, true);
+		Color overrideColor = w.getY() < Constants.OVERWORLD_MAX_Y
 			? config.customOverworldColor() : config.customOtherColor();
 		if (overrideColor != null)
 		{
 			client.setSkyboxColor(overrideColor.getRGB());
 			return;
-		}
-
-		int px, py;
-		if (client.getOculusOrbState() == 1)
-		{
-			px = client.getOculusOrbFocalPointX();
-			py = client.getOculusOrbFocalPointY();
-		}
-		else
-		{
-			LocalPoint p = player.getLocalLocation();
-			px = p.getX();
-			py = p.getY();
 		}
 
 		// Inverse of camera location / 2
