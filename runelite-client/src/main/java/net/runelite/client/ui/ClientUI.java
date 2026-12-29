@@ -152,7 +152,10 @@ public class ClientUI
 	private final Timer normalBoundsTimer;
 	private final Timer windowAspectTimer;
 	private final FixedAspectResize fixedAspectResize = new FixedAspectResize();
+	private final WindowResizeGesture windowResizeGesture = new WindowResizeGesture();
 	private boolean constrainWindowAspect;
+	@Nullable
+	private Dimension pendingSidebarGameSize;
 
 	@Inject(optional = true)
 	@Named("minMemoryLimit")
@@ -336,6 +339,7 @@ public class ClientUI
 					windowBoundsChanged();
 					if (constrainWindowAspect)
 					{
+						windowResizeGesture.resized(frame.getBounds(), WindowResizeGesture.pointerLocation());
 						windowAspectTimer.restart();
 					}
 				}
@@ -344,6 +348,10 @@ public class ClientUI
 				public void componentMoved(ComponentEvent e)
 				{
 					windowBoundsChanged();
+					if (constrainWindowAspect)
+					{
+						windowResizeGesture.moved(frame.getBounds());
+					}
 				}
 			});
 
@@ -963,6 +971,8 @@ public class ClientUI
 
 		constrainWindowAspect = enabled;
 		fixedAspectResize.reset();
+		windowResizeGesture.reset(frame.getBounds());
+		pendingSidebarGameSize = null;
 		if (enabled)
 		{
 			windowAspectTimer.restart();
@@ -975,13 +985,26 @@ public class ClientUI
 
 	private void constrainFixedGameSize()
 	{
+		Rectangle bounds = frame.getBounds();
 		if (!frame.isShowing() || !frame.isResizable() || frame.getExtendedState() != Frame.NORMAL
 			|| frame.getGraphicsConfiguration().getDevice().getFullScreenWindow() == frame
 			|| WinUtil.isWindowArranged(frame))
 		{
 			fixedAspectResize.reset();
+			windowResizeGesture.reset(bounds);
+			pendingSidebarGameSize = null;
 			return;
 		}
+
+		// A quiet resize event stream is not a mouse release.
+		Point pointer = pendingSidebarGameSize == null ? WindowResizeGesture.pointerLocation() : null;
+		if (windowResizeGesture.isActive(WindowResizeGesture.mouseButtons(), pointer))
+		{
+			pendingSidebarGameSize = null;
+			windowAspectTimer.restart();
+			return;
+		}
+		windowResizeGesture.reset(bounds);
 
 		Dimension gameSize = clientPanel.getSize();
 		if (gameSize.width <= 0 || gameSize.height <= 0)
@@ -989,7 +1012,6 @@ public class ClientUI
 			return;
 		}
 
-		Rectangle bounds = frame.getBounds();
 		// The aspect ratio applies to the game area after accounting for the sidebar and decorations.
 		int extraWidth = bounds.width - gameSize.width;
 		int extraHeight = bounds.height - gameSize.height;
@@ -1002,7 +1024,14 @@ public class ClientUI
 			maxGameSize.setSize(display.width - extraWidth, display.height - extraHeight);
 		}
 
-		Dimension target = fixedAspectResize.constrain(gameSize, minGameSize, maxGameSize);
+		Dimension requested = gameSize;
+		if (pendingSidebarGameSize != null)
+		{
+			requested = pendingSidebarGameSize;
+			pendingSidebarGameSize = null;
+			fixedAspectResize.reset();
+		}
+		Dimension target = fixedAspectResize.constrain(requested, minGameSize, maxGameSize);
 		if (!target.equals(gameSize))
 		{
 			Dimension size = new Dimension(target.width + extraWidth, target.height + extraHeight);
@@ -1277,6 +1306,14 @@ public class ClientUI
 			boolean keepGameSize = (frame.getExtendedState() & Frame.MAXIMIZED_HORIZ) == 0
 				&& (config.automaticResizeType() == ExpandResizeType.KEEP_GAME_SIZE || forceSizingClient);
 
+			if (sidebarChanged && constrainWindowAspect && keepGameSize && !forceSizingClient)
+			{
+				// On opening, the window manager can briefly size the frame to the
+				// new minimum. Keep the original game area through that resize.
+				pendingSidebarGameSize = client.getSize();
+				windowAspectTimer.restart();
+			}
+
 			if (keepGameSize)
 			{
 				// adjust client for window resizes
@@ -1306,9 +1343,10 @@ public class ClientUI
 				sidebar.setBounds(insets.left + clientWidth, insets.top, sidebarWidth, innerHeight);
 			}
 
-			if (sidebarChanged && constrainWindowAspect)
+			if (sidebarChanged && constrainWindowAspect && !keepGameSize)
 			{
-				// Use the new game area as the baseline without overriding the sidebar resize policy.
+				// Keep the frame size and use the new game area as the baseline.
+				pendingSidebarGameSize = null;
 				fixedAspectResize.sidebarChanged(client.getSize());
 			}
 
