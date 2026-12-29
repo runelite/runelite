@@ -150,6 +150,9 @@ public class ClientUI
 
 	private String lastNormalBounds;
 	private final Timer normalBoundsTimer;
+	private final Timer fixedGameAspectTimer;
+	private boolean fixedGameAspect;
+	private Dimension lastFixedGameSize;
 
 	@Inject(optional = true)
 	@Named("minMemoryLimit")
@@ -188,6 +191,8 @@ public class ClientUI
 
 		normalBoundsTimer = new Timer(250, _ev -> setLastNormalBounds());
 		normalBoundsTimer.setRepeats(false);
+		fixedGameAspectTimer = new Timer(160, _ev -> constrainFixedGameSize());
+		fixedGameAspectTimer.setRepeats(false);
 	}
 
 	@Subscribe
@@ -342,6 +347,17 @@ public class ClientUI
 			content.setLayout(new Layout());
 
 			clientPanel = new ClientPanel(this.client);
+			clientPanel.addComponentListener(new ComponentAdapter()
+			{
+				@Override
+				public void componentResized(ComponentEvent e)
+				{
+					if (fixedGameAspect)
+					{
+						fixedGameAspectTimer.restart();
+					}
+				}
+			});
 			content.add(clientPanel);
 
 			content.add(sidebar.get());
@@ -939,6 +955,67 @@ public class ClientUI
 		{
 			normalBoundsTimer.start();
 		}
+	}
+
+	/** Enables proportional resizing of the fixed game area. Must be called on the EDT. */
+	public void setFixedGameAspect(boolean enabled)
+	{
+		assert SwingUtilities.isEventDispatchThread();
+		if (fixedGameAspect == enabled)
+		{
+			return;
+		}
+
+		fixedGameAspect = enabled;
+		lastFixedGameSize = null;
+		if (enabled)
+		{
+			fixedGameAspectTimer.restart();
+		}
+		else
+		{
+			fixedGameAspectTimer.stop();
+		}
+	}
+
+	private void constrainFixedGameSize()
+	{
+		if (!frame.isShowing() || !frame.isResizable() || frame.getExtendedState() != Frame.NORMAL
+			|| frame.getGraphicsConfiguration().getDevice().getFullScreenWindow() == frame
+			|| WinUtil.isWindowArranged(frame))
+		{
+			lastFixedGameSize = null;
+			return;
+		}
+
+		Dimension gameSize = clientPanel.getSize();
+		if (gameSize.width <= 0 || gameSize.height <= 0)
+		{
+			return;
+		}
+
+		Dimension target = FixedAspectResize.constrain(gameSize, lastFixedGameSize);
+		lastFixedGameSize = gameSize;
+		if (target.equals(gameSize))
+		{
+			return;
+		}
+
+		Rectangle bounds = frame.getBounds();
+		// Apply the game area's size delta to the frame, leaving room for decorations and sidebars.
+		Dimension size = new Dimension(bounds.width + target.width - gameSize.width,
+			bounds.height + target.height - gameSize.height);
+		Dimension minimum = frame.getMinimumSize();
+		Rectangle display = frame.getGraphicsConfiguration().getBounds();
+		if (size.width < minimum.width || size.height < minimum.height
+			|| (config.containInScreen() != ContainableFrame.Mode.NEVER
+				&& (size.width > display.width || size.height > display.height)))
+		{
+			return;
+		}
+
+		lastFixedGameSize = target;
+		frame.containedSetSize(size, bounds, false);
 	}
 
 	private void setLastNormalBounds()

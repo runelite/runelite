@@ -44,6 +44,16 @@ public interface StretchedModeConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "constrainWindowAspect",
+		name = "Constrain window aspect",
+		description = "Keeps the game area at its native aspect ratio when resizing a window in Fixed - Classic."
+	)
+	default boolean constrainWindowAspect()
+	{
+		return false;
+	}
+
+	@ConfigItem(
 		keyName = "increasedPerformance",
 		name = "Increased performance mode",
 		description = "Uses a fast algorithm when stretching, lowering quality but increasing performance."

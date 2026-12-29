@@ -27,6 +27,7 @@ package net.runelite.client.plugins.stretchedmode;
 
 import com.google.inject.Provides;
 import javax.inject.Inject;
+import javax.swing.SwingUtilities;
 import net.runelite.api.Client;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.api.events.ResizeableChanged;
@@ -35,6 +36,7 @@ import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.input.MouseManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.ui.ClientUI;
 
 @PluginDescriptor(
 	name = "Stretched Mode",
@@ -49,6 +51,9 @@ public class StretchedModePlugin extends Plugin
 
 	@Inject
 	private StretchedModeConfig config;
+
+	@Inject
+	private ClientUI clientUI;
 
 	@Inject
 	private MouseManager mouseManager;
@@ -79,7 +84,9 @@ public class StretchedModePlugin extends Plugin
 	protected void shutDown() throws Exception
 	{
 		client.setStretchedEnabled(false);
+		client.setStretchedKeepAspectRatio(config.keepAspectRatio());
 		client.invalidateStretching(true);
+		SwingUtilities.invokeLater(() -> clientUI.setFixedGameAspect(false));
 
 		mouseManager.unregisterMouseListener(mouseListener);
 		mouseManager.unregisterMouseWheelListener(mouseWheelListener);
@@ -88,6 +95,7 @@ public class StretchedModePlugin extends Plugin
 	@Subscribe
 	public void onResizeableChanged(ResizeableChanged event)
 	{
+		updateAspectRatio();
 		client.invalidateStretching(true);
 	}
 
@@ -105,10 +113,17 @@ public class StretchedModePlugin extends Plugin
 	private void updateConfig()
 	{
 		client.setStretchedIntegerScaling(config.integerScaling());
-		client.setStretchedKeepAspectRatio(config.keepAspectRatio());
+		updateAspectRatio();
 		client.setStretchedFast(config.increasedPerformance());
 		client.setScalingFactor(config.scalingFactor());
 
 		client.invalidateStretching(true);
+	}
+
+	private void updateAspectRatio()
+	{
+		boolean constrain = config.constrainWindowAspect() && !client.isResized();
+		client.setStretchedKeepAspectRatio(constrain || config.keepAspectRatio());
+		SwingUtilities.invokeLater(() -> clientUI.setFixedGameAspect(constrain));
 	}
 }
