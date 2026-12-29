@@ -35,12 +35,8 @@ import javax.imageio.ImageIO;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
-import net.runelite.api.IndexedObjectSet;
-import net.runelite.api.Player;
 import net.runelite.api.TextureProvider;
-import net.runelite.api.WorldEntity;
 import net.runelite.api.WorldView;
-import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.events.BeforeRender;
 import org.junit.Assert;
 import org.junit.Test;
@@ -48,7 +44,6 @@ import org.junit.runner.RunWith;
 import static org.mockito.ArgumentMatchers.intThat;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -62,11 +57,7 @@ public class SkyboxTest
 	@Mock
 	private Client client;
 	@Mock
-	private Player player;
-	@Mock
 	private WorldView top;
-	@Mock
-	private IndexedObjectSet<WorldEntity> entities;
 	@Mock
 	private SkyboxPluginConfig config;
 	@Mock
@@ -74,69 +65,60 @@ public class SkyboxTest
 	@InjectMocks
 	private SkyboxPlugin plugin;
 
-	private void setUpPlayer(LocalPoint point)
+	private void setUpCamera()
 	{
 		when(client.getGameState()).thenReturn(GameState.LOGGED_IN);
-		when(client.getLocalPlayer()).thenReturn(player);
 		when(client.getTopLevelWorldView()).thenReturn(top);
 		when(client.getWorldView(WorldView.TOPLEVEL)).thenReturn(top);
-		when(player.getLocalLocation()).thenReturn(point);
-		when(config.customOverworldColor()).thenReturn(Color.BLUE);
+		when(client.getTextureProvider()).thenReturn(mock(TextureProvider.class));
 	}
 
 	@Test
 	public void testInstanceSkyColor() throws IOException
 	{
 		plugin.startUp();
-		setUpPlayer(new LocalPoint(64, 64, WorldView.TOPLEVEL));
-		when(client.getTextureProvider()).thenReturn(mock(TextureProvider.class));
+		setUpCamera();
 		when(config.customOtherColor()).thenReturn(Color.BLACK);
 		when(top.isInstance()).thenReturn(true);
 		when(top.getBaseY()).thenReturn(9600);
 		when(client.getBaseY()).thenReturn(9600);
-		// The player chunk is missing, but the adjacent chunk maps to Lumbridge.
-		int[][][] chunks = {{{-1}, {(3232 / 8 << 14) | (3232 / 8 << 3)}}};
+		// The focal chunk is missing, but the adjacent chunk maps to Lumbridge.
+		int[][][] chunks = {{{-1, (3232 / 8 << 14) | (3232 / 8 << 3)}}};
 		when(top.getInstanceTemplateChunks()).thenReturn(chunks);
 		when(client.getInstanceTemplateChunks()).thenReturn(chunks);
 
 		plugin.onBeforeRender(new BeforeRender());
 		verify(client).setSkyboxColor(0);
-
-		when(client.getOculusOrbState()).thenReturn(1);
-		when(client.getOculusOrbFocalPointX()).thenReturn(8 * 128);
-		plugin.onBeforeRender(new BeforeRender());
-		verify(client).setSkyboxColor(intThat(rgb -> rgb != 0));
 		verifyNoInteractions(config);
 
+		when(client.getCameraFocalPointZ()).thenReturn(8 * 128f);
+		plugin.onBeforeRender(new BeforeRender());
+		verify(client).setSkyboxColor(intThat(rgb -> rgb != 0));
+
 		// Prifddinas maps to the surface, even though its template is above the Y cutoff.
-		chunks[0][0][0] = (3200 / 8 << 14) | (6016 / 8 << 3);
+		when(config.customOverworldColor()).thenReturn(Color.BLUE);
+		chunks[0][0][1] = (3200 / 8 << 14) | (6016 / 8 << 3);
 		plugin.onBeforeRender(new BeforeRender());
 		verify(client).setSkyboxColor(Color.BLUE.getRGB());
 
-		chunks[0][0][0] = (3200 / 8 << 14) | (4160 / 8 << 3);
+		chunks[0][0][1] = (3200 / 8 << 14) | (4160 / 8 << 3);
 		plugin.onBeforeRender(new BeforeRender());
 		verify(client).setSkyboxColor(Color.BLACK.getRGB());
 	}
 
 	@Test
-	public void testBoatSkyColor()
+	public void testCameraFocalPoint()
 	{
-		// Using the deck position directly would give Y 4160 instead of 4159.
-		LocalPoint deck = new LocalPoint(64, 8 * 128, 3);
-		setUpPlayer(deck);
-		doReturn(entities).when(top).worldEntities();
-		plugin.onBeforeRender(new BeforeRender());
-		verifyNoInteractions(config);
-
-		WorldEntity boat = mock(WorldEntity.class);
+		// While sailing, both the override and the skybox sample use the top-level focal point.
+		setUpCamera();
 		when(top.getBaseY()).thenReturn(4152);
-		when(entities.byIndex(3)).thenReturn(boat);
-		when(boat.transformToMainWorld(deck)).thenReturn(new LocalPoint(640, 7 * 128, WorldView.TOPLEVEL));
+		when(client.getCameraFocalPointX()).thenReturn(640f);
+		when(client.getCameraFocalPointZ()).thenReturn(7 * 128f);
+		when(config.customOverworldColor()).thenReturn(Color.BLUE);
 		plugin.onBeforeRender(new BeforeRender());
 		verify(client).setSkyboxColor(Color.BLUE.getRGB());
 
 		when(config.customOverworldColor()).thenReturn(null);
-		when(client.getTextureProvider()).thenReturn(mock(TextureProvider.class));
 		plugin.onBeforeRender(new BeforeRender());
 		verify(skybox).getColorForPoint(7.5, 4162.5, 5, 4159, 0, 0, null);
 	}

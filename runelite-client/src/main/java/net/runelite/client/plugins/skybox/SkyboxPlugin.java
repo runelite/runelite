@@ -32,8 +32,6 @@ import java.io.InputStream;
 import net.runelite.api.Client;
 import net.runelite.api.Constants;
 import net.runelite.api.GameState;
-import net.runelite.api.Player;
-import net.runelite.api.WorldEntity;
 import net.runelite.api.WorldView;
 import net.runelite.api.coords.LocalPoint;
 import net.runelite.api.coords.WorldPoint;
@@ -105,26 +103,16 @@ public class SkyboxPlugin extends Plugin
 			return;
 		}
 
-		Player player = client.getLocalPlayer();
-		LocalPoint p = player == null ? null : player.getLocalLocation();
 		WorldView top = client.getTopLevelWorldView();
-		if (p == null || top == null)
+		if (top == null)
 		{
 			return;
 		}
 
+		int px = (int) client.getCameraFocalPointX();
+		int py = (int) client.getCameraFocalPointZ();
+		LocalPoint p = new LocalPoint(px, py, WorldView.TOPLEVEL);
 		boolean instance = top.isInstance();
-		boolean onBoat = p.getWorldView() != WorldView.TOPLEVEL;
-		if (onBoat)
-		{
-			WorldEntity boat = top.worldEntities().byIndex(p.getWorldView());
-			p = boat == null ? null : boat.transformToMainWorld(p);
-			if (p == null)
-			{
-				return;
-			}
-		}
-
 		int baseX = top.getBaseX();
 		int baseY = top.getBaseY();
 		int plane = top.getPlane();
@@ -133,7 +121,7 @@ public class SkyboxPlugin extends Plugin
 		Color overrideColor = null;
 		if (!instance || mapChunk((baseX + p.getSceneX()) / 8, (baseY + p.getSceneY()) / 8, plane) != -1)
 		{
-			WorldPoint location = instance || onBoat ? WorldPoint.fromLocalInstance(client, p, plane) : player.getWorldLocation();
+			WorldPoint location = WorldPoint.fromLocalInstance(client, p, plane);
 			overrideColor = WorldPoint.getMirrorPoint(location, true).getY() < Constants.OVERWORLD_MAX_Y
 				? config.customOverworldColor() : config.customOtherColor();
 		}
@@ -141,18 +129,6 @@ public class SkyboxPlugin extends Plugin
 		{
 			client.setSkyboxColor(overrideColor.getRGB());
 			return;
-		}
-
-		int px, py;
-		if (client.getOculusOrbState() == 1)
-		{
-			px = client.getOculusOrbFocalPointX();
-			py = client.getOculusOrbFocalPointY();
-		}
-		else
-		{
-			px = p.getX();
-			py = p.getY();
 		}
 
 		// Inverse of camera location / 2
