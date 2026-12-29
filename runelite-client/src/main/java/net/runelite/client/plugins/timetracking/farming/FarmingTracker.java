@@ -144,11 +144,17 @@ public class FarmingTracker
 					continue;
 				}
 
+				PatchState previousPatchState = null;
 				if (storedValue != null)
 				{
 					String[] parts = storedValue.split(":");
 					if (parts.length == 2)
 					{
+						if (!parts[0].equals(strVarbit))
+						{
+							previousPatchState = patch.getImplementation().forVarbitValue(Integer.parseInt(parts[0]));
+						}
+
 						if (parts[0].equals(strVarbit))
 						{
 							long unixTime = 0;
@@ -167,8 +173,6 @@ public class FarmingTracker
 						}
 						else if (!newRegionLoaded && timeSinceModalClose > 1)
 						{
-							PatchState previousPatchState = patch.getImplementation().forVarbitValue(Integer.parseInt(parts[0]));
-
 							if (previousPatchState == null)
 							{
 								continue;
@@ -218,9 +222,7 @@ public class FarmingTracker
 					}
 				}
 
-				if (currentPatchState.getCropState() == CropState.DEAD ||
-					currentPatchState.getCropState() == CropState.HARVESTABLE ||
-					currentPatchState.getCropState() == CropState.EMPTY)
+				if (isCropCycleOver(patch.getImplementation(), previousPatchState, currentPatchState))
 				{
 					compostTracker.setCompostState(patch, null);
 					paymentTracker.setProtectedState(patch, false);
@@ -242,6 +244,34 @@ public class FarmingTracker
 		}
 
 		return changed;
+	}
+
+	/**
+	 * Whether a patch's compost and protection no longer apply to the crop in it.
+	 *
+	 * @param previous the last observed state of the patch, or null if it is unknown or has not changed since then
+	 */
+	@VisibleForTesting
+	static boolean isCropCycleOver(PatchImplementation implementation, @Nullable PatchState previous, PatchState current)
+	{
+		if (current.getCropState() == CropState.DEAD)
+		{
+			return true;
+		}
+
+		// Empty patches have the WEEDS state, even if all weeds are raked.
+		// (the EMPTY state is only for compost bins)
+		// Check that we just transitioned from non-weeds to weeds, because you can apply compost
+		// to an empty patch, and we don't want to immediately clear the compost state then.
+		if (previous != null && previous.getProduce() != Produce.WEEDS && current.getProduce() == Produce.WEEDS)
+		{
+			return true;
+		}
+
+		// Trees, bushes and other plants needing a health check stay harvestable for their whole
+		// life. Compost does not change their yield, so it and protection only matter until they
+		// are fully grown.
+		return current.getCropState() == CropState.HARVESTABLE && implementation.isHealthCheckRequired();
 	}
 
 	private boolean isObservedGrowthTick(PatchState previous, PatchState current)
