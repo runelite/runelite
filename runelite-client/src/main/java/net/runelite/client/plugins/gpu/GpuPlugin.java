@@ -319,6 +319,7 @@ public class GpuPlugin extends Plugin implements DrawCallbacks
 				// lwjgl defaults to lwjgl- + user.name, but this breaks if the username would cause an invalid path
 				// to be created.
 				Configuration.SHARED_LIBRARY_EXTRACT_DIRECTORY.set("lwjgl-rl");
+				Configuration.OPENGL_CONTEXT_API.set("native"); // prefer GLX over EGL on Wayland
 
 				glCapabilities = GL.createCapabilities();
 
