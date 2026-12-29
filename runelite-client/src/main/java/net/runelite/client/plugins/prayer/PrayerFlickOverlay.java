@@ -62,10 +62,10 @@ class PrayerFlickOverlay extends Overlay
 			return null;
 		}
 
-		Widget xpOrb = client.getWidget(InterfaceID.Orbs.PRAYERBUTTON);
+		Widget xpOrb = client.getWidget(InterfaceID.Orbs.PRAYER_INDICATOR);
 		if (xpOrb == null || xpOrb.isHidden())
 		{
-			xpOrb = client.getWidget(InterfaceID.OrbsNomap.PRAYERBUTTON);
+			xpOrb = client.getWidget(InterfaceID.OrbsNomap.PRAYER_INDICATOR);
 		}
 		if (xpOrb == null || xpOrb.isHidden())
 		{
@@ -78,12 +78,11 @@ class PrayerFlickOverlay extends Overlay
 			return null;
 		}
 
-		//Purposefully using height twice here as the bounds of the prayer orb includes the number sticking out the side
 		int orbInnerHeight = (int) bounds.getHeight();
-		int orbInnerWidth = orbInnerHeight;
+		int orbInnerWidth = (int) bounds.getWidth();
 
-		int orbInnerX = (int) (bounds.getX() + 24);//x pos of the inside of the prayer orb
-		int orbInnerY = (int) (bounds.getY() - 1);//y pos of the inside of the prayer orb
+		int orbInnerX = (int) (bounds.getX());//x pos of the inside of the prayer orb
+		int orbInnerY = (int) (bounds.getY());//y pos of the inside of the prayer orb
 
 		double t = plugin.getTickProgress();
 
