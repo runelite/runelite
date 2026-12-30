@@ -89,10 +89,10 @@ class PrayerDoseOverlay extends Overlay
 	@Override
 	public Dimension render(Graphics2D graphics)
 	{
-		Widget xpOrb = client.getWidget(InterfaceID.Orbs.PRAYERBUTTON);
+		Widget xpOrb = client.getWidget(InterfaceID.Orbs.PRAYER_INDICATOR);
 		if (xpOrb == null || xpOrb.isHidden())
 		{
-			xpOrb = client.getWidget(InterfaceID.OrbsNomap.PRAYERBUTTON);
+			xpOrb = client.getWidget(InterfaceID.OrbsNomap.PRAYER_INDICATOR);
 		}
 		if (xpOrb == null || xpOrb.isHidden())
 		{
@@ -138,11 +138,11 @@ class PrayerDoseOverlay extends Overlay
 			return null;
 		}
 
-		// Purposefully using height twice here as the bounds of the prayer orb includes the number sticking out the side
-		final int orbInnerSize = (int) bounds.getHeight();
+		final int orbInnerHeight = (int) bounds.getHeight();
+		final int orbInnerWidth = (int) bounds.getWidth();
 
-		final int orbInnerX = (int) (bounds.getX() + 24); // x pos of the inside of the prayer orb
-		final int orbInnerY = (int) (bounds.getY() - 1); // y pos of the inside of the prayer orb
+		final int orbInnerX = (int) (bounds.getX()); // x pos of the inside of the prayer orb
+		final int orbInnerY = (int) (bounds.getY()); // y pos of the inside of the prayer orb
 
 		final long timeSinceLastTick = Duration.between(startOfLastTick, Instant.now()).toMillis();
 
@@ -156,7 +156,7 @@ class PrayerDoseOverlay extends Overlay
 			Math.sin(t)));
 
 		graphics.setStroke(new BasicStroke(2));
-		graphics.drawOval(orbInnerX, orbInnerY, orbInnerSize, orbInnerSize);
+		graphics.drawOval(orbInnerX, orbInnerY, orbInnerWidth, orbInnerHeight);
 		return null;
 	}
 
