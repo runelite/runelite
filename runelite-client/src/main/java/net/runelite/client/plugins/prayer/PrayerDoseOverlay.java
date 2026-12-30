@@ -138,12 +138,6 @@ class PrayerDoseOverlay extends Overlay
 			return null;
 		}
 
-		final int orbInnerHeight = (int) bounds.getHeight();
-		final int orbInnerWidth = (int) bounds.getWidth();
-
-		final int orbInnerX = (int) (bounds.getX()); // x pos of the inside of the prayer orb
-		final int orbInnerY = (int) (bounds.getY()); // y pos of the inside of the prayer orb
-
 		final long timeSinceLastTick = Duration.between(startOfLastTick, Instant.now()).toMillis();
 
 		final float tickProgress = Math.min(timeSinceLastTick / PULSE_TIME, 1); // Cap between 0 and 1
@@ -156,7 +150,7 @@ class PrayerDoseOverlay extends Overlay
 			Math.sin(t)));
 
 		graphics.setStroke(new BasicStroke(2));
-		graphics.drawOval(orbInnerX, orbInnerY, orbInnerWidth, orbInnerHeight);
+		graphics.drawOval(bounds.x, bounds.y, bounds.width, bounds.height);
 		return null;
 	}
 

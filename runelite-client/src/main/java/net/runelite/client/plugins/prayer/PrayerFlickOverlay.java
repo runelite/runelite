@@ -26,7 +26,7 @@ package net.runelite.client.plugins.prayer;
 
 import java.awt.Dimension;
 import java.awt.Graphics2D;
-import java.awt.geom.Rectangle2D;
+import java.awt.Rectangle;
 import javax.inject.Inject;
 import net.runelite.api.Client;
 import net.runelite.api.gameval.InterfaceID;
@@ -72,27 +72,21 @@ class PrayerFlickOverlay extends Overlay
 			return null;
 		}
 
-		Rectangle2D bounds = xpOrb.getBounds().getBounds2D();
+		Rectangle bounds = xpOrb.getBounds();
 		if (bounds.getX() <= 0)
 		{
 			return null;
 		}
 
-		int orbInnerHeight = (int) bounds.getHeight();
-		int orbInnerWidth = (int) bounds.getWidth();
-
-		int orbInnerX = (int) (bounds.getX());//x pos of the inside of the prayer orb
-		int orbInnerY = (int) (bounds.getY());//y pos of the inside of the prayer orb
-
 		double t = plugin.getTickProgress();
 
-		int xOffset = (int) (-Math.cos(t) * orbInnerWidth / 2) + orbInnerWidth / 2;
-		int indicatorHeight = (int) (Math.sin(t) * orbInnerHeight);
+		int xOffset = (int) (-Math.cos(t) * bounds.width / 2) + bounds.width / 2;
+		int indicatorHeight = (int) (Math.sin(t) * bounds.height);
 
-		int yOffset = (orbInnerHeight / 2) - (indicatorHeight / 2);
+		int yOffset = (bounds.height / 2) - (indicatorHeight / 2);
 
 		graphics.setColor(config.prayerFlickColor());
-		graphics.fillRect(orbInnerX + xOffset, orbInnerY + yOffset, 1, indicatorHeight);
+		graphics.fillRect(bounds.x + xOffset, bounds.y + yOffset, 1, indicatorHeight);
 		return null;
 	}
 }
