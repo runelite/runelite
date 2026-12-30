@@ -89,25 +89,18 @@ class PrayerDoseOverlay extends Overlay
 	@Override
 	public Dimension render(Graphics2D graphics)
 	{
-		Widget xpOrb = client.getWidget(InterfaceID.Orbs.PRAYER_INDICATOR);
-		if (xpOrb == null || xpOrb.isHidden())
+		Widget prayerButton = client.getWidget(InterfaceID.Orbs.PRAYERBUTTON);
+		if (prayerButton == null || prayerButton.isHidden())
 		{
-			xpOrb = client.getWidget(InterfaceID.OrbsNomap.PRAYER_INDICATOR);
+			prayerButton = client.getWidget(InterfaceID.OrbsNomap.PRAYERBUTTON);
 		}
-		if (xpOrb == null || xpOrb.isHidden())
-		{
-			return null;
-		}
-
-		final Rectangle bounds = xpOrb.getBounds();
-		if (bounds.getX() <= 0)
+		if (prayerButton == null || prayerButton.isHidden())
 		{
 			return null;
 		}
 
 		final Point mousePosition = client.getMouseCanvasPosition();
-
-		if (config.showPrayerStatistics() && bounds.contains(mousePosition.getX(), mousePosition.getY()))
+		if (config.showPrayerStatistics() && prayerButton.getBounds().contains(mousePosition.getX(), mousePosition.getY()))
 		{
 			final StringBuilder sb = new StringBuilder();
 
@@ -124,7 +117,22 @@ class PrayerDoseOverlay extends Overlay
 			tooltipManager.add(new Tooltip(sb.toString()));
 		}
 
-		if (!config.showPrayerDoseIndicator() || restoreAmount == 0)
+		if (restoreAmount == 0 || !config.showPrayerDoseIndicator())
+		{
+			return null;
+		}
+
+		Widget prayerIndicator = client.getWidget(InterfaceID.Orbs.PRAYER_INDICATOR);
+		if (prayerIndicator == null || prayerIndicator.isHidden())
+		{
+			prayerIndicator = client.getWidget(InterfaceID.OrbsNomap.PRAYER_INDICATOR);
+		}
+		if (prayerIndicator == null || prayerIndicator.isHidden())
+		{
+			return null;
+		}
+		Rectangle bounds = prayerIndicator.getBounds();
+		if (bounds.x <= 0)
 		{
 			return null;
 		}

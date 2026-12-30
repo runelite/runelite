@@ -62,17 +62,17 @@ class PrayerFlickOverlay extends Overlay
 			return null;
 		}
 
-		Widget xpOrb = client.getWidget(InterfaceID.Orbs.PRAYER_INDICATOR);
-		if (xpOrb == null || xpOrb.isHidden())
+		Widget prayerIndicator = client.getWidget(InterfaceID.Orbs.PRAYER_INDICATOR);
+		if (prayerIndicator == null || prayerIndicator.isHidden())
 		{
-			xpOrb = client.getWidget(InterfaceID.OrbsNomap.PRAYER_INDICATOR);
+			prayerIndicator = client.getWidget(InterfaceID.OrbsNomap.PRAYER_INDICATOR);
 		}
-		if (xpOrb == null || xpOrb.isHidden())
+		if (prayerIndicator == null || prayerIndicator.isHidden())
 		{
 			return null;
 		}
 
-		Rectangle bounds = xpOrb.getBounds();
+		Rectangle bounds = prayerIndicator.getBounds();
 		if (bounds.getX() <= 0)
 		{
 			return null;
