@@ -25,11 +25,13 @@
  */
 package net.runelite.client.plugins.prayer;
 
+import com.google.common.collect.ImmutableSet;
 import com.google.inject.Provides;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Set;
 import javax.annotation.Nullable;
 import javax.inject.Inject;
 import lombok.AccessLevel;
@@ -45,6 +47,7 @@ import net.runelite.api.events.GameTick;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.ItemID;
 import net.runelite.api.widgets.Widget;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
@@ -52,6 +55,7 @@ import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.ItemStats;
+import net.runelite.client.game.ItemVariationMapping;
 import net.runelite.client.game.SpriteManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
@@ -65,6 +69,13 @@ import net.runelite.client.ui.overlay.infobox.InfoBoxManager;
 )
 public class PrayerPlugin extends Plugin
 {
+	// Items with the holy wrench effect when either worn or in the inventory
+	private static final Set<Integer> HOLY_WRENCH_ITEMS = ImmutableSet.<Integer>builder()
+		.add(ItemID.DEAL_WRENCH_BLESSED)
+		.addAll(ItemVariationMapping.getVariations(ItemID.SKILLCAPE_PRAYER))
+		.addAll(ItemVariationMapping.getVariations(ItemID.SKILLCAPE_MAX))
+		.build();
+
 	private final PrayerCounter[] prayerCounter = new PrayerCounter[PrayerType.values().length];
 
 	private Instant startOfLastTick = Instant.now();
@@ -172,6 +183,12 @@ public class PrayerPlugin extends Plugin
 		else if (id == InventoryID.WORN)
 		{
 			prayerBonus = totalPrayerBonus(event.getItemContainer().getItems());
+
+			final ItemContainer inventory = client.getItemContainer(InventoryID.INV);
+			if (inventory != null)
+			{
+				updatePotionBonus(inventory, event.getItemContainer());
+			}
 		}
 	}
 
@@ -255,6 +272,8 @@ public class PrayerPlugin extends Plugin
 
 		for (Item item : inventory.getItems())
 		{
+			hasWrench |= HOLY_WRENCH_ITEMS.contains(item.getId());
+
 			final PrayerRestoreType type = PrayerRestoreType.getType(item.getId());
 
 			if (type != null)
@@ -270,20 +289,15 @@ public class PrayerPlugin extends Plugin
 					case SANFEWPOT:
 						hasSanfew = true;
 						break;
-					case HOLYWRENCH:
-						hasWrench = true;
-						break;
 				}
 			}
 		}
 
-		// Some items providing the holy wrench bonus can also be worn
 		if (!hasWrench && equip != null)
 		{
 			for (Item item : equip.getItems())
 			{
-				final PrayerRestoreType type = PrayerRestoreType.getType(item.getId());
-				if (type == PrayerRestoreType.HOLYWRENCH)
+				if (HOLY_WRENCH_ITEMS.contains(item.getId()) || isImbuedRingOfTheGods(item.getId()))
 				{
 					hasWrench = true;
 					break;
@@ -310,6 +324,12 @@ public class PrayerPlugin extends Plugin
 		}
 
 		doseOverlay.setRestoreAmount(restored);
+	}
+
+	private static boolean isImbuedRingOfTheGods(int itemId)
+	{
+		// The non-imbued ring does not have the holy wrench effect
+		return itemId != ItemID.ROTG && ItemVariationMapping.getVariations(ItemID.ROTG).contains(itemId);
 	}
 
 	double getTickProgress()
