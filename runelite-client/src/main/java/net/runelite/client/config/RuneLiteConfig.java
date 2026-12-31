@@ -211,6 +211,35 @@ public interface RuneLiteConfig extends Config
 	}
 
 	@ConfigItem(
+		keyName = "lockSidebarOrder",
+		name = "Lock sidebar order",
+		description = "Prevents dragging plugin icons to reorder the sidebar.",
+		position = 21,
+		section = windowSettings
+	)
+	default boolean lockSidebarOrder()
+	{
+		return false;
+	}
+
+	@Range(
+		min = 0,
+		max = 1000
+	)
+	@ConfigItem(
+		keyName = "sidebarDragDelay",
+		name = "Sidebar drag delay",
+		description = "How long to hold the mouse button before dragging a sidebar icon.",
+		position = 22,
+		section = windowSettings
+	)
+	@Units(Units.MILLISECONDS)
+	default int sidebarDragDelay()
+	{
+		return 0;
+	}
+
+	@ConfigItem(
 		keyName = "trayIcon",
 		name = "Enable tray icon",
 		description = "Enables icon in system tray.",

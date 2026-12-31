@@ -108,6 +108,7 @@ class Sidebar extends JComponent
 	private static final String OVERFLOW = ">";
 
 	private final Client client;
+	private final RuneLiteConfig config;
 	private final ClientToolbarPanel toolbarPanel;
 	private final ConfigManager configManager;
 
@@ -178,6 +179,7 @@ class Sidebar extends JComponent
 	)
 	{
 		this.client = client;
+		this.config = config;
 		this.toolbarPanel = toolbarPanel;
 		this.configManager = configManager;
 
@@ -962,7 +964,8 @@ class Sidebar extends JComponent
 			setLayout(this);
 			var ma = new MouseAdapter()
 			{
-				private boolean pendingClick;
+				private TabButton pendingClick;
+				private long dragAllowedAt;
 
 				@Override
 				public void mousePressed(MouseEvent e)
@@ -981,14 +984,20 @@ class Sidebar extends JComponent
 					{
 						if (btn == selectedTab || selectedTab == null || TabButtonContainer.this == overflowButtons)
 						{
-							pendingClick = true;
+							pendingClick = btn;
 						}
 						else
 						{
-							pendingClick = false;
+							pendingClick = null;
 							openPanel(btn, true, true);
 						}
 
+						if (config.lockSidebarOrder())
+						{
+							return;
+						}
+
+						dragAllowedAt = e.getWhen() + config.sidebarDragDelay();
 						dragStart = e.getPoint();
 						dragStartContainer = TabButtonContainer.this;
 						dragOffsetX = e.getX() - x[btnIdx];
@@ -1042,10 +1051,10 @@ class Sidebar extends JComponent
 				@Override
 				public void mouseReleased(MouseEvent e)
 				{
-					if (pendingClick && e.getButton() == MouseEvent.BUTTON1)
+					if (pendingClick != null && e.getButton() == MouseEvent.BUTTON1)
 					{
 						var btnIdx = findButton(e.getX(), e.getY());
-						if (btnIdx != -1)
+						if (btnIdx != -1 && buttons.get(btnIdx) == pendingClick)
 						{
 							var btn = buttons.get(btnIdx);
 							if (btn == selectedTab)
@@ -1057,7 +1066,7 @@ class Sidebar extends JComponent
 								openPanel(btn, true, true);
 							}
 						}
-						pendingClick = false;
+						pendingClick = null;
 					}
 
 					stopDrag();
@@ -1068,8 +1077,7 @@ class Sidebar extends JComponent
 				{
 					if (draggedTab == null && dragStart != null && dragStartContainer == TabButtonContainer.this)
 					{
-						// only set draggedTab when we are doing significant movement
-						if (dragStart.distanceSq(e.getX(), e.getY()) > 10 * 10)
+						if (e.getWhen() >= dragAllowedAt && dragStart.distanceSq(e.getX(), e.getY()) > 10 * 10)
 						{
 							var btnIdx = findButton(dragStart.x, dragStart.y);
 							if (btnIdx == -1)
@@ -1080,7 +1088,7 @@ class Sidebar extends JComponent
 							{
 								draggedTab = buttons.get(btnIdx);
 							}
-							pendingClick = false;
+							pendingClick = null;
 							setOverflowButtonForceShown(draggedTab != null);
 						}
 					}
