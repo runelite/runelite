@@ -172,6 +172,12 @@ public class PrayerPlugin extends Plugin
 		else if (id == InventoryID.WORN)
 		{
 			prayerBonus = totalPrayerBonus(event.getItemContainer().getItems());
+
+			final ItemContainer inventory = client.getItemContainer(InventoryID.INV);
+			if (inventory != null)
+			{
+				updatePotionBonus(inventory, event.getItemContainer());
+			}
 		}
 	}
 

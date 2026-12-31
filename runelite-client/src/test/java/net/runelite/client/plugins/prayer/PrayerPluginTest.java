@@ -36,6 +36,7 @@ import net.runelite.api.Prayer;
 import net.runelite.api.Skill;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.gameval.InventoryID;
+import net.runelite.api.gameval.ItemID;
 import net.runelite.client.chat.ChatMessageManager;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.game.ItemEquipmentStats;
@@ -51,6 +52,7 @@ import static org.mockito.ArgumentMatchers.anyInt;
 import org.mockito.Mock;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.reset;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import org.mockito.junit.MockitoJUnitRunner;
 
@@ -89,6 +91,10 @@ public class PrayerPluginTest
 	@Mock
 	@Bind
 	private ConfigManager configManager;
+
+	@Mock
+	@Bind
+	private PrayerDoseOverlay doseOverlay;
 
 	@Mock
 	@Bind
@@ -192,6 +198,30 @@ public class PrayerPluginTest
 		assertTime(PrayerType.PIETY, "5:56");
 		assertTime(PrayerType.RIGOUR, "5:56");
 		assertTime(PrayerType.AUGURY, "5:56");
+	}
+
+	@Test
+	public void testDoseIndicatorRingOfTheGods()
+	{
+		assertRestoreAmount(ItemID.ROTG, 27);
+		assertRestoreAmount(ItemID.NZONE_ROTG, 29);
+		assertRestoreAmount(ItemID.SW_ROTG, 29);
+		assertRestoreAmount(ItemID.PVPA_ROTG, 29);
+	}
+
+	private void assertRestoreAmount(int ring, int restoreAmount)
+	{
+		reset(doseOverlay);
+		ItemContainer inventory = mock(ItemContainer.class);
+		when(inventory.getItems()).thenReturn(new Item[]{new Item(ItemID._4DOSEPRAYERRESTORE, 1)});
+		ItemContainer equipment = mock(ItemContainer.class);
+		when(equipment.getItems()).thenReturn(new Item[]{new Item(ring, 1)});
+		when(client.getItemContainer(InventoryID.INV)).thenReturn(inventory);
+		when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(83);
+
+		prayerPlugin.onItemContainerChanged(new ItemContainerChanged(InventoryID.WORN, equipment));
+
+		verify(doseOverlay).setRestoreAmount(restoreAmount);
 	}
 
 	private void assertTime(PrayerType prayer, String time)
