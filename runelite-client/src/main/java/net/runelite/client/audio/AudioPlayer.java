@@ -30,6 +30,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import javax.inject.Singleton;
+import javax.sound.sampled.AudioFileFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
@@ -55,6 +56,21 @@ public class AudioPlayer
 	private Line prevLine;
 
 	/**
+	 * Checks whether a file has a recognized WAVE header without playing it.
+	 */
+	public static boolean isWav(File file) throws IOException
+	{
+		try
+		{
+			return AudioFileFormat.Type.WAVE.equals(AudioSystem.getAudioFileFormat(file).getType());
+		}
+		catch (UnsupportedAudioFileException e)
+		{
+			return false;
+		}
+	}
+
+	/**
 	 * Plays an audio stream loaded from a file object.
 	 *
 	 * @param file The file object pointing to the audio data.
@@ -63,9 +79,21 @@ public class AudioPlayer
 	public void play(File file, float gain)
 			throws IOException, UnsupportedAudioFileException, LineUnavailableException
 	{
+		prepare(file, gain).start();
+	}
+
+	/**
+	 * Loads a sound without starting playback. Call {@link Sound#start()} to play it once
+	 * or {@link Sound#stop()} to discard it.
+	 *
+	 * @param gain Gain control (in dB) to apply to audio playback.
+	 */
+	public Sound prepare(File file, float gain)
+		throws IOException, UnsupportedAudioFileException, LineUnavailableException
+	{
 		try (BufferedInputStream stream = new BufferedInputStream(new FileInputStream(file)))
 		{
-			play(stream, gain);
+			return new Sound(prepare(stream, gain));
 		}
 	}
 
@@ -109,6 +137,12 @@ public class AudioPlayer
 	public void play(InputStream stream, float gain)
 			throws IOException, UnsupportedAudioFileException, LineUnavailableException
 	{
+		prepare(stream, gain).start();
+	}
+
+	private DataLine prepare(InputStream stream, float gain)
+		throws IOException, UnsupportedAudioFileException, LineUnavailableException
+	{
 		try (AudioInputStream audio = AudioSystem.getAudioInputStream(stream))
 		{
 			DataLine line = getSelfClosingLine(audio);
@@ -118,7 +152,7 @@ public class AudioPlayer
 				trySetGain(line, gain);
 			}
 
-			line.start();
+			return line;
 		}
 	}
 
@@ -164,11 +198,50 @@ public class AudioPlayer
 		try
 		{
 			FloatControl control = (FloatControl) line.getControl(FloatControl.Type.MASTER_GAIN);
-			control.setValue(gain);
+			control.setValue(Math.max(control.getMinimum(), Math.min(control.getMaximum(), gain)));
 		}
 		catch (Exception e)
 		{
 			log.warn("Failed to set gain: {}", e.getMessage());
+		}
+	}
+
+	public static class Sound
+	{
+		private DataLine line;
+		private boolean started;
+
+		private Sound(DataLine line)
+		{
+			this.line = line;
+		}
+
+		public synchronized void start()
+		{
+			if (line != null && !started)
+			{
+				line.start();
+				started = true;
+			}
+		}
+
+		/**
+		 * Stops playback or releases a sound that has not yet been started.
+		 */
+		public synchronized void stop()
+		{
+			if (line != null)
+			{
+				if (started)
+				{
+					line.stop();
+				}
+				else
+				{
+					line.close();
+				}
+				line = null;
+			}
 		}
 	}
 }
