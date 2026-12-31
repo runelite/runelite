@@ -29,6 +29,8 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.util.ArrayList;
+import java.util.List;
 import javax.inject.Inject;
 import net.runelite.api.Client;
 import net.runelite.api.Experience;
@@ -114,31 +116,34 @@ class CombatLevelOverlay extends Overlay
 		int prayerNeed = Experience.getNextCombatLevelPrayer(attackLevel, strengthLevel, defenceLevel, hitpointsLevel,
 			magicLevel, rangeLevel, prayerLevel);
 
-		// create tooltip string
-		StringBuilder sb = new StringBuilder();
-		sb.append(ColorUtil.wrapWithColorTag("Next combat level:</br>", COMBAT_LEVEL_COLOUR));
+		List<String> options = new ArrayList<>(5);
+		if (attackLevel + strengthLevel + meleeNeed <= Experience.MAX_REAL_LEVEL * 2)
+		{
+			options.add(meleeNeed + " Attack/Strength");
+		}
+		if (hitpointsLevel + defenceLevel + hpDefNeed <= Experience.MAX_REAL_LEVEL * 2)
+		{
+			options.add(hpDefNeed + " Defence/Hitpoints");
+		}
+		if (rangeLevel + rangeNeed <= Experience.MAX_REAL_LEVEL)
+		{
+			options.add(rangeNeed + " Ranged");
+		}
+		if (magicLevel + magicNeed <= Experience.MAX_REAL_LEVEL)
+		{
+			options.add(magicNeed + " Magic");
+		}
+		if (prayerLevel + prayerNeed <= Experience.MAX_REAL_LEVEL)
+		{
+			options.add(prayerNeed + " Prayer");
+		}
+		if (options.isEmpty())
+		{
+			return "No single skill can advance your combat level, train multiple skills";
+		}
 
-		if ((attackLevel + strengthLevel) < Experience.MAX_REAL_LEVEL * 2)
-		{
-			sb.append(meleeNeed).append(" Attack/Strength</br>");
-		}
-		if ((hitpointsLevel + defenceLevel) < Experience.MAX_REAL_LEVEL * 2)
-		{
-			sb.append(hpDefNeed).append(" Defence/Hitpoints</br>");
-		}
-		if (rangeLevel < Experience.MAX_REAL_LEVEL)
-		{
-			sb.append(rangeNeed).append(" Ranged</br>");
-		}
-		if (magicLevel < Experience.MAX_REAL_LEVEL)
-		{
-			sb.append(magicNeed).append(" Magic</br>");
-		}
-		if (prayerLevel < Experience.MAX_REAL_LEVEL)
-		{
-			sb.append(prayerNeed).append(" Prayer");
-		}
-		return sb.toString();
+		return ColorUtil.wrapWithColorTag("Next combat level:</br>", COMBAT_LEVEL_COLOUR)
+			+ String.join("</br>", options);
 	}
 
 }
