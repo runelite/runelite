@@ -117,6 +117,18 @@ public interface FishingConfig extends Config
 
 	@Alpha
 	@ConfigItem(
+		keyName = "frenziedOverlayColor",
+		name = "Frenzied overlay",
+		description = "Color of overlays for frenzied aerial fishing spots.",
+		position = 6
+	)
+	default Color getFrenziedOverlayColor()
+	{
+		return Color.YELLOW;
+	}
+
+	@Alpha
+	@ConfigItem(
 		keyName = "harpoonfishOverlayColor",
 		name = "Harpoonfish overlay",
 		description = "Color of overlays for bubbling harpoonfish spots.",

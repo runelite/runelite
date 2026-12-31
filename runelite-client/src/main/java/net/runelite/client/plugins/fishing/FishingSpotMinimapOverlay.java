@@ -80,6 +80,8 @@ class FishingSpotMinimapOverlay extends Overlay
 
 			Color color = npc.getGraphic() == SpotanimID.MINNOW_FISHING_FLYINGFISH
 				? config.getMinnowsOverlayColor()
+				: npc.getId() == NpcID.FISHING_SPOT_AERIAL_LARGE
+				? config.getFrenziedOverlayColor()
 				: npc.getId() == NpcID.TEMPOROSS_HARPOONFISH_FISHINGSPOT_SPECIAL
 				? config.getHarpoonfishOverlayColor()
 				: config.getOverlayColor();
