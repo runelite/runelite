@@ -44,10 +44,10 @@ public class PluginSearchTest
 	public void setUp()
 	{
 		plugins = new HashMap<>();
-		plugins.put("Discord", new TestSearchablePlugin("Discord", false, "action", "activity", "external", "integration", "status"));
-		plugins.put("Emojis", new TestSearchablePlugin("Emojis", true, "replaces", "common", "emoticons"));
-		plugins.put("Grand Exchange", new TestSearchablePlugin("Grand Exchange", true, "external", "integration", "notifications", "panel", "prices", "trade"));
-		plugins.put("Status Bars", new TestSearchablePlugin("Status Bars", false, "Draws", "status", "bars"));
+		plugins.put("Discord", new TestSearchablePlugin("Discord", false, "enabled", "action", "activity", "external", "integration", "status"));
+		plugins.put("Emojis", new TestSearchablePlugin("Emojis", true, null, "replaces", "common", "emoticons"));
+		plugins.put("Grand Exchange", new TestSearchablePlugin("Grand Exchange", true, null, "external", "integration", "notifications", "panel", "prices", "trade"));
+		plugins.put("Status Bars", new TestSearchablePlugin("Status Bars", false, "disabled", "Draws", "status", "bars", "enable"));
 	}
 
 	@Test
@@ -63,6 +63,13 @@ public class PluginSearchTest
 		List<SearchablePlugin> results = PluginSearch.search(plugins.values(), "sTATus");
 		assertThat(results, hasSize(2));
 		assertThat(results, containsInAnyOrder(plugins.get("Discord"), plugins.get("Status Bars")));
+	}
+
+	@Test
+	public void searchFiltersByEnabledState()
+	{
+		assertThat(PluginSearch.search(plugins.values(), "enabled"), contains(plugins.get("Discord")));
+		assertThat(PluginSearch.search(plugins.values(), "disabled"), contains(plugins.get("Status Bars")));
 	}
 
 	@Test
@@ -83,12 +90,14 @@ public class PluginSearchTest
 	{
 		private final String name;
 		private final boolean pinned;
+		private final String statusKeyword;
 		private final List<String> keywords;
 
-		public TestSearchablePlugin(String name, boolean pinned, String... keywords)
+		public TestSearchablePlugin(String name, boolean pinned, String statusKeyword, String... keywords)
 		{
 			this.name = name;
 			this.pinned = pinned;
+			this.statusKeyword = statusKeyword;
 			this.keywords = Arrays.asList(keywords);
 		}
 
@@ -108,6 +117,12 @@ public class PluginSearchTest
 		public List<String> getKeywords()
 		{
 			return keywords;
+		}
+
+		@Override
+		public String getStatusKeyword()
+		{
+			return statusKeyword;
 		}
 	}
 }
