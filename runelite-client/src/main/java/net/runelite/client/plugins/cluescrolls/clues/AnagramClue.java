@@ -41,6 +41,7 @@ import net.runelite.api.TileObject;
 import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.gameval.ObjectID;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
 import static net.runelite.client.plugins.cluescrolls.ClueScrollOverlay.TITLED_CONTENT_COLOR;
 import net.runelite.client.plugins.cluescrolls.ClueScrollPlugin;
@@ -531,7 +532,13 @@ public class AnagramClue extends ClueScroll implements NpcClueScroll, ObjectClue
 			.itemId(ItemID.TRAIL_CLUE_MASTER)
 			.text("MUS KIL READER")
 			.npc("Radimus Erkle")
-			.location(new WorldPoint(2726, 3368, 0))
+			.locationProvider(plugin ->
+			{
+				int q = plugin.getClient().getVarpValue(VarPlayerID.LEGENDSQUEST);
+				return q < 50 ?
+					new WorldPoint(2726, 3368, 0) : // Legends' Guild small house
+					new WorldPoint(2724, 3378, 0); // Legends' Guild main building
+			})
 			.area("Legends' Guild")
 			.build(),
 		AnagramClue.builder()
