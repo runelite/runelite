@@ -209,13 +209,38 @@ public class PrayerPluginTest
 		assertRestoreAmount(ItemID.PVPA_ROTG, 29);
 	}
 
-	private void assertRestoreAmount(int ring, int restoreAmount)
+	@Test
+	public void testDoseIndicatorInventoryItems()
+	{
+		// the ring only has the holy wrench effect when worn
+		assertRestoreAmount(-1, 27, ItemID.NZONE_ROTG);
+		assertRestoreAmount(-1, 27, ItemID.SW_ROTG);
+		assertRestoreAmount(-1, 27, ItemID.PVPA_ROTG);
+		assertRestoreAmount(-1, 29, ItemID.DEAL_WRENCH_BLESSED);
+		assertRestoreAmount(-1, 29, ItemID.SKILLCAPE_PRAYER_TRIMMED);
+		assertRestoreAmount(-1, 29, ItemID.SKILLCAPE_MAX);
+	}
+
+	@Test
+	public void testDoseIndicatorWornCapes()
+	{
+		assertRestoreAmount(ItemID.SKILLCAPE_PRAYER, 29);
+		assertRestoreAmount(ItemID.SKILLCAPE_PRAYER_TRIMMED, 29);
+		assertRestoreAmount(ItemID.SKILLCAPE_MAX_WORN, 29);
+	}
+
+	private void assertRestoreAmount(int wornItem, int restoreAmount)
+	{
+		assertRestoreAmount(wornItem, restoreAmount, -1);
+	}
+
+	private void assertRestoreAmount(int wornItem, int restoreAmount, int inventoryItem)
 	{
 		reset(doseOverlay);
 		ItemContainer inventory = mock(ItemContainer.class);
-		when(inventory.getItems()).thenReturn(new Item[]{new Item(ItemID._4DOSEPRAYERRESTORE, 1)});
+		when(inventory.getItems()).thenReturn(new Item[]{new Item(ItemID._4DOSEPRAYERRESTORE, 1), new Item(inventoryItem, 1)});
 		ItemContainer equipment = mock(ItemContainer.class);
-		when(equipment.getItems()).thenReturn(new Item[]{new Item(ring, 1)});
+		when(equipment.getItems()).thenReturn(new Item[]{new Item(wornItem, 1)});
 		when(client.getItemContainer(InventoryID.INV)).thenReturn(inventory);
 		when(client.getRealSkillLevel(Skill.PRAYER)).thenReturn(83);
 
