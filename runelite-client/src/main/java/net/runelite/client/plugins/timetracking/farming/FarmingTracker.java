@@ -244,6 +244,40 @@ public class FarmingTracker
 		return changed;
 	}
 
+	/**
+	 * Updates the state of a patch from a source other than its varbit.
+	 *
+	 * @param varbitValue a value of the patch's varbit which represents its state
+	 */
+	void updatePatch(FarmingPatch patch, int varbitValue)
+	{
+		// The varbits of nearby patches are more accurate
+		if (lastRegions != null && lastRegions.contains(patch.getRegion()))
+		{
+			return;
+		}
+
+		PatchState state = patch.getImplementation().forVarbitValue(varbitValue);
+		PatchPrediction previous = predictPatch(patch);
+		boolean grown = state.getCropState() == CropState.HARVESTABLE
+			|| (state.getCropState() == CropState.GROWING && state.getStage() == state.getStages() - 1);
+		if (grown && previous != null && previous.getCropState() == CropState.HARVESTABLE && previous.getProduce() == state.getProduce())
+		{
+			// Keep the known harvest stage
+			return;
+		}
+
+		long unixNow = Instant.now().getEpochSecond();
+		configManager.setRSProfileConfiguration(TimeTrackingConfig.CONFIG_GROUP, patch.configKey(), varbitValue + ":" + unixNow);
+
+		// The patch may have previously been predicted to be done, so allow it to notify again
+		PatchPrediction prediction = predictPatch(patch);
+		if (prediction != null && prediction.getDoneEstimate() > unixNow)
+		{
+			wasNotified.put(new ProfilePatch(patch, configManager.getRSProfileKey()), false);
+		}
+	}
+
 	private boolean isObservedGrowthTick(PatchState previous, PatchState current)
 	{
 		//Check the previous state so it will still calculate during the final growth tick
@@ -442,7 +476,7 @@ public class FarmingTracker
 	 *
 	 * @see #completionTimes
 	 */
-	private void updateCompletionTime()
+	void updateCompletionTime()
 	{
 		for (Map.Entry<Tab, Set<FarmingPatch>> tab : farmingWorld.getTabs().entrySet())
 		{

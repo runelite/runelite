@@ -56,6 +56,7 @@ import net.runelite.client.plugins.timetracking.clocks.ClockManager;
 import net.runelite.client.plugins.timetracking.farming.CompostTracker;
 import net.runelite.client.plugins.timetracking.farming.FarmingContractManager;
 import net.runelite.client.plugins.timetracking.farming.FarmingTracker;
+import net.runelite.client.plugins.timetracking.farming.GeomancyTracker;
 import net.runelite.client.plugins.timetracking.farming.PaymentTracker;
 import net.runelite.client.plugins.timetracking.hunter.BirdHouseTracker;
 import net.runelite.client.ui.ClientToolbar;
@@ -87,6 +88,9 @@ public class TimeTrackingPlugin extends Plugin
 
 	@Inject
 	private FarmingTracker farmingTracker;
+
+	@Inject
+	private GeomancyTracker geomancyTracker;
 
 	@Inject
 	private BirdHouseTracker birdHouseTracker;
@@ -135,6 +139,7 @@ public class TimeTrackingPlugin extends Plugin
 
 		eventBus.register(compostTracker);
 		eventBus.register(paymentTracker);
+		eventBus.register(geomancyTracker);
 
 		final BufferedImage icon = ImageUtil.loadImageResource(getClass(), "watch.png");
 
@@ -159,6 +164,7 @@ public class TimeTrackingPlugin extends Plugin
 		lastTickLocation = null;
 		lastTickPostLogin = false;
 
+		eventBus.unregister(geomancyTracker);
 		eventBus.unregister(paymentTracker);
 		eventBus.unregister(compostTracker);
 
@@ -234,9 +240,10 @@ public class TimeTrackingPlugin extends Plugin
 
 		boolean birdHouseDataChanged = birdHouseTracker.updateData(loc);
 		boolean farmingDataChanged = farmingTracker.updateData(loc, client.getTickCount() - lastModalCloseTick);
+		boolean geomancyDataChanged = geomancyTracker.updateData();
 		boolean farmingContractDataChanged = farmingContractManager.updateData(loc);
 
-		if (birdHouseDataChanged || farmingDataChanged || farmingContractDataChanged)
+		if (birdHouseDataChanged || farmingDataChanged || geomancyDataChanged || farmingContractDataChanged)
 		{
 			panel.update();
 		}

@@ -24,6 +24,8 @@
  */
 package net.runelite.client.plugins.timetracking.farming;
 
+import java.util.Set;
+import static org.junit.Assert.assertSame;
 import org.junit.Test;
 
 public class FarmingWorldTest
@@ -32,5 +34,18 @@ public class FarmingWorldTest
 	public void testInit()
 	{
 		new FarmingWorld();
+	}
+
+	@Test
+	public void testGeomancyIdsAreUnique()
+	{
+		FarmingWorld farmingWorld = new FarmingWorld();
+		for (Set<FarmingPatch> patches : farmingWorld.getTabs().values())
+		{
+			for (FarmingPatch patch : patches)
+			{
+				assertSame(patch, farmingWorld.getPatchByGeomancyId(patch.getGeomancyId()));
+			}
+		}
 	}
 }
