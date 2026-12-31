@@ -122,23 +122,17 @@ class WorldTableRow extends JPanel
 		addMouseListener(new MouseAdapter()
 		{
 			@Override
-			public void mouseClicked(MouseEvent mouseEvent)
-			{
-				if (mouseEvent.getClickCount() == 2)
-				{
-					if (onSelect != null)
-					{
-						onSelect.accept(world);
-					}
-				}
-			}
-
-			@Override
 			public void mousePressed(MouseEvent mouseEvent)
 			{
 				if (mouseEvent.getClickCount() == 2)
 				{
 					setBackground(getBackground().brighter());
+
+					// Hop on press, like a normal double-click
+					if (onSelect != null && mouseEvent.getButton() == MouseEvent.BUTTON1)
+					{
+						onSelect.accept(world);
+					}
 				}
 			}
 
