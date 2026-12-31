@@ -989,6 +989,23 @@ public class Perspective
 			return null;
 		}
 
+		WorldView view = wv != null ? wv : client.getTopLevelWorldView();
+		if (view != null)
+		{
+			Projection proj = view.getCanvasProjection();
+			if (proj == null)
+			{
+				// not drawn this frame, so not pickable either
+				return null;
+			}
+			PickRegion.View pv = PickRegion.View.of(client, view, proj);
+			if (pv != null)
+			{
+				// reproduce the client's own pick test
+				return PickRegion.compute(pv, model, orientation, x, y, z);
+			}
+		}
+
 		SimplePolygon bounds = calculateAABB(client, wv, model, orientation, x, y, z);
 		if (bounds == null)
 		{
