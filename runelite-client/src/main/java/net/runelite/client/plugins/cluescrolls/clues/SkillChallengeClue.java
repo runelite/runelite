@@ -298,7 +298,7 @@ public class SkillChallengeClue extends ClueScroll implements NpcClueScroll, Nam
 			any("Any Gold or Silver Shade Key",
 				item(ItemID.SHADEKEY_GOLD_BLOODRED), item(ItemID.SHADEKEY_GOLD_BROWN), item(ItemID.SHADEKEY_GOLD_CRIMSON), item(ItemID.SHADEKEY_GOLD_BLACK), item(ItemID.SHADEKEY_GOLD_PURPLE),
 				item(ItemID.SHADEKEY_SILVER_BLOODRED), item(ItemID.SHADEKEY_SILVER_BROWN), item(ItemID.SHADEKEY_SILVER_CRIMSON), item(ItemID.SHADEKEY_SILVER_BLACK), item(ItemID.SHADEKEY_SILVER_PURPLE))),
-		new SkillChallengeClue("Catch a tecu salamander.", item(ItemID.ROPE), item(ItemID.NET))
+		new SkillChallengeClue("Catch a tecu salamander.", item(ItemID.NET_TRAP))
 	);
 
 	private final ChallengeType type;
