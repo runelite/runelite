@@ -25,27 +25,34 @@
 package net.runelite.client.plugins.itemstats;
 
 import lombok.AllArgsConstructor;
+import java.util.ArrayList;
+import java.util.List;
 import net.runelite.api.Client;
 
 @AllArgsConstructor
 public class Combo implements Effect
 {
-	private final SingleEffect[] calcs;
+	private final Effect[] calcs;
 
 	@Override
 	public StatsChanges calculate(Client client)
 	{
-		StatsChanges out = new StatsChanges(calcs.length);
-		StatChange[] statChanges = out.getStatChanges();
+		List<StatChange> changes = new ArrayList<>();
 		Positivity positivity = Positivity.NO_CHANGE;
-		for (int i = 0; i < calcs.length; i++)
+		for (Effect calc : calcs)
 		{
-			statChanges[i] = calcs[i].effect(client);
-			if (positivity.ordinal() < statChanges[i].getPositivity().ordinal())
+			StatsChanges calculated = calc.calculate(client);
+			if (positivity.ordinal() < calculated.getPositivity().ordinal())
 			{
-				positivity = statChanges[i].getPositivity();
+				positivity = calculated.getPositivity();
+			}
+			for (StatChange change : calculated.getStatChanges())
+			{
+				changes.add(change);
 			}
 		}
+		StatsChanges out = new StatsChanges(changes.size());
+		out.setStatChanges(changes.toArray(new StatChange[0]));
 		out.setPositivity(positivity);
 		return out;
 	}

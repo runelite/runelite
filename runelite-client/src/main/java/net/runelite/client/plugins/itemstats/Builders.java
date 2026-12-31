@@ -26,6 +26,7 @@ package net.runelite.client.plugins.itemstats;
 
 import net.runelite.client.plugins.itemstats.delta.DeltaCalculator;
 import net.runelite.client.plugins.itemstats.delta.DeltaPercentage;
+import net.runelite.client.plugins.itemstats.food.OffsetFood;
 import net.runelite.client.plugins.itemstats.stats.Stat;
 
 public class Builders
@@ -35,12 +36,17 @@ public class Builders
 		return food((max) -> diff);
 	}
 
+	public static Effect offsetFood(int initialHeal, int additionalHeal)
+	{
+		return combo(food(initialHeal), new OffsetFood((max) -> additionalHeal, initialHeal));
+	}
+
 	public static Food food(DeltaCalculator p)
 	{
 		return new Food(p);
 	}
 
-	public static Effect combo(SingleEffect... effect)
+	public static Effect combo(Effect... effect)
 	{
 		return new Combo(effect);
 	}

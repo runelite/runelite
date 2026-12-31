@@ -37,6 +37,7 @@ import net.runelite.api.Skill;
 import net.runelite.api.gameval.InventoryID;
 import net.runelite.api.gameval.ItemID;
 import net.runelite.api.gameval.VarbitID;
+import net.runelite.client.plugins.itemstats.stats.Stat;
 import net.runelite.client.plugins.itemstats.stats.Stats;
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
@@ -186,6 +187,47 @@ public class ItemStatEffectTest
 		assertArrayEquals(new int[] { -1, -1 }, rockCakeChange(2, dwarvenRockCake));
 		assertArrayEquals(new int[] { 0, 0 }, rockCakeChange(1, dwarvenRockCake));
 		assertArrayEquals(new int[] { 0, 0 }, rockCakeChange(0, dwarvenRockCake));
+	}
+
+	@Test
+	public void testOffsetFood()
+	{
+		when(client.getRealSkillLevel(Skill.HITPOINTS)).thenReturn(99);
+
+		when(client.getBoostedSkillLevel(Skill.HITPOINTS)).thenReturn(70);
+		final StatsChanges changesAt70Hp = Builders.offsetFood(12, 9).calculate(client);
+		assertEquals(2, changesAt70Hp.getStatChanges().length);
+		assertStatChange(changesAt70Hp.getStatChanges()[0], Stats.HITPOINTS, 12, 12, 82, Positivity.BETTER_UNCAPPED);
+		assertStatChange(changesAt70Hp.getStatChanges()[1], Stats.HITPOINTS, 9, 9, 91, Positivity.BETTER_UNCAPPED);
+
+		when(client.getBoostedSkillLevel(Skill.HITPOINTS)).thenReturn(85);
+		final StatsChanges changesAt85Hp = Builders.offsetFood(12, 9).calculate(client);
+		assertEquals(2, changesAt85Hp.getStatChanges().length);
+		assertStatChange(changesAt85Hp.getStatChanges()[0], Stats.HITPOINTS, 12, 12, 97, Positivity.BETTER_UNCAPPED);
+		assertStatChange(changesAt85Hp.getStatChanges()[1], Stats.HITPOINTS, 2, 9, 99, Positivity.BETTER_CAPPED);
+	}
+
+	@Test
+	public void testDashingKebbit()
+	{
+		final Effect dashingKebbit = itemStats.get(ItemID.DASHINGKEBBIT_COOKED);
+		when(client.getRealSkillLevel(Skill.HITPOINTS)).thenReturn(99);
+		when(client.getBoostedSkillLevel(Skill.HITPOINTS)).thenReturn(70);
+		when(client.getEnergy()).thenReturn(5000);
+		final StatChange[] dashingChanges = dashingKebbit.calculate(client).getStatChanges();
+		assertEquals(3, dashingChanges.length);
+		assertStatChange(dashingChanges[0], Stats.HITPOINTS, 13, 13, 83, Positivity.BETTER_UNCAPPED);
+		assertStatChange(dashingChanges[1], Stats.HITPOINTS, 10, 10, 93, Positivity.BETTER_UNCAPPED);
+		assertStatChange(dashingChanges[2], Stats.RUN_ENERGY, 10, 10, 60, Positivity.BETTER_UNCAPPED);
+	}
+
+	private void assertStatChange(StatChange actual, Stat stat, int relative, int theoretical, int absolute, Positivity positivity)
+	{
+		assertEquals(stat.getName(), actual.getStat().getName());
+		assertEquals(relative, actual.getRelative());
+		assertEquals(theoretical, actual.getTheoretical());
+		assertEquals(absolute, actual.getAbsolute());
+		assertEquals(positivity, actual.getPositivity());
 	}
 
 	@Test
