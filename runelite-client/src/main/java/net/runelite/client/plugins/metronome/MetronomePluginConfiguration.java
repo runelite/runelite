@@ -28,6 +28,7 @@ package net.runelite.client.plugins.metronome;
 import net.runelite.client.config.Config;
 import net.runelite.client.config.ConfigGroup;
 import net.runelite.client.config.ConfigItem;
+import net.runelite.client.config.Keybind;
 import net.runelite.client.config.Range;
 import net.runelite.api.SoundEffectVolume;
 
@@ -70,5 +71,15 @@ public interface MetronomePluginConfiguration extends Config
 	default int tockVolume()
 	{
 		return SoundEffectVolume.MUTED;
+	}
+
+	@ConfigItem(
+		keyName = "toggleHotkey",
+		name = "Toggle hotkey",
+		description = "Turns the metronome on or off. The tick count restarts when it is turned back on."
+	)
+	default Keybind toggleHotkey()
+	{
+		return Keybind.NOT_SET;
 	}
 }

@@ -31,10 +31,13 @@ import net.runelite.api.Client;
 import net.runelite.api.Preferences;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.gameval.SoundEffectID;
+import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.input.KeyManager;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.util.HotkeyListener;
 
 @PluginDescriptor(
 	name = "Metronome",
@@ -48,10 +51,27 @@ public class MetronomePlugin extends Plugin
 	private Client client;
 
 	@Inject
+	private ClientThread clientThread;
+
+	@Inject
+	private KeyManager keyManager;
+
+	@Inject
 	private MetronomePluginConfiguration config;
 
 	private int tickCounter = 0;
 	private boolean shouldTock = false;
+	private boolean paused = false;
+
+	private final HotkeyListener toggleHotkeyListener = new HotkeyListener(() -> config.toggleHotkey())
+	{
+		@Override
+		public void hotkeyPressed()
+		{
+			// key events arrive on the AWT thread, but the tick state is used on the client thread
+			clientThread.invoke(MetronomePlugin.this::togglePaused);
+		}
+	};
 
 	@Provides
 	MetronomePluginConfiguration provideConfig(ConfigManager configManager)
@@ -60,7 +80,26 @@ public class MetronomePlugin extends Plugin
 	}
 
 	@Override
+	protected void startUp()
+	{
+		paused = false;
+		keyManager.registerKeyListener(toggleHotkeyListener);
+	}
+
+	@Override
 	protected void shutDown()
+	{
+		keyManager.unregisterKeyListener(toggleHotkeyListener);
+		resetTicks();
+	}
+
+	private void togglePaused()
+	{
+		paused = !paused;
+		resetTicks();
+	}
+
+	private void resetTicks()
 	{
 		tickCounter = 0;
 		shouldTock = false;
@@ -69,7 +108,7 @@ public class MetronomePlugin extends Plugin
 	@Subscribe
 	public void onGameTick(GameTick tick)
 	{
-		if (config.tickCount() == 0)
+		if (paused || config.tickCount() == 0)
 		{
 			return;
 		}
