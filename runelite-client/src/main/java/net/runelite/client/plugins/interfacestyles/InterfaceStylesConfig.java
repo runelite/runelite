@@ -100,7 +100,7 @@ public interface InterfaceStylesConfig extends Config
 	@ConfigItem(
 		keyName = "condensePlayerOptions",
 		name = "Condense player options",
-		description = "Move player options like Follow and Trade with to submenus."
+		description = "Move player options like Follow and Trade with to submenus when the menu does not fit the screen."
 	)
 	default boolean condensePlayerOptions()
 	{
