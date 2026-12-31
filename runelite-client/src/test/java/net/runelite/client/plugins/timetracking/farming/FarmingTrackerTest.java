@@ -40,10 +40,13 @@ import net.runelite.client.config.RuneScapeProfile;
 import net.runelite.client.config.RuneScapeProfileType;
 import net.runelite.client.game.ItemManager;
 import net.runelite.client.plugins.timetracking.TimeTrackingConfig;
+import static net.runelite.client.plugins.timetracking.farming.FarmingTracker.isCropCycleOver;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.mockito.Mock;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -128,5 +131,63 @@ public class FarmingTrackerTest
 		farmingTracker.sendNotification(runeScapeProfile, patchPrediction, patch);
 
 		verify(notifier).notify("Your Ranarr is ready to harvest in Ardougne.");
+	}
+
+	@Test
+	public void testCropCycleOverHerb()
+	{
+		PatchImplementation herb = PatchImplementation.HERB;
+
+		// Raking the patch and composting it, which leaves the patch unchanged
+		assertFalse(cropCycleOver(herb, 0, 3));
+		assertFalse(cropCycleOver(herb, null, 3));
+		// Planting and growing guam
+		assertFalse(cropCycleOver(herb, 3, 4));
+		assertFalse(cropCycleOver(herb, 6, 7));
+		// Fully grown, then picking all but the last herb
+		assertFalse(cropCycleOver(herb, 7, 10));
+		assertFalse(cropCycleOver(herb, null, 10));
+		assertFalse(cropCycleOver(herb, 10, 9));
+		assertFalse(cropCycleOver(herb, 9, 8));
+		// Picking the last herb returns the patch to weeds
+		assertTrue(cropCycleOver(herb, 8, 3));
+	}
+
+	@Test
+	public void testCropCycleOverDeadHerb()
+	{
+		PatchImplementation herb = PatchImplementation.HERB;
+
+		// Diseased guam, then dead guam
+		assertFalse(cropCycleOver(herb, 6, 128));
+		assertTrue(cropCycleOver(herb, 128, 170));
+		assertTrue(cropCycleOver(herb, null, 170));
+		// Clearing the dead herbs
+		assertTrue(cropCycleOver(herb, 170, 3));
+	}
+
+	@Test
+	public void testCropCycleOverFruitTree()
+	{
+		PatchImplementation fruitTree = PatchImplementation.FRUIT_TREE;
+
+		// Planting and growing an apple tree
+		assertFalse(cropCycleOver(fruitTree, 3, 8));
+		assertFalse(cropCycleOver(fruitTree, 12, 13));
+		// Fully grown, waiting for a health check
+		assertFalse(cropCycleOver(fruitTree, 13, 34));
+		// Health checked, then the tree keeps regrowing apples
+		assertTrue(cropCycleOver(fruitTree, 34, 14));
+		assertTrue(cropCycleOver(fruitTree, null, 20));
+		// Chopped down to a stump, then cleared
+		assertTrue(cropCycleOver(fruitTree, 20, 33));
+		assertTrue(cropCycleOver(fruitTree, 33, 3));
+	}
+
+	private static boolean cropCycleOver(PatchImplementation implementation, Integer previousVarbit, int currentVarbit)
+	{
+		PatchState previous = previousVarbit == null ? null : implementation.forVarbitValue(previousVarbit);
+		PatchState current = implementation.forVarbitValue(currentVarbit);
+		return isCropCycleOver(implementation, previous, current);
 	}
 }
