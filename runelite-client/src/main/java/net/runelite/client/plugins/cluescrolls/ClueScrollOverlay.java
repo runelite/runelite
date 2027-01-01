@@ -36,6 +36,8 @@ import net.runelite.api.Item;
 import static net.runelite.api.MenuAction.RUNELITE_OVERLAY;
 import static net.runelite.api.MenuAction.RUNELITE_OVERLAY_CONFIG;
 import net.runelite.api.gameval.ItemID;
+import net.runelite.api.gameval.NpcID;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.client.plugins.cluescrolls.clues.ClueScroll;
 import net.runelite.client.plugins.cluescrolls.clues.item.AnyRequirementCollection;
 import net.runelite.client.plugins.cluescrolls.clues.item.ItemRequirement;
@@ -121,7 +123,7 @@ public class ClueScrollOverlay extends OverlayPanel
 
 		if (clue.isRequiresSpade() && inventoryItems != null)
 		{
-			if (!HAS_SPADE.fulfilledBy(inventoryItems))
+			if (!HAS_SPADE.fulfilledBy(inventoryItems) && !hasDiggingDog())
 			{
 				panelComponent.getChildren().add(LineComponent.builder().left("").build());
 				panelComponent.getChildren().add(LineComponent.builder().left("Requires Spade!").leftColor(Color.RED).build());
@@ -147,5 +149,13 @@ public class ClueScrollOverlay extends OverlayPanel
 		}
 
 		return super.render(graphics);
+	}
+
+	private boolean hasDiggingDog()
+	{
+		final int id = client.getVarpValue(VarPlayerID.FOLLOWER_NPC) >>> 16;
+
+		// Adult dogs and the bloodhound can dig in place of a spade
+		return (id >= NpcID.LABRADOR_YELLOW && id <= NpcID.YORKIE_YELLOW) || id == NpcID.BLOODHOUNDPET;
 	}
 }
