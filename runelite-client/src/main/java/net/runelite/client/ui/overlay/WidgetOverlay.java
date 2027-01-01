@@ -99,6 +99,8 @@ class WidgetOverlays
 			new WidgetOverlay(InterfaceID.PvpIcons.ICONS, "PVP_WILDERNESS_SKULL_CONTAINER", OverlayPosition.DYNAMIC),
 			new WidgetOverlay(InterfaceID.ToaLobby.CONTENT, "TOA_PARTY_LAYER", OverlayPosition.TOP_LEFT),
 			new WidgetOverlay(InterfaceID.ToaHud.CONTENT, "TOA_RAID_LAYER", OverlayPosition.TOP_LEFT),
+			new WidgetOverlay(InterfaceID.TfaLobby.CONTENT, "TFA_PARTY_LAYER", OverlayPosition.TOP_LEFT),
+			new WidgetOverlay(InterfaceID.TfaHud.CONTENT, "TFA_RAID_LAYER", OverlayPosition.TOP_LEFT),
 			new WidgetOverlay(InterfaceID.GotrHud.CONTENT, "GOTR_MAIN_DISPLAY", OverlayPosition.TOP_LEFT),
 			new WidgetOverlay(InterfaceID.BrewOverlay.CONTENT_RIGHT, "TROUBLE_BREWING_SCORE", OverlayPosition.BOTTOM_RIGHT),
 			new WidgetOverlay(InterfaceID.BrewWaitingRoomOverlay.CONTENTS, "TROUBLE_BREWING_LOBBY", OverlayPosition.BOTTOM_RIGHT),
