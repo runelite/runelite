@@ -25,9 +25,13 @@
  */
 package net.runelite.client.plugins.jagexauth;
 
+import javax.annotation.Nullable;
 import javax.inject.Inject;
+import javax.inject.Named;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ProfileChanged;
 import net.runelite.client.plugins.Plugin;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.rs.auth.JagexAuthService;
@@ -50,12 +54,18 @@ public class JagexAuthPlugin extends Plugin
 	@Inject
 	private JagexAuthService jagexAuthService;
 
+	@Inject
+	@Named("character")
+	@Nullable
+	private String character;
+
+	private JagexAuthPanel panel;
 	private NavigationButton navButton;
 
 	@Override
 	protected void startUp()
 	{
-		JagexAuthPanel panel = injector.getInstance(JagexAuthPanel.class);
+		panel = injector.getInstance(JagexAuthPanel.class);
 
 		navButton = NavigationButton.builder()
 			.tooltip("Jagex Accounts")
@@ -67,12 +77,34 @@ public class JagexAuthPlugin extends Plugin
 		clientToolbar.addNavigation(navButton);
 
 		jagexAuthService.loadFromStore()
-			.thenRun(() -> SwingUtilities.invokeLater(panel::rebuild));
+			.thenRun(() ->
+			{
+				SwingUtilities.invokeLater(panel::rebuild);
+				switchToDefaultCharacter();
+			});
 	}
 
 	@Override
 	protected void shutDown()
 	{
 		clientToolbar.removeNavigation(navButton);
+	}
+
+	@Subscribe
+	public void onProfileChanged(ProfileChanged event)
+	{
+		// the default character is stored per profile
+		SwingUtilities.invokeLater(panel::rebuild);
+	}
+
+	private void switchToDefaultCharacter()
+	{
+		Long defaultCharacter = panel.getDefaultCharacter();
+		// --character takes precedence
+		if (character == null && defaultCharacter != null
+			&& !jagexAuthService.switchToCharacter(account -> account.getAccountId() == defaultCharacter))
+		{
+			log.info("Unable to find default character {}", defaultCharacter);
+		}
 	}
 }
