@@ -40,6 +40,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.function.Predicate;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import lombok.RequiredArgsConstructor;
@@ -211,6 +212,40 @@ public class JagexAuthService
 		{
 			log.error("Unable to load characters for Jagex account {}", session.getNickname(), e);
 		}
+	}
+
+	/**
+	 * Switch to the first character matching the filter
+	 *
+	 * @return false if there is no such character
+	 */
+	public synchronized boolean switchToCharacter(Predicate<Account> filter)
+	{
+		for (Session session : sessions)
+		{
+			Account[] characters = accounts.get(session.getSessionId());
+			if (characters == null)
+			{
+				continue;
+			}
+
+			for (Account account : characters)
+			{
+				if (filter.test(account))
+				{
+					log.info("Switching to character {}", account.getDisplayName());
+					switchJagexAccount(session, account);
+					return true;
+				}
+			}
+		}
+
+		return false;
+	}
+
+	public void switchJagexAccount(Session session, Account account)
+	{
+		switchJagexAccount(session.getSessionId(), Long.toString(account.getAccountId()), account.getDisplayName());
 	}
 
 	public void switchJagexAccount(String sessionId, String sub, String displayName)

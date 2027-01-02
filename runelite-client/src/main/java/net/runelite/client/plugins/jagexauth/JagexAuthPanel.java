@@ -28,18 +28,23 @@ package net.runelite.client.plugins.jagexauth;
 import com.google.common.base.MoreObjects;
 import java.awt.BorderLayout;
 import java.awt.GridLayout;
+import java.awt.image.BufferedImage;
 import java.util.List;
+import java.util.Objects;
+import javax.annotation.Nullable;
 import javax.inject.Inject;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JToggleButton;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.MatteBorder;
 import lombok.extern.slf4j.Slf4j;
+import net.runelite.client.config.ConfigManager;
 import net.runelite.client.rs.auth.Account;
 import net.runelite.client.rs.auth.JagexAuthService;
 import net.runelite.client.rs.auth.Session;
@@ -53,12 +58,26 @@ import net.runelite.client.util.SwingUtil;
 @Slf4j
 class JagexAuthPanel extends PluginPanel
 {
+	private static final String CONFIG_GROUP = "jagexauth";
+	private static final String DEFAULT_CHARACTER_KEY = "defaultCharacter";
+
 	private static final ImageIcon DELETE_ICON = new ImageIcon(ImageUtil.loadImageResource(
 		JagexAuthPanel.class, "/net/runelite/client/plugins/config/mdi_delete.png"));
 	private static final ImageIcon JAGEX_ACCOUNT_ICON = new ImageIcon(ImageUtil.resizeImage(
 		ImageUtil.loadImageResource(JagexAuthPanel.class, "icon.png"), 16, 16));
+	private static final ImageIcon ON_STAR;
+	private static final ImageIcon OFF_STAR;
+
+	static
+	{
+		BufferedImage onStar = ImageUtil.loadImageResource(
+			JagexAuthPanel.class, "/net/runelite/client/plugins/config/star_on.png");
+		ON_STAR = new ImageIcon(onStar);
+		OFF_STAR = new ImageIcon(ImageUtil.luminanceScale(ImageUtil.grayscaleImage(onStar), 0.77f));
+	}
 
 	private final JagexAuthService jagexAuthService;
+	private final ConfigManager configManager;
 
 	private final JPanel sessionList = new JPanel(new DynamicGridLayout(0, 1, 0, 8));
 	private final JPanel actions = new JPanel(new GridLayout(0, 1, 0, 4));
@@ -66,9 +85,10 @@ class JagexAuthPanel extends PluginPanel
 	private final JLabel infoLabel = new JLabel();
 
 	@Inject
-	private JagexAuthPanel(JagexAuthService jagexAuthService)
+	private JagexAuthPanel(JagexAuthService jagexAuthService, ConfigManager configManager)
 	{
 		this.jagexAuthService = jagexAuthService;
+		this.configManager = configManager;
 
 		setBorder(new EmptyBorder(10, 10, 10, 10));
 		setLayout(new DynamicGridLayout(0, 1, 0, 10));
@@ -101,7 +121,7 @@ class JagexAuthPanel extends PluginPanel
 
 		infoLabel.setText(sessions.isEmpty()
 			? "<html>You can create a Jagex account with the Jagex Launcher.</html>"
-			: "<html>Click a character to switch to it. New characters can be created with the Jagex Launcher.</html>");
+			: "<html>Click a character to switch to it. Star a character to switch to it on startup. New characters can be created with the Jagex Launcher.</html>");
 
 		if (!sessions.isEmpty())
 		{
@@ -144,6 +164,25 @@ class JagexAuthPanel extends PluginPanel
 		rebuild();
 	}
 
+	@Nullable
+	Long getDefaultCharacter()
+	{
+		return configManager.getConfiguration(CONFIG_GROUP, DEFAULT_CHARACTER_KEY, Long.class);
+	}
+
+	private void setDefaultCharacter(@Nullable Long accountId)
+	{
+		if (accountId == null)
+		{
+			configManager.unsetConfiguration(CONFIG_GROUP, DEFAULT_CHARACTER_KEY);
+		}
+		else
+		{
+			configManager.setConfiguration(CONFIG_GROUP, DEFAULT_CHARACTER_KEY, accountId);
+		}
+		rebuild();
+	}
+
 	private JPanel createSessionCard(Session session)
 	{
 		JLabel title = new JLabel(session.getNickname(), JAGEX_ACCOUNT_ICON, SwingConstants.LEADING);
@@ -180,11 +219,7 @@ class JagexAuthPanel extends PluginPanel
 		{
 			for (Account account : accounts)
 			{
-				String displayName = account.getDisplayName();
-				JButton button = createCharacterButton(MoreObjects.firstNonNull(displayName, "<New Character>"));
-				button.addActionListener(e -> jagexAuthService.switchJagexAccount(
-					session.getSessionId(), Long.toString(account.getAccountId()), displayName));
-				characters.add(button);
+				characters.add(createCharacterRow(session, account));
 			}
 		}
 
@@ -195,12 +230,25 @@ class JagexAuthPanel extends PluginPanel
 		return card;
 	}
 
-	private static JButton createCharacterButton(String text)
+	private JPanel createCharacterRow(Session session, Account account)
 	{
-		JButton button = new JButton(text);
-		button.setBackground(ColorScheme.DARKER_GRAY_COLOR);
-		button.setBorder(new EmptyBorder(6, 10, 6, 10));
-		button.setHorizontalAlignment(SwingConstants.LEADING);
-		return button;
+		JButton switchButton = new JButton(MoreObjects.firstNonNull(account.getDisplayName(), "<New Character>"));
+		switchButton.setBackground(ColorScheme.DARKER_GRAY_COLOR);
+		switchButton.setBorder(new EmptyBorder(6, 10, 6, 10));
+		switchButton.setHorizontalAlignment(SwingConstants.LEADING);
+		switchButton.addActionListener(e -> jagexAuthService.switchJagexAccount(session, account));
+
+		JToggleButton defaultButton = new JToggleButton(OFF_STAR);
+		defaultButton.setSelectedIcon(ON_STAR);
+		defaultButton.setSelected(Objects.equals(getDefaultCharacter(), account.getAccountId()));
+		SwingUtil.removeButtonDecorations(defaultButton);
+		SwingUtil.addModalTooltip(defaultButton, "Unset as default", "Set as default");
+		defaultButton.addActionListener(e -> setDefaultCharacter(defaultButton.isSelected() ? account.getAccountId() : null));
+
+		JPanel row = new JPanel(new BorderLayout());
+		row.setOpaque(false);
+		row.add(switchButton, BorderLayout.CENTER);
+		row.add(defaultButton, BorderLayout.EAST);
+		return row;
 	}
 }

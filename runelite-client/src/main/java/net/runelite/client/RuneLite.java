@@ -82,9 +82,7 @@ import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.externalplugins.ExternalPluginManager;
 import net.runelite.client.plugins.PluginManager;
 import net.runelite.client.rs.ClientLoader;
-import net.runelite.client.rs.auth.Account;
 import net.runelite.client.rs.auth.JagexAuthService;
-import net.runelite.client.rs.auth.Session;
 import net.runelite.client.ui.ClientUI;
 import net.runelite.client.ui.FatalErrorDialog;
 import net.runelite.client.ui.SplashScreen;
@@ -740,29 +738,10 @@ public class RuneLite
 		jagexAuthService.loadFromStore()
 			.thenRun(() ->
 			{
-				int numChars = 0;
-				for (Session session : jagexAuthService.getSessions())
+				if (!jagexAuthService.switchToCharacter(account -> character.equalsIgnoreCase(account.getDisplayName())))
 				{
-					Account[] accounts = jagexAuthService.getAccounts(session.getSessionId());
-					if (accounts == null)
-					{
-						continue;
-					}
-
-					numChars += accounts.length;
-					for (Account account : accounts)
-					{
-						String displayName = account.getDisplayName();
-						if (displayName != null && displayName.equalsIgnoreCase(character))
-						{
-							log.info("Switching to character {}", displayName);
-							jagexAuthService.switchJagexAccount(session.getSessionId(), Long.toString(account.getAccountId()), displayName);
-							return;
-						}
-					}
+					log.info("Unable to find character {} ({} sessions)", character, jagexAuthService.getSessions().size());
 				}
-
-				log.info("Unable to find character {} ({} sessions and {} characters total)", character, jagexAuthService.getSessions().size(), numChars);
 			});
 	}
 }
