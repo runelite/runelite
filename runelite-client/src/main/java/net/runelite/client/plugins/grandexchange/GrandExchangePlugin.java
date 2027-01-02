@@ -43,6 +43,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.function.ToDoubleFunction;
 import java.util.stream.Collectors;
@@ -62,6 +63,7 @@ import net.runelite.api.ItemComposition;
 import net.runelite.api.MenuAction;
 import net.runelite.api.MenuEntry;
 import net.runelite.api.ScriptID;
+import net.runelite.api.WorldType;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.FocusChanged;
 import net.runelite.api.events.GameStateChanged;
@@ -750,7 +752,7 @@ public class GrandExchangePlugin extends Plugin
 			}
 		}
 
-		if (config.showActivelyTradedPrice() && !client.getWorldType().contains(net.runelite.api.WorldType.DEADMAN))
+		if (config.showActivelyTradedPrice() && !client.getWorldType().contains(WorldType.DEADMAN))
 		{
 			final long price = itemManager.getItemPriceWithSource(itemId, true);
 			if (price > 0)
@@ -801,11 +803,19 @@ public class GrandExchangePlugin extends Plugin
 	void openGeLink(String name, int itemId)
 	{
 		final String url = runeLiteConfig.useWikiItemPrices() ?
-			"https://prices.runescape.wiki/" + (client.getWorldType().contains(net.runelite.api.WorldType.FRESH_START_WORLD) ? "fsw" : "osrs") + "/item/" + itemId :
+			wikiPriceUrl(client.getWorldType(), itemId) :
 			"https://services.runescape.com/m=itemdb_oldschool/"
 				+ name.replace(" ", "+")
 				+ "/viewitem?obj="
 				+ itemId;
 		LinkBrowser.browse(url);
+	}
+
+	@VisibleForTesting
+	static String wikiPriceUrl(Set<WorldType> worldTypes, int itemId)
+	{
+		String mode = worldTypes.contains(WorldType.HARDCORE_MAIN) ? "osrs-hc"
+			: worldTypes.contains(WorldType.FRESH_START_WORLD) ? "fsw" : "osrs";
+		return "https://prices.runescape.wiki/" + mode + "/item/" + itemId;
 	}
 }

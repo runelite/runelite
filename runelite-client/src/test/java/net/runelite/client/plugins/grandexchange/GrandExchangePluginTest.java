@@ -30,6 +30,7 @@ import com.google.inject.Guice;
 import com.google.inject.testing.fieldbinder.Bind;
 import com.google.inject.testing.fieldbinder.BoundFieldModule;
 import java.lang.reflect.Type;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.concurrent.ScheduledExecutorService;
 import javax.inject.Inject;
@@ -38,6 +39,7 @@ import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.GrandExchangeOffer;
 import net.runelite.api.GrandExchangeOfferState;
+import net.runelite.api.WorldType;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GrandExchangeOfferChanged;
 import net.runelite.api.gameval.ItemID;
@@ -120,6 +122,17 @@ public class GrandExchangePluginTest
 	public void setUp()
 	{
 		Guice.createInjector(BoundFieldModule.of(this)).injectMembers(this);
+	}
+
+	@Test
+	public void testWikiPriceUrl()
+	{
+		assertEquals("https://prices.runescape.wiki/osrs-hc/item/299",
+			GrandExchangePlugin.wikiPriceUrl(EnumSet.of(WorldType.HARDCORE_MAIN), 299));
+		assertEquals("https://prices.runescape.wiki/fsw/item/299",
+			GrandExchangePlugin.wikiPriceUrl(EnumSet.of(WorldType.FRESH_START_WORLD), 299));
+		assertEquals("https://prices.runescape.wiki/osrs/item/299",
+			GrandExchangePlugin.wikiPriceUrl(EnumSet.noneOf(WorldType.class), 299));
 	}
 
 	@Test
