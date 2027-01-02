@@ -752,7 +752,7 @@ public class GrandExchangePlugin extends Plugin
 			}
 		}
 
-		if (config.showActivelyTradedPrice() && !client.getWorldType().contains(net.runelite.api.WorldType.DEADMAN))
+		if (config.showActivelyTradedPrice() && !client.getWorldType().contains(WorldType.DEADMAN))
 		{
 			final long price = itemManager.getItemPriceWithSource(itemId, true);
 			if (price > 0)
